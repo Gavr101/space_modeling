@@ -1,0 +1,12 @@
+numpy==2.2.6
+scipy==1.18.0
+astropy==8.0.1
+astropy-iers-data==0.2026.7.6.1.1.20
+nrlmsise00==0.1.2
+orekit-jpype[jdk4py]==13.1.5.0
+matplotlib==3.11.0
+jupyter==1.1.1
+nbconvert==7.17.1
+nbformat==5.10.4
+ipykernel==7.3.0
+pytest==9.0.3

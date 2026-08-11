@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">Системы координат GCRS и ITRS</title>
+  <desc id="desc">Слева показана квазиинерциальная система GCRS, справа вращающаяся вместе с Землёй система ITRS.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#245b8f"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#a33a32"/>
+    </marker>
+    <marker id="arrow-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="610" fill="#ffffff"/>
+  <text x="600" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#20242a">Две системы с общим началом в центре масс Земли</text>
+
+  <rect x="30" y="58" width="500" height="420" rx="6" fill="#f7f9fb" stroke="#aab4bf"/>
+  <text x="280" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#20242a">GCRS</text>
+  <text x="280" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4c5661">квазиинерциальная, не вращается вместе с Землёй</text>
+
+  <circle cx="280" cy="275" r="82" fill="#d9edf7" stroke="#356b91" stroke-width="2"/>
+  <path d="M214 263 C242 222, 282 217, 315 238 C340 254, 351 288, 330 316 C302 345, 249 341, 221 310 Z" fill="#8fc48a" opacity="0.85"/>
+  <circle cx="280" cy="275" r="5" fill="#20242a"/>
+  <text x="290" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#20242a">O</text>
+
+  <line x1="280" y1="275" x2="456" y2="275" stroke="#a33a32" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <line x1="280" y1="275" x2="195" y2="360" stroke="#245b8f" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="280" y1="275" x2="280" y2="137" stroke="#555" stroke-width="3" marker-end="url(#arrow-gray)"/>
+  <text x="466" y="281" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#a33a32">X<tspan baseline-shift="sub" font-size="12">G</tspan></text>
+  <text x="169" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#245b8f">Y<tspan baseline-shift="sub" font-size="12">G</tspan></text>
+  <text x="288" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#555">Z<tspan baseline-shift="sub" font-size="12">G</tspan></text>
+  <circle cx="106" cy="154" r="3" fill="#4c5661"/><circle cx="143" cy="211" r="2" fill="#4c5661"/><circle cx="417" cy="169" r="3" fill="#4c5661"/><circle cx="454" cy="350" r="2" fill="#4c5661"/><circle cx="104" cy="352" r="2" fill="#4c5661"/>
+  <text x="55" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">X<tspan baseline-shift="sub" font-size="9">G</tspan><tspan baseline-shift="baseline">: к нулевой точке прямого восхождения ICRS (≈ J2000)</tspan></text>
+  <text x="55" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">Z<tspan baseline-shift="sub" font-size="9">G</tspan><tspan baseline-shift="baseline">: к северному полюсу ICRS (≈ полюс J2000)</tspan></text>
+  <text x="55" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">Y<tspan baseline-shift="sub" font-size="9">G</tspan><tspan baseline-shift="baseline">: дополняет систему до правой тройки</tspan></text>
+
+  <rect x="670" y="58" width="500" height="420" rx="6" fill="#f7f9fb" stroke="#aab4bf"/>
+  <text x="920" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#20242a">ITRS</text>
+  <text x="920" y="118" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4c5661">вращается вместе с Землёй</text>
+
+  <circle cx="920" cy="275" r="82" fill="#d9edf7" stroke="#356b91" stroke-width="2"/>
+  <ellipse cx="920" cy="275" rx="82" ry="30" fill="none" stroke="#6b8ba4" stroke-width="1.2"/>
+  <ellipse cx="920" cy="275" rx="29" ry="82" fill="none" stroke="#6b8ba4" stroke-width="1.2"/>
+  <path d="M854 263 C882 222, 922 217, 955 238 C980 254, 991 288, 970 316 C942 345, 889 341, 861 310 Z" fill="#8fc48a" opacity="0.85"/>
+  <circle cx="920" cy="275" r="5" fill="#20242a"/>
+  <text x="930" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#20242a">O</text>
+
+  <line x1="920" y1="275" x2="1038" y2="213" stroke="#a33a32" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <line x1="920" y1="275" x2="990" y2="372" stroke="#245b8f" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <line x1="920" y1="275" x2="920" y2="137" stroke="#555" stroke-width="3" marker-end="url(#arrow-gray)"/>
+  <text x="1048" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#a33a32">X<tspan baseline-shift="sub" font-size="12">I</tspan></text>
+  <text x="994" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#245b8f">Y<tspan baseline-shift="sub" font-size="12">I</tspan></text>
+  <text x="928" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#555">Z<tspan baseline-shift="sub" font-size="12">I</tspan></text>
+  <path d="M1004 152 A112 112 0 0 1 1060 258" fill="none" stroke="#555" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="1067" y="149" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4c5661">ω<tspan baseline-shift="sub" font-size="11">E</tspan></text>
+  <text x="695" y="410" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">X<tspan baseline-shift="sub" font-size="9">I</tspan><tspan baseline-shift="baseline">: к пересечению экватора и опорного меридиана IERS</tspan></text>
+  <text x="695" y="432" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">Z<tspan baseline-shift="sub" font-size="9">I</tspan><tspan baseline-shift="baseline">: к опорному полюсу IERS</tspan></text>
+  <text x="695" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#4c5661">Y<tspan baseline-shift="sub" font-size="9">I</tspan><tspan baseline-shift="baseline">: дополняет систему до правой тройки</tspan></text>
+
+  <line x1="545" y1="236" x2="655" y2="236" stroke="#245b8f" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+  <line x1="655" y1="310" x2="545" y2="310" stroke="#a33a32" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+  <text x="600" y="222" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#245b8f">R(t)</text>
+  <text x="600" y="336" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#a33a32">R<tspan baseline-shift="super" font-size="11">T</tspan>(t)</text>
+
+  <rect x="185" y="505" width="830" height="68" rx="6" fill="#f1f4f7" stroke="#aab4bf"/>
+  <text x="600" y="546" text-anchor="middle" font-family="Cambria Math, Times New Roman, serif" font-size="20" fill="#20242a">
+    <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="13">ITRS</tspan>
+    <tspan baseline-shift="baseline"> = R(t) </tspan>
+    <tspan font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="13">GCRS</tspan>
+    <tspan baseline-shift="baseline">,    </tspan>
+    <tspan font-style="italic">a</tspan><tspan baseline-shift="sub" font-size="13">GCRS</tspan>
+    <tspan baseline-shift="baseline"> = R</tspan><tspan baseline-shift="super" font-size="13">T</tspan><tspan baseline-shift="baseline">(t) </tspan>
+    <tspan font-style="italic">a</tspan><tspan baseline-shift="sub" font-size="13">ITRS</tspan>
+  </text>
+</svg>

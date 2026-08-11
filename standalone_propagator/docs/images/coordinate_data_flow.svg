@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 7; }
+      .model { fill: #eef6ff; stroke: #1f5aa6; stroke-width: 2; rx: 7; }
+      .result { fill: #edf8f4; stroke: #00866e; stroke-width: 2; rx: 7; }
+      .title { font: 700 23px Arial, sans-serif; fill: #172033; }
+      .text { font: 18px Arial, sans-serif; fill: #172033; text-anchor: middle; }
+      .small { font: 15px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .arrow { fill: none; stroke: #334155; stroke-width: 2.3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text class="title" x="600" y="38" text-anchor="middle">Преобразование координат при вычислении сил</text>
+
+  <rect class="box" x="35" y="90" width="245" height="90"/>
+  <text class="text" x="157" y="126">Состояние r, v</text>
+  <text class="small" x="157" y="153">GCRS, SI</text>
+
+  <rect class="box" x="380" y="90" width="245" height="90"/>
+  <text class="text" x="502" y="126">Положение r</text>
+  <text class="small" x="502" y="153">ITRS, SI</text>
+
+  <rect class="box" x="725" y="90" width="270" height="90"/>
+  <text class="text" x="860" y="126">Геодезические</text>
+  <text class="small" x="860" y="153">широта, долгота, высота</text>
+
+  <rect class="model" x="345" y="270" width="315" height="90"/>
+  <text class="text" x="502" y="306">EGM2008</text>
+  <text class="small" x="502" y="333">ITRS → GCRS</text>
+
+  <rect class="model" x="705" y="270" width="310" height="90"/>
+  <text class="text" x="860" y="306">NRLMSISE-00 + drag</text>
+  <text class="small" x="860" y="333">ускорение в GCRS</text>
+
+  <rect class="result" x="455" y="430" width="290" height="90"/>
+  <text class="text" x="600" y="466">Суммарное ускорение</text>
+  <text class="small" x="600" y="493">a в GCRS</text>
+
+  <path class="arrow" d="M280 135 H370"/>
+  <text class="small" x="325" y="118">UTC + EOP</text>
+  <path class="arrow" d="M625 135 H715"/>
+  <path class="arrow" d="M502 180 V260"/>
+  <path class="arrow" d="M860 180 V260"/>
+  <path class="arrow" d="M502 360 V400 H550 V420"/>
+  <path class="arrow" d="M860 360 V400 H650 V420"/>
+</svg>

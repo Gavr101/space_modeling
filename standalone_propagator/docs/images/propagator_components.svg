@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1450" viewBox="0 0 1200 1450" role="img" aria-labelledby="title desc">
+  <title id="title">Компоненты собственного пропагатора propagator</title>
+  <desc id="desc">Схема реальных классов, параметров, методов и функций собственного пропагатора с направлением вызовов и зависимостями от данных.</desc>
+  <defs>
+    <marker id="arrow-call" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#245b78"/>
+    </marker>
+    <marker id="arrow-use" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#6b737b"/>
+    </marker>
+    <style>
+      .sans { font-family: "Segoe UI", Arial, sans-serif; }
+      .title { font-size: 25px; font-weight: 650; fill: #20242a; }
+      .group-title { font-size: 20px; font-weight: 650; fill: #ffffff; }
+      .block-title { font-size: 16px; font-weight: 650; fill: #20242a; }
+      .body { font-size: 14px; fill: #30373d; }
+      .small { font-size: 13px; fill: #4f5962; }
+      .code { font-family: Consolas, "Courier New", monospace; font-size: 13px; fill: #27313a; }
+      .call { fill: none; stroke: #245b78; stroke-width: 2.5; marker-end: url(#arrow-call); }
+      .exchange { fill: none; stroke: #245b78; stroke-width: 2.5; marker-start: url(#arrow-call); marker-end: url(#arrow-call); }
+      .use { fill: none; stroke: #6b737b; stroke-width: 2; stroke-dasharray: 7 5; marker-end: url(#arrow-use); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1450" fill="#ffffff"/>
+  <text x="600" y="38" text-anchor="middle" class="sans title">Компоненты propagator: данные, методы и вызовы</text>
+  <line x1="340" y1="65" x2="395" y2="65" class="call"/>
+  <text x="405" y="70" class="sans small">вызов</text>
+  <line x1="520" y1="65" x2="575" y2="65" class="use"/>
+  <text x="585" y="70" class="sans small">служебная функция или данные модели</text>
+
+  <!-- DOP853 -->
+  <rect x="35" y="210" width="300" height="260" rx="6" fill="#fff7e8" stroke="#b67922" stroke-width="2"/>
+  <rect x="35" y="210" width="300" height="48" rx="6" fill="#a96917"/>
+  <rect x="35" y="252" width="300" height="6" fill="#a96917"/>
+  <text x="185" y="241" text-anchor="middle" class="sans group-title">[funct] dop853_propagate</text>
+  <text x="58" y="290" class="sans block-title">интегратор SciPy DOP853</text>
+  <text x="58" y="316" class="sans small">module: propagation.py</text>
+  <text x="58" y="342" class="sans code">[param] y0, epoch, times</text>
+  <text x="58" y="368" class="sans code">[param] rtol, atol</text>
+  <text x="58" y="398" class="sans code">[calls] acceleration(t, y)</text>
+  <text x="58" y="426" class="sans body">адаптивно интегрирует dy/dt</text>
+  <text x="58" y="454" class="sans code">[return] times, states</text>
+
+  <!-- Spacecraft и вложенные параметры -->
+  <rect x="375" y="95" width="790" height="500" rx="6" fill="#f5f8fb" stroke="#245b78" stroke-width="2.5"/>
+  <rect x="375" y="95" width="790" height="50" rx="6" fill="#245b78"/>
+  <rect x="375" y="139" width="790" height="6" fill="#245b78"/>
+  <text x="770" y="127" text-anchor="middle" class="sans group-title">[dataclass] Spacecraft · spacecraft.py</text>
+
+  <rect x="398" y="165" width="355" height="215" rx="5" fill="#eef6ec" stroke="#4f7b4c"/>
+  <text x="416" y="193" class="sans block-title">[param] parameters</text>
+  <text x="416" y="219" class="sans body">[dataclass] SpacecraftParameters</text>
+  <text x="416" y="242" class="sans small">forces.py · баллистические свойства КА</text>
+  <line x1="416" y1="255" x2="735" y2="255" stroke="#b7cab4"/>
+  <text x="416" y="282" class="sans code">mass_kg</text>
+  <text x="590" y="282" class="sans code">area_m2</text>
+  <text x="416" y="311" class="sans code">drag_coefficient</text>
+  <text x="590" y="311" class="sans code">C_R (reflectivity)</text>
+  <text x="416" y="350" class="sans small">Передаётся drag, SRP и излучению Земли</text>
+
+  <rect x="777" y="165" width="365" height="215" rx="5" fill="#f8f2e8" stroke="#9a6b2c"/>
+  <text x="795" y="193" class="sans block-title">[param] forces</text>
+  <text x="795" y="219" class="sans body">[dataclass] ForceSettings</text>
+  <text x="795" y="242" class="sans small">forces.py · выбор физических моделей</text>
+  <line x1="795" y1="255" x2="1124" y2="255" stroke="#d7c5a9"/>
+  <text x="795" y="278" class="sans code">gravity_degree, gravity_order</text>
+  <text x="795" y="302" class="sans code">density_model</text>
+  <text x="795" y="326" class="sans code">third_body_sun, third_body_moon</text>
+  <text x="795" y="350" class="sans code">solar_radiation_pressure</text>
+  <text x="795" y="374" class="sans code">earth_radiation_model, tide_model</text>
+
+  <rect x="398" y="400" width="744" height="62" rx="5" fill="#f0f2f4" stroke="#9ca5ad"/>
+  <text x="416" y="425" class="sans code">[param] gravity_coefficients_file, space_weather_file</text>
+  <text x="416" y="449" class="sans code">[param] rtol, atol</text>
+
+  <rect x="398" y="480" width="744" height="92" rx="5" fill="#eaf3f8" stroke="#5c8aa5"/>
+  <text x="416" y="507" class="sans code">[method] propagate()</text>
+  <text x="416" y="532" class="sans code">[method] acceleration()</text>
+  <text x="765" y="532" class="sans code">[method] acceleration_components()</text>
+  <text x="416" y="557" class="sans small">Единственная публичная точка входа — propagate(); остальные методы собирают правую часть ОДУ.</text>
+
+  <!-- Двунаправленный цикл: запуск интегратора и запрос производной -->
+  <path d="M335 398 H355 V532 H398" class="exchange"/>
+
+  <!-- Переход к функциям сил -->
+  <path d="M770 595 V650" class="call"/>
+  <text x="785" y="626" class="sans small">вызывает включённые функции по ForceSettings</text>
+
+  <!-- Отдельные функции моделей сил -->
+  <rect x="35" y="650" width="1130" height="420" rx="6" fill="#fbfbfa" stroke="#8a4b45" stroke-width="2.5"/>
+  <rect x="35" y="650" width="1130" height="50" rx="6" fill="#8a4b45"/>
+  <rect x="35" y="694" width="1130" height="6" fill="#8a4b45"/>
+  <text x="600" y="682" text-anchor="middle" class="sans group-title">Отдельные функции моделей сил</text>
+  <text x="600" y="724" text-anchor="middle" class="sans small">каждый блок — самостоятельная [funct], возвращающая вектор aᵢ в GCRS, м/с²</text>
+
+  <rect x="60" y="745" width="525" height="82" rx="5" fill="#edf3f8" stroke="#517c9b"/>
+  <text x="78" y="773" class="sans block-title">[funct] egm2008_acceleration_gcrs()</text>
+  <text x="78" y="800" class="sans small">gravity.py · гравитация Земли</text>
+
+  <rect x="615" y="745" width="525" height="82" rx="5" fill="#f5f0e8" stroke="#96703b"/>
+  <text x="633" y="773" class="sans block-title">[funct] third_body_acceleration()</text>
+  <text x="633" y="800" class="sans small">forces.py · Солнце или Луна</text>
+
+  <rect x="60" y="850" width="525" height="82" rx="5" fill="#eef6ec" stroke="#568052"/>
+  <text x="78" y="878" class="sans block-title">[funct] drag_acceleration()</text>
+  <text x="78" y="905" class="sans small">forces.py · NRLMSISE-00 / exp</text>
+
+  <rect x="615" y="850" width="525" height="82" rx="5" fill="#fff7e5" stroke="#b78320"/>
+  <text x="633" y="878" class="sans block-title">[funct] solar_radiation_pressure_acceleration()</text>
+  <text x="633" y="905" class="sans small">forces.py · давление света и коническая тень</text>
+
+  <rect x="60" y="955" width="525" height="82" rx="5" fill="#f6f1f7" stroke="#806186"/>
+  <text x="78" y="983" class="sans block-title">[funct] earth_radiation_acceleration()</text>
+  <text x="78" y="1010" class="sans small">forces.py · инфракрасный поток Земли</text>
+
+  <rect x="615" y="955" width="525" height="82" rx="5" fill="#f5eeee" stroke="#9b5a55"/>
+  <text x="633" y="983" class="sans block-title">[funct] solid_earth_tide_acceleration()</text>
+  <text x="633" y="1010" class="sans small">forces.py · твёрдотельные приливы</text>
+
+  <!-- Служебные функции и данные -->
+  <rect x="35" y="1130" width="760" height="270" rx="6" fill="#edf7f5" stroke="#337c70" stroke-width="2"/>
+  <rect x="35" y="1130" width="760" height="48" rx="6" fill="#337c70"/>
+  <rect x="35" y="1172" width="760" height="6" fill="#337c70"/>
+  <text x="415" y="1161" text-anchor="middle" class="sans group-title">[module] frames.py · время, координаты, эфемериды</text>
+  <text x="58" y="1212" class="sans code">[funct/time] datetime_from_epoch_seconds()</text>
+  <text x="58" y="1242" class="sans code">[funct/frame] gcrs_to_itrs_rotation()</text>
+  <text x="58" y="1272" class="sans code">[funct/frame] gcrs_position_to_geodetic()</text>
+  <text x="405" y="1212" class="sans code">[funct/ephemeris] body_position_gcrs()</text>
+  <text x="405" y="1242" class="sans code">[funct/frame] co_rotating_atmosphere_velocity_gcrs()</text>
+  <text x="58" y="1320" class="sans small">Внутри: astropy.time.Time, GCRS, CIRS, ITRS и локальные таблицы IERS/EOP.</text>
+  <text x="58" y="1352" class="sans small">Функции не хранят состояние; аргумент времени равен epoch_seconds + t_seconds.</text>
+
+  <rect x="825" y="1130" width="340" height="270" rx="6" fill="#f1f3f4" stroke="#737d85" stroke-width="2"/>
+  <rect x="825" y="1130" width="340" height="48" rx="6" fill="#626c74"/>
+  <rect x="825" y="1172" width="340" height="6" fill="#626c74"/>
+  <text x="995" y="1161" text-anchor="middle" class="sans group-title">Данные моделей</text>
+  <text x="850" y="1216" class="sans code">[data] egm2008.gfc</text>
+  <text x="850" y="1242" class="sans small">коэффициенты C̄ₙₘ, S̄ₙₘ</text>
+  <text x="850" y="1286" class="sans code">[data] SW-All.csv</text>
+  <text x="850" y="1312" class="sans small">F10.7 и Ap для NRLMSISE-00</text>
+  <text x="850" y="1356" class="sans code">[data] IERS/EOP</text>
+  <text x="850" y="1382" class="sans small">локальные таблицы Astropy</text>
+
+  <path d="M415 1070 V1130" class="use"/>
+  <text x="430" y="1105" class="sans small">часть моделей использует frames.py</text>
+  <path d="M995 1130 V1070" class="use"/>
+  <text x="1010" y="1105" class="sans small">модели читают данные</text>
+  <path d="M825 1360 H795" class="use"/>
+</svg>

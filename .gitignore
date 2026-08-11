@@ -10,6 +10,7 @@ data/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
 
 # IDE и редакторы
 .vscode/
@@ -34,3 +35,4 @@ notebooks_backup/
 
 # Вспомогательное
 AGENTS.md
+tmp/

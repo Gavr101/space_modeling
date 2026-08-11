@@ -1,0 +1,1629 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  russian,
+  a4paper,
+]{article}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+  \setmainfont[]{Arial}
+  \setsansfont[]{Arial}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdflang={ru-RU},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=18mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs}
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+% Служебная настройка PDF: рисунки остаются рядом с местом их упоминания.
+% Файл подключается только при сборке Pandoc и не отображается в Markdown.
+\makeatletter
+\renewenvironment{figure}[1][]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  \def\@captype{figure}\centering
+}{%
+  \end{minipage}\par\medskip
+}
+\makeatother
+\ifxetex
+  % Load polyglossia as late as possible: uses bidi with RTL langages (e.g. Hebrew, Arabic)
+  \usepackage{polyglossia}
+  \setmainlanguage[]{russian}
+\else
+  \usepackage[shorthands=off,main=russian]{babel}
+\fi
+\ifluatex
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\author{}
+\date{}
+
+\begin{document}
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\hypertarget{ux440ux443ux43aux43eux432ux43eux434ux441ux442ux432ux43e-ux43fux43e-ux438ux441ux43fux43eux43bux44cux437ux43eux432ux430ux43dux438ux44e-propagator}{%
+\section{\texorpdfstring{Руководство по использованию
+\texttt{propagator}}{Руководство по использованию propagator}}\label{ux440ux443ux43aux43eux432ux43eux434ux441ux442ux432ux43e-ux43fux43e-ux438ux441ux43fux43eux43bux44cux437ux43eux432ux430ux43dux438ux44e-propagator}}
+
+Документ определяет назначение, интерфейс, математические модели и
+ограничения собственного численного пропагатора
+\texttt{propagator.Spacecraft}. Пропагатор вычисляет состояние
+околоземного космического аппарата в заданные моменты времени путём
+интегрирования уравнений движения с выбранным набором физических сил.
+
+\hypertarget{ux43eux433ux43bux430ux432ux43bux435ux43dux438ux435}{%
+\subsection{Оглавление}\label{ux43eux433ux43bux430ux432ux43bux435ux43dux438ux435}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \protect\hyperlink{ux441ux43eux43aux440ux430ux449ux435ux43dux438ux44f-ux438-ux43eux431ux43eux437ux43dux430ux447ux435ux43dux438ux44f}{Сокращения
+  и обозначения}
+\item
+  \protect\hyperlink{ux443ux441ux442ux430ux43dux43eux432ux43aux430-ux438-ux43fux435ux440ux432ux44bux439-ux437ux430ux43fux443ux441ux43a}{Установка
+  и первый запуск}
+\item
+  \protect\hyperlink{ux43aux43eux43cux43fux43eux43dux435ux43dux442ux44b-ux43fux440ux43eux43fux430ux433ux430ux442ux43eux440ux430}{Компоненты
+  пропагатора}
+\item
+  \protect\hyperlink{ux441ux438ux441ux442ux435ux43cux44b-ux43aux43eux43eux440ux434ux438ux43dux430ux442-ux438-ux432ux440ux435ux43cux44f}{Системы
+  координат и время}
+\item
+  \protect\hyperlink{ux445ux43eux434-ux440ux430ux441ux447ux451ux442ux430}{Ход
+  расчёта}
+\item
+  \protect\hyperlink{ux43cux43eux434ux435ux43bux438-ux441ux438ux43b}{Модели
+  сил}
+\item
+  \protect\hyperlink{ux445ux430ux440ux430ux43aux442ux435ux440ux43dux44bux435-ux432ux435ux43bux438ux447ux438ux43dux44b-ux441ux438ux43b}{Характерные
+  величины сил}
+\item
+  \protect\hyperlink{ux431ux430ux43bux43bux438ux441ux442ux438ux447ux435ux441ux43aux438ux435-ux43fux430ux440ux430ux43cux435ux442ux440ux44b-ux43eux431ux44aux435ux43aux442ux430}{Баллистические
+  параметры объекта}
+\item
+  \protect\hyperlink{ux43fux440ux43eux432ux435ux440ux43aux430-ux43eux442ux43dux43eux441ux438ux442ux435ux43bux44cux43dux43e-orekit-ux438-ux442ux43eux447ux43dux44bux445-ux43eux440ux431ux438ux442}{Проверка
+  относительно Orekit и точных орбит}
+\item
+  \protect\hyperlink{ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux44f-ux442ux435ux43aux443ux449ux435ux439-ux43cux43eux434ux435ux43bux438}{Ограничения
+  текущей модели}
+\end{enumerate}
+
+\hypertarget{ux441ux43eux43aux440ux430ux449ux435ux43dux438ux44f-ux438-ux43eux431ux43eux437ux43dux430ux447ux435ux43dux438ux44f}{%
+\subsection{Сокращения и
+обозначения}\label{ux441ux43eux43aux440ux430ux449ux435ux43dux438ux44f-ux438-ux43eux431ux43eux437ux43dux430ux447ux435ux43dux438ux44f}}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Сокращение\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Расшифровка\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Смысл в проекте\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+КА\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+космический аппарат\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+моделируемый объект\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+SI\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+International System of Units\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+метры, секунды, килограммы, м/с и м/с²\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+UTC\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Coordinated Universal Time\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+шкала календарной эпохи расчёта\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+POSIX\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Portable Operating System Interface time\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+число секунд, задающее UTC-эпоху в API\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GCRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Geocentric Celestial Reference System\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+геоцентрическая небесная, квазиинерциальная система\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ITRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+International Terrestrial Reference System\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+геоцентрическая система, вращающаяся вместе с Землёй\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ICRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+International Celestial Reference System\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+небесная система, относительно которой ориентирована GCRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IERS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+International Earth Rotation and Reference Systems Service\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+источник параметров вращения и ориентации Земли\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+CIRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Celestial Intermediate Reference System\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+промежуточная небесная система внутри перехода GCRS → ITRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+EOP\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Earth Orientation Parameters\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+параметры перехода между GCRS и ITRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IRP\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+IERS Reference Pole\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+опорный полюс, задающий ось Z системы ITRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IRM\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+IERS Reference Meridian\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+опорный меридиан, задающий направление оси X системы ITRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+EGM2008\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Earth Gravitational Model 2008\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+модель гравитационного поля Земли\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ICGEM\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+International Centre for Global Earth Models\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+формат и соглашения коэффициентов \texttt{.gfc}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+DOP853\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Dormand-Prince 8(5,3)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+явный адаптивный метод интегрирования восьмого порядка\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+NRLMSISE-00\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+NRL Mass Spectrometer and Incoherent Scatter Radar model 2000\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+эмпирическая модель верхней атмосферы\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+SRP\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Solar Radiation Pressure\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+давление солнечного излучения\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IR\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+infrared radiation\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+инфракрасное излучение Земли\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+EOF\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Sentinel Earth Explorer orbit file\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+XML-файл опорной орбиты Sentinel\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+SP3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+Standard Product 3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+формат точных орбит GNSS и низкоорбитальных КА\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(C_D\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+drag coefficient\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+коэффициент аэродинамического сопротивления\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(C_R\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+radiation coefficient\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+коэффициент взаимодействия с излучением\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\(R,T,N\)\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+radial, transverse, normal\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+локальные направления орбитального базиса; в интеграторе не
+используются\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{ux443ux441ux442ux430ux43dux43eux432ux43aux430-ux438-ux43fux435ux440ux432ux44bux439-ux437ux430ux43fux443ux441ux43a}{%
+\subsection{Установка и первый
+запуск}\label{ux443ux441ux442ux430ux43dux43eux432ux43aux430-ux438-ux43fux435ux440ux432ux44bux439-ux437ux430ux43fux443ux441ux43a}}
+
+Поддерживаемая конфигурация использует Python 3.12 и стандартное
+окружение \texttt{venv}. Команды установки приведены в корневом
+\texttt{README.md}. После установки зависимостей объект создаётся из
+баллистических параметров и настроек моделей сил:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+
+\ImportTok{from}\NormalTok{ propagator }\ImportTok{import}\NormalTok{ ForceSettings, Spacecraft, SpacecraftParameters}
+
+\NormalTok{spacecraft }\OperatorTok{=}\NormalTok{ Spacecraft(}
+\NormalTok{    parameters}\OperatorTok{=}\NormalTok{SpacecraftParameters(}
+\NormalTok{        mass\_kg}\OperatorTok{=}\FloatTok{438.0}\NormalTok{,}
+\NormalTok{        area\_m2}\OperatorTok{=}\FloatTok{1.1}\NormalTok{,}
+\NormalTok{        drag\_coefficient}\OperatorTok{=}\FloatTok{2.2}\NormalTok{,}
+\NormalTok{        reflectivity\_coefficient}\OperatorTok{=}\FloatTok{1.3}\NormalTok{,}
+\NormalTok{    ),}
+\NormalTok{    forces}\OperatorTok{=}\NormalTok{ForceSettings(}
+\NormalTok{        gravity\_degree}\OperatorTok{=}\DecValTok{8}\NormalTok{,}
+\NormalTok{        gravity\_order}\OperatorTok{=}\DecValTok{8}\NormalTok{,}
+\NormalTok{        density\_model}\OperatorTok{=}\StringTok{"nrlmsise00"}\NormalTok{,}
+\NormalTok{        third\_body\_sun}\OperatorTok{=}\VariableTok{True}\NormalTok{,}
+\NormalTok{        third\_body\_moon}\OperatorTok{=}\VariableTok{True}\NormalTok{,}
+\NormalTok{        solar\_radiation\_pressure}\OperatorTok{=}\VariableTok{True}\NormalTok{,}
+\NormalTok{        earth\_radiation\_model}\OperatorTok{=}\VariableTok{False}\NormalTok{,}
+\NormalTok{        tide\_model}\OperatorTok{=}\VariableTok{True}\NormalTok{,}
+\NormalTok{    ),}
+\NormalTok{)}
+
+\NormalTok{initial\_state }\OperatorTok{=}\NormalTok{ np.array([x, y, z, vx, vy, vz], dtype}\OperatorTok{=}\BuiltInTok{float}\NormalTok{)}
+\NormalTok{times, states }\OperatorTok{=}\NormalTok{ spacecraft.propagate(}
+\NormalTok{    initial\_state,}
+\NormalTok{    epoch\_seconds}\OperatorTok{=}\NormalTok{epoch\_unix\_utc,}
+\NormalTok{    duration\_seconds}\OperatorTok{=}\DecValTok{3} \OperatorTok{*} \FloatTok{3600.0}\NormalTok{,}
+\NormalTok{    step\_seconds}\OperatorTok{=}\FloatTok{120.0}\NormalTok{,}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{initial\_state} должен содержать состояние GCRS в единицах SI.
+Возвращаемый массив \texttt{times} имеет форму \texttt{(N,)}, а
+\texttt{states} - форму \texttt{(N,\ 6)}. Параметр
+\texttt{step\_seconds} определяет сетку выдачи; внутренний шаг DOP853
+выбирается адаптивно.
+
+\hypertarget{ux43aux43eux43cux43fux43eux43dux435ux43dux442ux44b-ux43fux440ux43eux43fux430ux433ux430ux442ux43eux440ux430}{%
+\subsection{Компоненты
+пропагатора}\label{ux43aux43eux43cux43fux43eux43dux435ux43dux442ux44b-ux43fux440ux43eux43fux430ux433ux430ux442ux43eux440ux430}}
+
+\begin{figure}
+\centering
+\includegraphics{images/propagator_components.png}
+\caption{Компоненты собственного пропагатора}
+\end{figure}
+
+На схеме рамка внутри \texttt{{[}dataclass{]}\ Spacecraft} означает поле
+объекта: \texttt{SpacecraftParameters} действительно хранится в
+\texttt{Spacecraft.parameters}, а \texttt{ForceSettings} --- в
+\texttt{Spacecraft.forces}. Это композиция данных, не наследование.
+Префиксы \texttt{{[}param{]}}, \texttt{{[}method{]}} и
+\texttt{{[}funct{]}} отличают параметры, методы объекта и свободные
+функции модулей.
+
+Единая двунаправленная стрелка между \texttt{Spacecraft} и
+\texttt{dop853\_propagate()} обозначает один вычислительный цикл:
+\texttt{Spacecraft.propagate()} запускает интегратор, а интегратор
+многократно запрашивает у \texttt{Spacecraft.acceleration()} производную
+состояния.
+
+Связи читаются в следующем порядке:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Пользователь вызывает \texttt{{[}method{]}\ Spacecraft.propagate()}.
+\item
+  Метод передаёт себя и начальное состояние в
+  \texttt{{[}funct{]}\ dop853\_propagate()}.
+\item
+  DOP853 многократно вызывает
+  \texttt{{[}method{]}\ Spacecraft.acceleration()} для своих внутренних
+  значений времени и состояния.
+\item
+  \texttt{acceleration\_components()} по \texttt{ForceSettings} вызывает
+  только включённые функции сил. Каждый блок силы возвращает один вектор
+  ускорения в GCRS.
+\item
+  \texttt{acceleration()} суммирует компоненты и возвращает DOP853
+  правую часть ОДУ.
+\item
+  Функции сил при необходимости используют \texttt{frames.py}:
+  абсолютное UTC-время, переход GCRS ↔ ITRS, геодезические координаты и
+  эфемериды Солнца и Луны.
+\end{enumerate}
+
+\texttt{frames.py} - модуль функций, а не класс. Его временная часть
+включает функцию:
+
+\texttt{datetime\_from\_epoch\_seconds()}
+
+Объекты \texttt{astropy.time.Time} создаются внутри функций
+преобразования систем координат и эфемерид.
+
+\hypertarget{ux441ux438ux441ux442ux435ux43cux44b-ux43aux43eux43eux440ux434ux438ux43dux430ux442-ux438-ux432ux440ux435ux43cux44f}{%
+\subsection{Системы координат и
+время}\label{ux441ux438ux441ux442ux435ux43cux44b-ux43aux43eux43eux440ux434ux438ux43dux430ux442-ux438-ux432ux440ux435ux43cux44f}}
+
+\hypertarget{ux447ux442ux43e-ux44fux432ux43bux44fux435ux442ux441ux44f-ux441ux438ux441ux442ux435ux43cux43eux439-ux43aux43eux43eux440ux434ux438ux43dux430ux442}{%
+\subsubsection{Что является системой
+координат}\label{ux447ux442ux43e-ux44fux432ux43bux44fux435ux442ux441ux44f-ux441ux438ux441ux442ux435ux43cux43eux439-ux43aux43eux43eux440ux434ux438ux43dux430ux442}}
+
+В расчёте не следует смешивать рабочие системы координат, стандарт
+ориентации осей и организацию, публикующую исходные данные:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Обозначение\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Что это\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Участие в \texttt{propagator}\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GCRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+геоцентрическая небесная система\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+основная рабочая система состояния и ускорений\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ITRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+земная геоцентрическая система\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+внутренняя система для EGM2008, атмосферы и геодезических
+координат\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ICRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+международный стандарт небесных направлений\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+задаёт ориентацию осей GCRS и эфемерид; состояние КА в ICRS не
+хранится\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+IERS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+международная служба, не система координат\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+публикует EOP, необходимые Astropy для перехода GCRS ↔ ITRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+CIRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+промежуточная небесная система\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+используется внутри Astropy; из публичного API не видна\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Отдельное преобразование состояния КА в ICRS не выполняется: ICRS
+определяет ориентацию осей GCRS. Данные IERS участвуют в расчёте
+косвенно: таблицы EOP используются при построении каждой матрицы GCRS →
+ITRS.
+
+\hypertarget{gcrs}{%
+\subsubsection{GCRS}\label{gcrs}}
+
+GCRS имеет начало в центре масс Земли. Оси кинематически не вращаются
+относительно ICRS и потому не вращаются вместе с поверхностью Земли:
+
+\begin{itemize}
+\tightlist
+\item
+  ось \(X_G\) направлена к нулевой точке прямого восхождения ICRS; это
+  направление очень близко к среднему весеннему равноденствию эпохи
+  J2000;
+\item
+  ось \(Z_G\) направлена к северному полюсу ICRS, близкому к среднему
+  небесному полюсу эпохи J2000;
+\item
+  ось \(Y_G\) дополняет оси \(X_G\) и \(Z_G\) до правой
+  ортонормированной тройки.
+\end{itemize}
+
+ICRS реализует эти направления по наблюдениям далёких внегалактических
+источников. Поэтому фразы «близко к J2000» полезны для геометрической
+интуиции, но не являются точным определением GCRS.
+
+В GCRS положение задаётся декартовым вектором
+\texttt{r\_G\ =\ (x\_G,\ y\_G,\ z\_G)} в метрах. Вход и выход
+пропагатора содержат также декартову скорость
+\texttt{v\_G\ =\ (vx\_G,\ vy\_G,\ vz\_G)} в м/с:
+
+\[
+\mathbf y =
+\begin{bmatrix}
+\mathbf r_G \\ \mathbf v_G
+\end{bmatrix}
+=
+\begin{bmatrix}
+x & y & z & v_x & v_y & v_z
+\end{bmatrix}^{\mathsf T}.
+\]
+
+\hypertarget{itrs}{%
+\subsubsection{ITRS}\label{itrs}}
+
+ITRS также имеет начало в центре масс Земли, но её оси связаны с Землёй
+и вращаются вместе с ней:
+
+\begin{itemize}
+\tightlist
+\item
+  ось \(Z_I\) направлена к опорному полюсу IERS (IRP);
+\item
+  ось \(X_I\) лежит в опорной экваториальной плоскости и направлена в
+  точку её пересечения с опорным меридианом IERS (IRM), близким к
+  Гринвичскому;
+\item
+  ось \(Y_I\) дополняет оси \(X_I\) и \(Z_I\) до правой тройки и
+  направлена примерно по долготе 90° в.д.
+\end{itemize}
+
+Положение в ITRS задаётся декартовым вектором
+\texttt{r\_I\ =\ (x\_I,\ y\_I,\ z\_I)} в метрах. В текущей реализации он
+существует только внутри вычисления сил: полное состояние КА в ITRS не
+сохраняется. В ITRS постоянны коэффициенты EGM2008 и направление
+принятого вектора угловой скорости Земли. Матрица перехода зависит от
+UTC-эпохи и EOP:
+
+\[
+\mathbf r_I = \mathbf R_{G\rightarrow I}(t)\,\mathbf r_G,
+\qquad
+\mathbf a_G = \mathbf R_{G\rightarrow I}^{\mathsf T}(t)\,\mathbf a_I.
+\]
+
+\begin{figure}
+\centering
+\includegraphics{images/gcrs_itrs_frames.png}
+\caption{Связь GCRS и ITRS}
+\end{figure}
+
+В коде матрица строится не простым поворотом на звёздное время, а
+цепочкой
+
+\[
+\mathbf R_{G\rightarrow I}(t)
+=\mathbf R_{\mathrm{CIRS}\rightarrow\mathrm{ITRS}}(t)
+\mathbf R_{\mathrm{GCRS}\rightarrow\mathrm{CIRS}}(t).
+\]
+
+Функции Astropy учитывают прецессию-нутацию, вращение Земли и движение
+полюса. Для этого им требуются UTC и таблицы EOP от IERS, в частности
+UT1−UTC и координаты полюса. Автоматическое скачивание IERS в проекте
+отключено.
+
+В текущем \texttt{.venv} установлен пакет
+\texttt{astropy-iers-data\ 0.2026.7.6.1.1.20}. Его локальная таблица
+\texttt{finals2000A.all} охватывает период с \textbf{1973-01-02 00:00
+UTC} по \textbf{2027-06-26 00:00 UTC}. Непрогнозная часть заканчивается
+2026-06-18, а с \textbf{2026-06-19} по конец таблицы используются
+предсказанные EOP. На дату проверки, 2026-08-11, таблица содержит данные
+примерно на 10,5 месяца вперёд, но это именно прогноз, точность которого
+снижается с горизонтом.
+
+Диапазон зависит от версии \texttt{astropy-iers-data}. Для
+воспроизводимого расчёта следует записывать версию пакета вместе с
+параметрами эксперимента. Для расчёта после 2027-06-26 пакет необходимо
+обновить; иначе Astropy выдаст предупреждение о сниженной точности и
+переход GCRS ↔ ITRS нельзя считать эталонным.
+
+Гармоническая гравитация вычисляется в ITRS, затем вектор ускорения
+возвращается в GCRS. Для сопротивления атмосферы скорость совместно
+вращающегося воздуха сначала строится в ITRS, а затем переводится в
+GCRS:
+
+\[
+\mathbf v_{\mathrm{atm},G}
+= \mathbf R_{G\rightarrow I}^{\mathsf T}
+\left(\boldsymbol\omega_E \times \mathbf r_I\right).
+\]
+
+\hypertarget{ux433ux435ux43eux434ux435ux437ux438ux447ux435ux441ux43aux438ux435-ux43aux43eux43eux440ux434ux438ux43dux430ux442ux44b}{%
+\subsubsection{Геодезические
+координаты}\label{ux433ux435ux43eux434ux435ux437ux438ux447ux435ux441ux43aux438ux435-ux43aux43eux43eux440ux434ux438ux43dux430ux442ux44b}}
+
+Широта \(\phi_g\), долгота \(\lambda\) и высота \(h\) над земным
+эллипсоидом получаются из ITRS-положения. Они нужны NRLMSISE-00.
+Геодезическая широта не равна геоцентрической: нормаль к эллипсоиду, как
+правило, не проходит через центр Земли.
+
+\begin{figure}
+\centering
+\includegraphics{images/geodetic_coordinates.png}
+\caption{Геодезическая и геоцентрическая широта}
+\end{figure}
+
+На рисунке \(Q\) - проекция положения КА на референц-эллипсоид по его
+нормали, \(h=PQ\) - геодезическая высота, \(\phi_g\) - угол нормали к
+плоскости экватора, а \(\phi_c\) - угол радиус-вектора с той же
+плоскостью.
+
+В этой системе положение записывается тройкой \texttt{(φ\_g,\ λ,\ h)}:
+геодезическая широта и долгота в градусах, высота в метрах. Это не
+отдельная система интегрирования: координаты вычисляются из
+\texttt{r\_I} только для NRLMSISE-00 и диагностики. Astropy использует
+для этого земной эллипсоид WGS84.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Представление положения\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Координаты\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Где используется\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GCRS, декартово\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{(x\_G,\ y\_G,\ z\_G)}, м\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+вход, интегрирование и результат \texttt{propagate()}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ITRS, декартово\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{(x\_I,\ y\_I,\ z\_I)}, м\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+EGM2008, вращение атмосферы и переход к геодезическим координатам\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+геодезическое на WGS84\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{(φ\_g,\ λ,\ h)}, градусы, градусы, метры\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+NRLMSISE-00 и диагностические графики\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ICRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+отдельная тройка для КА не формируется\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+только ориентация небесных осей и эфемерид\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{ux430ux43dux430ux43bux43eux433ux438ux438-ux441-ux43cux435ux442ux43eux434ux438ux447ux43aux43eux439}{%
+\subsubsection{Аналогии с
+методичкой}\label{ux430ux43dux430ux43bux43eux433ux438ux438-ux441-ux43cux435ux442ux43eux434ux438ux447ux43aux43eux439}}
+
+В методичке \texttt{ruk\_coordinate\_system\_v1.1.docx} используются
+близкие по назначению отечественные обозначения. Это аналогии, а не
+строгие равенства систем:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+В \texttt{propagator}\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Ближайший термин методички\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Сходство и различие\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+ITRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ГПСК\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+обе геоцентрические, земные и прямоугольные; оси направлены к опорному
+полюсу и нулевому меридиану\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+GCRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ФИСК J2000\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+обе квазиинерциальные и геоцентрические; GCRS имеет современное
+релятивистское определение IAU и ориентирована по ICRS, поэтому не
+тождественна ФИСК J2000\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+переход GCRS ↔ ITRS\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+переход ФИСК ↔ ГПСК\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+в обоих учитывается ориентация Земли; наша реализация Astropy/IERS
+учитывает прецессию-нутацию, вращение и движение полюса\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{(φ\_g,\ λ,\ h)}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ГГСК \texttt{(B,L,H)}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+одинаковый геодезический смысл; в коде используется WGS84, в методичке
+--- ПЗ-90.02\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+нет прямого аналога\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ГИПСК\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+ГИПСК методички упрощает ФИСК постоянным вращением Земли и отбрасывает
+прецессию, нутацию и движение полюса; \texttt{propagator} это упрощение
+не применяет\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+не используется\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+TEME\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+TEME характерна для SGP4 и не является системой состояния данного
+пропагатора\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{images/coordinate_data_flow.png}
+\caption{Преобразование координат при вычислении сил}
+\end{figure}
+
+\texttt{epoch\_seconds} задаёт начальную UTC-эпоху как POSIX timestamp.
+Внутреннее время \(t\) --- число SI-секунд от этой эпохи. Функция
+\texttt{datetime\_from\_epoch\_seconds()} строит абсолютный UTC-момент,
+а \texttt{astropy.time.Time} используется при вычислении матрицы
+вращения и положений Солнца и Луны для эпохи
+\texttt{epoch\_seconds\ +\ t}.
+
+\hypertarget{ux444ux43eux440ux43cux430ux442ux44b-ux43dux430ux447ux430ux43bux44cux43dux43eux433ux43e-ux441ux43eux441ux442ux43eux44fux43dux438ux44f}{%
+\subsubsection{Форматы начального
+состояния}\label{ux444ux43eux440ux43cux430ux442ux44b-ux43dux430ux447ux430ux43bux44cux43dux43eux433ux43e-ux441ux43eux441ux442ux43eux44fux43dux438ux44f}}
+
+\texttt{Spacecraft.propagate()} непосредственно принимает только один
+формат: одномерный массив из шести чисел
+\texttt{{[}x\_G,\ y\_G,\ z\_G,\ vx\_G,\ vy\_G,\ vz\_G{]}}. Координаты
+должны быть заданы в GCRS в метрах, скорости --- в GCRS в м/с. Начальная
+эпоха передаётся отдельно как \texttt{epoch\_seconds}, то есть
+POSIX-время в шкале UTC:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
+
+\NormalTok{initial\_state }\OperatorTok{=}\NormalTok{ np.array([x, y, z, vx, vy, vz], dtype}\OperatorTok{=}\BuiltInTok{float}\NormalTok{)}
+\NormalTok{times, states }\OperatorTok{=}\NormalTok{ spacecraft.propagate(}
+\NormalTok{    initial\_state,}
+\NormalTok{    epoch\_seconds}\OperatorTok{=}\NormalTok{epoch\_seconds,}
+\NormalTok{    duration\_seconds}\OperatorTok{=}\DecValTok{12} \OperatorTok{*} \DecValTok{3600}\NormalTok{,}
+\NormalTok{    step\_seconds}\OperatorTok{=}\DecValTok{60}\NormalTok{,}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Функция \texttt{propagator.reference.load\_reference\_orbit()}
+подготавливает такой вектор из файлов опорных орбит. Сейчас реализованы
+следующие источники:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.30\columnwidth}\raggedright
+Источник\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Поддерживаемые файлы\strut
+\end{minipage} & \begin{minipage}[b]{0.30\columnwidth}\raggedright
+Что делает загрузчик\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+Sentinel EOF\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{.EOF}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+читает XML-записи OSV в ITRS, переводит положение и скорость в GCRS и
+SI\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+SP3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{.sp3}, \texttt{.sp3.gz}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+читает точные орбиты выбранного \texttt{satellite\_id}; километры и дм/с
+переводит в SI, затем ITRS → GCRS\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+архив SP3\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{.zip} с одним \texttt{.sp3}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+извлекает SP3 в памяти и обрабатывает его так же; требуется
+\texttt{satellite\_id}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.30\columnwidth}\raggedright
+готовые массивы\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+\texttt{astropy.time.Time} и \texttt{numpy.ndarray} формы
+\texttt{(N,\ 6)}\strut
+\end{minipage} & \begin{minipage}[t]{0.30\columnwidth}\raggedright
+позволяют вручную создать \texttt{ReferenceOrbit} без файлового
+парсера\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Результат загрузки --- \texttt{ReferenceOrbit}: массив эпох
+\texttt{epochs} и массив состояний \texttt{states} формы
+\texttt{(N,\ 6)} в GCRS и SI. Для запуска из первой точки используются
+\texttt{reference.states{[}0{]}} и соответствующая эпоха
+\texttt{reference.epochs{[}0{]}}.
+
+CSV, JSON, CCSDS OEM, TLE/OMM и кеплеровы элементы отдельными
+загрузчиками пока не поддерживаются. Их можно использовать только после
+явного преобразования в декартов вектор GCRS в SI. В частности, TLE
+нельзя передавать напрямую: сначала требуется распространить элементы
+моделью SGP4 из TEME на начальную эпоху, а затем корректно перевести
+состояние TEME → GCRS.
+
+\hypertarget{ux445ux43eux434-ux440ux430ux441ux447ux451ux442ux430}{%
+\subsection{Ход
+расчёта}\label{ux445ux43eux434-ux440ux430ux441ux447ux451ux442ux430}}
+
+Пропагатор решает задачу Коши
+
+\[
+\dot{\mathbf y}(t)=
+\begin{bmatrix}
+\mathbf v(t) \\
+\displaystyle\sum_i \mathbf a_i(t,\mathbf r,\mathbf v)
+\end{bmatrix},
+\qquad
+\mathbf y(0)=\mathbf y_0.
+\]
+
+\begin{figure}
+\centering
+\includegraphics{images/propagation_flow.png}
+\caption{Цикл численного интегрирования}
+\end{figure}
+
+Цикл между DOP853 и вычислением производной повторяется на адаптивно
+выбранных внутренних шагах. Только после достижения конца интервала
+плотное решение вычисляется в \texttt{output\_times}. Поэтому
+\texttt{step\_seconds} задаёт шаг сохранения, а не внутренний шаг
+интегратора.
+
+По умолчанию относительный допуск равен \texttt{rtol\ =\ 1e-10},
+абсолютные допуски равны 1 мм для координат и 1 мкм/с для скоростей.
+
+\hypertarget{ux43cux43eux434ux435ux43bux438-ux441ux438ux43b}{%
+\subsection{Модели
+сил}\label{ux43cux43eux434ux435ux43bux438-ux441ux438ux43b}}
+
+\hypertarget{ux433ux440ux430ux432ux438ux442ux430ux446ux438ux44f-ux437ux435ux43cux43bux438-egm2008}{%
+\subsubsection{Гравитация Земли
+EGM2008}\label{ux433ux440ux430ux432ux438ux442ux430ux446ux438ux44f-ux437ux435ux43cux43bux438-egm2008}}
+
+В ITRS гравитационный потенциал записывается через полностью
+нормированные коэффициенты ICGEM:
+
+\[
+U(r,\varphi,\lambda)
+= \frac{\mu_E}{r}
+\left[
+1 + \sum_{n=2}^{N}
+\left(\frac{R_E}{r}\right)^n
+\sum_{m=0}^{\min(n,M)}
+\bar P_{nm}(\sin\varphi)
+\left(
+\bar C_{nm}\cos m\lambda +
+\bar S_{nm}\sin m\lambda
+\right)
+\right].
+\]
+
+Здесь \(N\) и \(M\) - выбранные степень и порядок, \(R_E\) - опорный
+радиус EGM2008, \(\varphi\) - геоцентрическая широта, \(\lambda\) -
+долгота. Фаза Кондона-Шортли \((-1)^m\) не используется.
+
+Ускорение получается аналитически:
+
+\[
+\mathbf a_E = \nabla U
+= a_r\,\mathbf e_r+a_\varphi\,\mathbf e_\varphi+a_\lambda\,\mathbf e_\lambda,
+\]
+
+\[
+a_r = -\frac{\mu_E}{r^2}
+\left[1+\sum_{n=2}^{N}(n+1)\left(\frac{R_E}{r}\right)^n
+\sum_m \bar P_{nm}\,T_{nm}\right],
+\]
+
+\[
+a_\varphi = \frac{\mu_E}{r^2}
+\sum_{n=2}^{N}\left(\frac{R_E}{r}\right)^n
+\sum_m \frac{\partial \bar P_{nm}}{\partial\varphi}\,T_{nm},
+\]
+
+\[
+a_\lambda = \frac{\mu_E}{r^2\cos\varphi}
+\sum_{n=2}^{N}\left(\frac{R_E}{r}\right)^n
+\sum_m m\bar P_{nm}
+\left(-\bar C_{nm}\sin m\lambda+\bar S_{nm}\cos m\lambda\right),
+\]
+
+где
+
+\[
+T_{nm}=\bar C_{nm}\cos m\lambda+\bar S_{nm}\sin m\lambda.
+\]
+
+Нормированные \(\bar P_{nm}\) и их производные вычисляются устойчивой
+трёхчленной рекурсией без факториалов. После перехода к декартовым
+компонентам вектор поворачивается из ITRS в GCRS.
+
+\hypertarget{ux441ux43eux43fux440ux43eux442ux438ux432ux43bux435ux43dux438ux435-ux430ux442ux43cux43eux441ux444ux435ux440ux44b}{%
+\subsubsection{Сопротивление
+атмосферы}\label{ux441ux43eux43fux440ux43eux442ux438ux432ux43bux435ux43dux438ux435-ux430ux442ux43cux43eux441ux444ux435ux440ux44b}}
+
+Ускорение drag направлено против скорости КА относительно вращающейся
+атмосферы:
+
+\[
+\mathbf a_D =
+-\frac{1}{2}\rho C_D\frac{A}{m}
+\lVert\mathbf v_{\mathrm{rel}}\rVert\mathbf v_{\mathrm{rel}},
+\qquad
+\mathbf v_{\mathrm{rel}}=\mathbf v_G-\mathbf v_{\mathrm{atm},G}.
+\]
+
+При \texttt{density\_model="nrlmsise00"} плотность \(\rho\) зависит от
+UTC, геодезической широты, долготы, высоты, солнечных индексов
+\(F_{10.7}\) и геомагнитного индекса \(A_p\). При
+\texttt{density\_model="exp"} используется контрольная модель
+
+\[
+\rho(h)=1.225\exp\left(-\frac{h}{8500}\right)\;\mathrm{kg\,m^{-3}}.
+\]
+
+Она слишком груба для точного LEO-прогноза и предназначена только для
+проверки чувствительности. Значение \texttt{None} полностью отключает
+сопротивление.
+
+\hypertarget{ux43fux440ux438ux442ux44fux436ux435ux43dux438ux435-ux441ux43eux43bux43dux446ux430-ux438-ux43bux443ux43dux44b}{%
+\subsubsection{Притяжение Солнца и
+Луны}\label{ux43fux440ux438ux442ux44fux436ux435ux43dux438ux435-ux441ux43eux43bux43dux446ux430-ux438-ux43bux443ux43dux44b}}
+
+Для каждого внешнего тела используется дифференциальное геоцентрическое
+ускорение:
+
+\[
+\mathbf a_{3b} = \mu_b
+\left[
+\frac{\mathbf r_b-\mathbf r}{\lVert\mathbf r_b-\mathbf r\rVert^3}
+-\frac{\mathbf r_b}{\lVert\mathbf r_b\rVert^3}
+\right].
+\]
+
+Второй член вычитает ускорение центра Земли от того же тела. Без него
+формула описывала бы движение относительно инерциального начала, а не
+относительно центра Земли. Положения Солнца и Луны берутся через Astropy
+в GCRS.
+
+\hypertarget{ux434ux430ux432ux43bux435ux43dux438ux435-ux441ux43eux43bux43dux435ux447ux43dux43eux433ux43e-ux438ux437ux43bux443ux447ux435ux43dux438ux44f}{%
+\subsubsection{Давление солнечного
+излучения}\label{ux434ux430ux432ux43bux435ux43dux438ux435-ux441ux43eux43bux43dux435ux447ux43dux43eux433ux43e-ux438ux437ux43bux443ux447ux435ux43dux438ux44f}}
+
+КА рассматривается как сфера с эффективной площадью \(A\):
+
+\[
+\mathbf a_{\mathrm{SRP}} =
+\nu\,P_0\left(\frac{\mathrm{AU}}{d_\odot}\right)^2
+C_R\frac{A}{m}
+\frac{\mathbf r-\mathbf r_\odot}{d_\odot},
+\qquad
+d_\odot=\lVert\mathbf r-\mathbf r_\odot\rVert.
+\]
+
+Здесь \(P_0=4.56\cdot10^{-6}\) Н/м², а \(\nu\in[0,1]\) - видимая доля
+солнечного диска. Она получается из геометрического перекрытия дисков
+Солнца и Земли, поэтому модель различает свет, полутень и полную тень.
+
+\hypertarget{ux438ux437ux43bux443ux447ux435ux43dux438ux435-ux437ux435ux43cux43bux438}{%
+\subsubsection{Излучение
+Земли}\label{ux438ux437ux43bux443ux447ux435ux43dux438ux435-ux437ux435ux43cux43bux438}}
+
+Текущая модель учитывает только изотропный радиальный IR-поток:
+
+\[
+\mathbf a_{\mathrm{ER}} =
+\frac{F_{\mathrm{IR}}}{c}
+\left(\frac{R_E}{r}\right)^2
+C_R\frac{A}{m}\frac{\mathbf r}{r},
+\qquad
+F_{\mathrm{IR}}=239\;\mathrm{W\,m^{-2}}.
+\]
+
+Не учитываются карта альбедо, облачность, суточное распределение
+температуры и ориентация поверхностей КА. Поэтому это оценочная модель;
+для высокоточного прогноза её необходимо заменить моделью с
+пространственным и временным распределением отражённого и инфракрасного
+потока.
+
+\hypertarget{ux442ux432ux451ux440ux434ux43eux442ux435ux43bux44cux43dux44bux435-ux43fux440ux438ux43bux438ux432ux44b-ux437ux435ux43cux43bux438}{%
+\subsubsection{Твёрдотельные приливы
+Земли}\label{ux442ux432ux451ux440ux434ux43eux442ux435ux43bux44cux43dux44bux435-ux43fux440ux438ux43bux438ux432ux44b-ux437ux435ux43cux43bux438}}
+
+Солнце и Луна деформируют поле Земли. Для каждого тела сохраняется
+только член степени 2 с постоянным числом Лява \(k_2=0.3\):
+
+\[
+\begin{aligned}
+\mathbf a_{\mathrm{tide},b}
+&= \frac{k_2\mu_bR_E^5}{2r_b^3}
+\left(
+\frac{6q\,\hat{\mathbf b}}{r^5}
+- \frac{15q^2\mathbf r}{r^7}
++ \frac{3\mathbf r}{r^5}
+\right), \\
+\hat{\mathbf b} &= \frac{\mathbf r_b}{r_b},
+& q &= \mathbf r\cdot\hat{\mathbf b}, \\
+\mathbf a_{\mathrm{tide}}
+&= \mathbf a_{\mathrm{tide},\mathrm{Sun}}
++ \mathbf a_{\mathrm{tide},\mathrm{Moon}}.
+\end{aligned}
+\]
+
+Расчёт выполняется в ITRS, после чего поправка возвращается в GCRS.
+Частотная зависимость чисел Лява, океанические и полюсные приливы пока
+не моделируются.
+
+\hypertarget{ux445ux430ux440ux430ux43aux442ux435ux440ux43dux44bux435-ux432ux435ux43bux438ux447ux438ux43dux44b-ux441ux438ux43b}{%
+\subsection{Характерные величины
+сил}\label{ux445ux430ux440ux430ux43aux442ux435ux440ux43dux44bux435-ux432ux435ux43bux438ux447ux438ux43dux44b-ux441ux438ux43b}}
+
+Ниже приведён воспроизводимый пример для Swarm A. Использован SP3-архив
+с префиксом \texttt{SW\_OPER\_SP3ACOM\_2\_\_}, интервалом имени
+\texttt{20240106T235942\_20240107T235942} и версией \texttt{0201.ZIP},
+спутник \texttt{L47}, 49 состояний с шагом 120 с на интервале
+\texttt{2024-01-06\ 23:59:42} - \texttt{2024-01-07\ 01:35:42\ UTC}.
+Медианная высота равна 479.7 км. Параметры: \(m=468\) кг, \(A=1.1\) м²,
+\(C_D=2.2\), \(C_R=1.3\). Для Земли использована EGM2008 8x8, для
+атмосферы - NRLMSISE-00. Каждая строка рассчитана вызовом
+\texttt{Spacecraft.acceleration\_components} в измеренных состояниях;
+нецентральная часть EGM2008 получена вычитанием \(-\mu_E\mathbf r/r^3\)
+из полного земного ускорения.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule
+\begin{minipage}[b]{0.25\columnwidth}\raggedright
+Сила или диагностическая часть\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Медианный модуль ускорения, м/с²\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+Диапазон 5-95\%, м/с²\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Полная гравитация Земли EGM2008\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+8.483\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+8.437\ldots8.492\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Нецентральная часть EGM2008\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(1.37\times10^{-2}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(1.07\times10^{-2}\ldots2.36\times10^{-2}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Притяжение Солнца\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(3.25\times10^{-7}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(2.87\times10^{-7}\ldots3.55\times10^{-7}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Притяжение Луны\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(8.51\times10^{-7}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(5.82\times10^{-7}\ldots1.10\times10^{-6}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Сопротивление NRLMSISE-00\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(1.03\times10^{-7}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(4.51\times10^{-8}\ldots2.00\times10^{-7}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Давление солнечного излучения\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(1.44\times10^{-8}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(0\ldots1.44\times10^{-8}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+IR-излучение Земли\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(2.11\times10^{-9}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(2.10\times10^{-9}\ldots2.11\times10^{-9}\)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Твёрдотельные приливы\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(2.27\times10^{-7}\)\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+\(1.70\times10^{-7}\ldots2.64\times10^{-7}\)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Нулевая нижняя граница SRP соответствует прохождению земной тени.
+Значения drag не являются универсальными: они меняются с высотой,
+солнечной и геомагнитной активностью, а также с баллистическими
+параметрами объекта.
+
+\hypertarget{ux431ux430ux43bux43bux438ux441ux442ux438ux447ux435ux441ux43aux438ux435-ux43fux430ux440ux430ux43cux435ux442ux440ux44b-ux43eux431ux44aux435ux43aux442ux430}{%
+\subsection{Баллистические параметры
+объекта}\label{ux431ux430ux43bux43bux438ux441ux442ux438ux447ux435ux441ux43aux438ux435-ux43fux430ux440ux430ux43cux435ux442ux440ux44b-ux43eux431ux44aux435ux43aux442ux430}}
+
+Для прогноза недостаточно знать только начальные координаты и скорость.
+Модели неконсервативных сил требуют следующих свойств объекта:
+
+\begin{longtable}[]{@{}lrll@{}}
+\toprule
+\begin{minipage}[b]{0.20\columnwidth}\raggedright
+Параметр\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedleft
+Единица\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Где используется\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+Физический смысл\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+Масса \(m\)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+кг\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+drag, SRP, излучение Земли\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+одна и та же сила сильнее ускоряет лёгкий объект\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+Эффективная площадь \(A\)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+м²\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+drag и излучение\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+проекция взаимодействующей поверхности\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+Коэффициент \(C_D\)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+drag\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+импульс, переданный потоком атмосферы\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.20\columnwidth}\raggedright
+Коэффициент \(C_R\)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedleft
+1\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+SRP и излучение Земли\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+поглощение и отражение излучения\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+В drag фактически входит обратный баллистический коэффициент
+
+\[
+\beta_D=\frac{C_DA}{m},
+\qquad
+B_D=\frac{m}{C_DA}=\beta_D^{-1},
+\]
+
+а в radiation-модели - отношение
+
+\[
+\beta_R=\frac{C_RA}{m}.
+\]
+
+По одной траектории обычно лучше определяются именно \(\beta_D\) и
+\(\beta_R\), а не \(C_D\), \(C_R\) и \(A\) по отдельности. Текущий
+\texttt{SpacecraftParameters} использует одну постоянную площадь для
+всех направлений. Для аппарата с панелями или выраженной ориентацией в
+будущем потребуются раздельные drag/SRP-площади, модель ориентации и,
+возможно, табличные коэффициенты по углам атаки.
+
+\hypertarget{ux43fux440ux43eux432ux435ux440ux43aux430-ux43eux442ux43dux43eux441ux438ux442ux435ux43bux44cux43dux43e-orekit-ux438-ux442ux43eux447ux43dux44bux445-ux43eux440ux431ux438ux442}{%
+\subsection{Проверка относительно Orekit и точных
+орбит}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux43eux442ux43dux43eux441ux438ux442ux435ux43bux44cux43dux43e-orekit-ux438-ux442ux43eux447ux43dux44bux445-ux43eux440ux431ux438ux442}}
+
+\hypertarget{ux443ux441ux43bux43eux432ux438ux44f-ux44dux43aux441ux43fux435ux440ux438ux43cux435ux43dux442ux430}{%
+\subsubsection{Условия
+эксперимента}\label{ux443ux441ux43bux43eux432ux438ux44f-ux44dux43aux441ux43fux435ux440ux438ux43cux435ux43dux442ux430}}
+
+Проверка выполнена ноутбуком
+\texttt{notebooks/7\_propagator\_vs\_orekit\_six\_satellites.ipynb}. Для
+шести низкоорбитальных аппаратов обе модели запускались из одного
+точного состояния EOF/SP3 и вычисляли трёхчасовой прогноз с выдачей
+состояния каждые 120 с. Использованы:
+
+\begin{itemize}
+\tightlist
+\item
+  EGM2008 степени и порядка 8;
+\item
+  NRLMSISE-00 с локальным файлом космической погоды;
+\item
+  притяжение Солнца и Луны;
+\item
+  давление солнечного излучения;
+\item
+  твёрдотельные приливы;
+\item
+  одинаковые масса, площадь, \(C_D\) и \(C_R\) для каждой пары расчётов.
+\end{itemize}
+
+Излучение Земли было отключено одновременно в \texttt{propagator} и
+Orekit. Поэтому результаты относятся к указанному согласованному набору
+сил и не проверяют реализацию Earth radiation.
+
+\hypertarget{ux442ux43eux447ux43dux43eux441ux442ux44c-ux43fux440ux43eux433ux43dux43eux437ux430}{%
+\subsubsection{Точность
+прогноза}\label{ux442ux43eux447ux43dux43eux441ux442ux44c-ux43fux440ux43eux433ux43dux43eux437ux430}}
+
+В следующих таблицах приведены максимальная норма ошибки положения
+относительно точной орбиты, норма ошибки скорости в конце трёхчасового
+интервала и максимальное прямое расхождение двух моделей. Все значения
+получены одним полным исполнением ноутбука 11 августа 2026 года.
+
+\begin{figure}
+\centering
+\includegraphics{images/propagator_vs_orekit_reference_residuals.png}
+\caption{Невязки propagator и Orekit относительно точных орбит}
+\end{figure}
+
+На рисунке показаны полная норма ошибки положения, компоненты ошибки
+положения в орбитальной системе RTN и норма ошибки скорости для каждого
+аппарата.
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Аппарат\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+max \(\lvert\Delta r\rvert\) propagator, км\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+max \(\lvert\Delta r\rvert\) Orekit, км\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+final \(\lvert\Delta v\rvert\) propagator, м/с\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedleft
+final \(\lvert\Delta v\rvert\) Orekit, м/с\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+CASSIOPE / Swarm-E\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.131\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.131\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.0835\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.0838\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Sentinel-1B\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.139\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.139\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.1303\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.1305\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Sentinel-1A\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.143\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.143\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.1101\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.1105\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Swarm B\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.072\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.074\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.0591\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.0614\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Swarm A\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.289\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.287\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.2985\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.2956\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+Swarm C\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.256\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.253\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.2675\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedleft
+0.2646\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Прямое сравнение прогнозов характеризует согласованность двух
+реализаций:
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule
+\begin{minipage}[b]{0.25\columnwidth}\raggedright
+Аппарат\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+max прямое \(\lvert\Delta r\rvert\), м\strut
+\end{minipage} & \begin{minipage}[b]{0.33\columnwidth}\raggedleft
+max прямое \(\lvert\Delta v\rvert\), мм/с\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+CASSIOPE / Swarm-E\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.240\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.309\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Sentinel-1B\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.142\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.150\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Sentinel-1A\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.426\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+0.450\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Swarm B\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.138\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.341\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Swarm A\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.595\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.951\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.25\columnwidth}\raggedright
+Swarm C\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.561\strut
+\end{minipage} & \begin{minipage}[t]{0.33\columnwidth}\raggedleft
+2.915\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{images/propagator_vs_orekit_direct_difference.png}
+\caption{Прямое расхождение прогнозов propagator и Orekit}
+\end{figure}
+
+Прямое расхождение \texttt{propagator} и Orekit не превышает 2.595 м по
+положению и 2.951 мм/с по скорости. Эти значения существенно меньше
+расхождения обеих моделей с точными орбитами: 72-289 м по положению и
+0.059-0.299 м/с по скорости. Следовательно, в пределах данного
+эксперимента собственная и эталонная реализации согласованы по системам
+координат, знакам гармоник, набору сил и численному интегрированию.
+
+Полученное согласие не доказывает абсолютную корректность каждой общей
+аппроксимации. Практически одинаковая ошибка двух моделей может
+определяться ограничением EGM2008 до 8×8, неопределённостью постоянных
+баллистических параметров, моделью атмосферы, интерполяцией EOF/SP3 и
+неучтёнными эффектами. Наибольшая ошибка получена для низких Swarm A/C,
+где прогноз особенно чувствителен к плотности атмосферы и эффективной
+площади. При этом зависимость не является строго монотонной по высоте:
+результат Swarm B также зависит от эпохи, исходной орбиты и параметров
+конкретного аппарата.
+
+\hypertarget{ux43fux440ux43eux438ux437ux432ux43eux434ux438ux442ux435ux43bux44cux43dux43eux441ux442ux44c}{%
+\subsubsection{Производительность}\label{ux43fux440ux43eux438ux437ux432ux43eux434ux438ux442ux435ux43bux44cux43dux43eux441ux442ux44c}}
+
+После отдельного прогрева JVM и кэшей для каждого аппарата выполнено три
+повторения того же трёхчасового прогноза. Порядок запуска моделей
+чередовался. Измерялось полное время публичного вызова
+\texttt{propagate()} по настенным часам. Контрольный запуск выполнен 11
+августа 2026 года в собственном \texttt{.venv} переносимого проекта.
+Среда измерения: Python 3.12.0, Windows 10 (build 19045), процессор
+Intel64 Family 6 Model 140 Stepping 1.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule
+\begin{minipage}[b]{0.18\columnwidth}\raggedright
+Аппарат\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+propagator, медиана {[}min; max{]}, с\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+Orekit, медиана {[}min; max{]}, с\strut
+\end{minipage} & \begin{minipage}[b]{0.24\columnwidth}\raggedleft
+Ускорение Orekit, раз\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+CASSIOPE / Swarm-E\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+9.541 {[}9.189; 18.830{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.913 {[}0.794; 1.001{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+10.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Sentinel-1B\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+9.563 {[}9.024; 22.647{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.593 {[}0.577; 0.927{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+16.1\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Sentinel-1A\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+9.699 {[}9.031; 13.796{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.631 {[}0.617; 0.820{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+15.4\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Swarm B\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+9.769 {[}9.468; 10.053{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.704 {[}0.519; 0.756{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+13.9\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Swarm A\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+10.092 {[}9.922; 12.182{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.687 {[}0.663; 0.837{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+14.7\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.18\columnwidth}\raggedright
+Swarm C\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+8.119 {[}7.552; 8.279{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+0.527 {[}0.505; 0.633{]}\strut
+\end{minipage} & \begin{minipage}[t]{0.24\columnwidth}\raggedleft
+15.4\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+В данном контрольном запуске Orekit выполняет расчёт в 10.4-16.1 раза
+быстрее. Основные причины ожидаемого различия: компилируемая
+JVM-реализация Orekit, оптимизированные внутренние модели и меньшая
+стоимость переходов между компонентами. В собственном пропагаторе
+значительная часть правой части ОДУ вычисляется в Python и многократно
+вызывает Astropy для преобразований систем координат и эфемерид. Эти
+данные определяют основное направление последующей оптимизации, но не
+обосновывают замену используемых физических моделей более грубыми
+приближениями.
+
+Результат benchmark зависит от процессора, версии JVM, состояния кэшей и
+фоновой нагрузки. Для сравнения после изменений следует повторно
+выполнять ячейку benchmark и сопоставлять медианы нескольких прогонов, а
+не единичное время первого запуска.
+
+\hypertarget{ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux44f-ux442ux435ux43aux443ux449ux435ux439-ux43cux43eux434ux435ux43bux438}{%
+\subsection{Ограничения текущей
+модели}\label{ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux44f-ux442ux435ux43aux443ux449ux435ux439-ux43cux43eux434ux435ux43bux438}}
+
+\begin{itemize}
+\tightlist
+\item
+  экспоненциальная атмосфера годится только для контрольных
+  экспериментов;
+\item
+  NRLMSISE-00 не учитывает фактические ветры и ориентацию аппарата;
+\item
+  одна постоянная площадь используется для drag и radiation;
+\item
+  Earth radiation и solid tides реализованы упрощённо;
+\item
+  точность GCRS/ITRS зависит от локальных таблиц IERS/EOP;
+\item
+  при изменении физики результат необходимо снова проверять
+  покомпонентно и по независимой эталонной траектории.
+\end{itemize}
+
+\end{document}

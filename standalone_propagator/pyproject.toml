@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "earth-orbit-propagator"
+version = "1.0.0"
+description = "Independent high-fidelity numerical propagator for low Earth orbit"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.2.6",
+  "scipy==1.18.0",
+  "astropy==8.0.1",
+  "astropy-iers-data==0.2026.7.6.1.1.20",
+  "nrlmsise00==0.1.2",
+  "orekit-jpype[jdk4py]==13.1.5.0",
+  "matplotlib==3.11.0",
+]
+
+[project.optional-dependencies]
+demo = [
+  "jupyter==1.1.1",
+  "nbconvert==7.17.1",
+  "nbformat==5.10.4",
+  "ipykernel==7.3.0",
+]
+test = ["pytest==9.0.3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["propagator*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

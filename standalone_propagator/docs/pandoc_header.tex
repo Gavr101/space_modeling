@@ -1,0 +1,10 @@
+% Служебная настройка PDF: рисунки остаются рядом с местом их упоминания.
+% Файл подключается только при сборке Pandoc и не отображается в Markdown.
+\makeatletter
+\renewenvironment{figure}[1][]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  \def\@captype{figure}\centering
+}{%
+  \end{minipage}\par\medskip
+}
+\makeatother
