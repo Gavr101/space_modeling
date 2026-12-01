@@ -75,6 +75,8 @@ class ForceSettings:
     solar_radiation_pressure: bool = False
     earth_radiation_model: bool = False
     tide_model: bool = False
+    ocean_tides: bool = False
+    relativity: bool = False
 
     def __post_init__(self) -> None:
         if self.gravity_degree < 2:

@@ -1,0 +1,81 @@
+{
+  "notebooks": [
+    {
+      "sample": "10",
+      "study": "comparison",
+      "executed_cells": 7,
+      "errors": 0,
+      "images": 10,
+      "ordered_metrics": [
+        "radial_error_m",
+        "along_track_error_m",
+        "cross_track_error_m",
+        "speed_difference_m_s",
+        "abs_radial_error_m",
+        "abs_along_track_error_m",
+        "abs_cross_track_error_m",
+        "position_error_m",
+        "velocity_error_m_s"
+      ],
+      "status": "complete"
+    },
+    {
+      "sample": "10",
+      "study": "ablation",
+      "executed_cells": 7,
+      "errors": 0,
+      "images": 0,
+      "ordered_metrics": [
+        "radial_error_m",
+        "along_track_error_m",
+        "cross_track_error_m",
+        "speed_difference_m_s",
+        "abs_radial_error_m",
+        "abs_along_track_error_m",
+        "abs_cross_track_error_m",
+        "position_error_m",
+        "velocity_error_m_s"
+      ],
+      "status": "partial"
+    },
+    {
+      "sample": "100",
+      "study": "comparison",
+      "executed_cells": 7,
+      "errors": 0,
+      "images": 0,
+      "ordered_metrics": [
+        "radial_error_m",
+        "along_track_error_m",
+        "cross_track_error_m",
+        "speed_difference_m_s",
+        "abs_radial_error_m",
+        "abs_along_track_error_m",
+        "abs_cross_track_error_m",
+        "position_error_m",
+        "velocity_error_m_s"
+      ],
+      "status": "partial"
+    },
+    {
+      "sample": "100",
+      "study": "ablation",
+      "executed_cells": 7,
+      "errors": 0,
+      "images": 0,
+      "ordered_metrics": [
+        "radial_error_m",
+        "along_track_error_m",
+        "cross_track_error_m",
+        "speed_difference_m_s",
+        "abs_radial_error_m",
+        "abs_along_track_error_m",
+        "abs_cross_track_error_m",
+        "position_error_m",
+        "velocity_error_m_s"
+      ],
+      "status": "partial"
+    }
+  ],
+  "tests_passed": 34
+}

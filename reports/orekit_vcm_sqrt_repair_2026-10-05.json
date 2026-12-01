@@ -1,0 +1,315 @@
+{
+  "kind": "short_numerical_repair_not_full_validation",
+  "tests_passed": 94,
+  "full_series_restarted": false,
+  "short_check": {
+    "kind": "short_check_not_full_validation",
+    "samples": {
+      "10": {
+        "input_counts": {
+          "objects": 10,
+          "segments": 36,
+          "observations": 4321,
+          "pairs": 4285,
+          "passed": true,
+          "sigma_complete_pairs": 22,
+          "sigma_unmodified_pairs": 22
+        },
+        "bstar_coverage": {
+          "observations": 4321,
+          "available_observations": 4321,
+          "pairs": 4285,
+          "available_pairs": 4285,
+          "actual_zero_pairs": 0,
+          "negative_pairs": 447,
+          "earlier_tle_after_rejection_pairs": 7,
+          "maximum_age_hours": 83.49916321111111
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "e66efbf5c48e6477cdf38832",
+          "d71f990a1388942a413afcbf"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+        "high_e_pair": "3aa02fc411d8a820fef932d8",
+        "high_e_eccentricity": 0.7195798397656179,
+        "high_e_horizon_seconds": 2522.973,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      },
+      "100": {
+        "input_counts": {
+          "objects": 100,
+          "segments": 409,
+          "observations": 77252,
+          "pairs": 76843,
+          "passed": true,
+          "sigma_complete_pairs": 18,
+          "sigma_unmodified_pairs": 18
+        },
+        "bstar_coverage": {
+          "observations": 77252,
+          "available_observations": 77252,
+          "pairs": 76843,
+          "available_pairs": 76843,
+          "actual_zero_pairs": 2939,
+          "negative_pairs": 5371,
+          "earlier_tle_after_rejection_pairs": 25,
+          "maximum_age_hours": 118.26222592
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "c709d0edbe7ff05f7a6c00ea",
+          "be1741086e14564cafe10338"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+        "high_e_pair": "5974e2a82b6c5221ea2241e4",
+        "high_e_eccentricity": 0.6403129248939187,
+        "high_e_horizon_seconds": 1394.874,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      }
+    },
+    "python_executable": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Scripts\\python.exe",
+    "executed_notebook": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\short_check\\orekit_vcm_10_demo.executed.ipynb",
+    "notebook_sha256": "96187ecf16cf2cf26a7d2761a1ec342eb07efd308eb560ba57c86696177ff5fe",
+    "passed": true
+  },
+  "failure_reproduction": {
+    "kind": "targeted_failure_reproduction_not_full_validation",
+    "samples": {
+      "10": {
+        "source_config_key": "a55f5105c183e320b56fd3c8396e7f1d106d69f6fd74d01e4144585cb5ab1e1a",
+        "accepted_pairs": 608,
+        "failed_pair_id": "baf50a1cd61943515d054bde",
+        "failed_pair_index": 609,
+        "raw_vcm": {
+          "radius_m": 7644556.278872297,
+          "speed_m_s": 7487.436474780244,
+          "two_body_perigee_altitude_m": 516743.3548597973,
+          "eccentricity": 0.16587324733457612
+        },
+        "checkpoint_posterior": {
+          "radius_m": 30995170.07083966,
+          "speed_m_s": 2382.065984104223,
+          "two_body_perigee_altitude_m": -376460.5687893145,
+          "eccentricity": 0.6981710557279089
+        },
+        "position_discrepancy_m": 38438715.83539573,
+        "velocity_discrepancy_m_s": 9542.013506465459,
+        "dense_covariance_condition": 3.3411012771257553e+21,
+        "skipped": 0,
+        "stored_stm_covariance_replay": {
+          "pairs": 608,
+          "minimum_root_diagonal": 3.8449283922891485e-13,
+          "final_root_condition": 461860337545030.8,
+          "causal_trajectory_recomputed": false
+        },
+        "raw_vcm_direct_forecast": {
+          "finite": true,
+          "position_error_m": 79.30585964418351
+        },
+        "checkpoint_mean_forecast_failure": "org.orekit.errors.OrekitException: point is inside ellipsoid"
+      },
+      "100": {
+        "source_config_key": "030ebb2461b97e8fdff01894639c4653128b0b79e1d770c375f0cf16edff9b68",
+        "accepted_pairs": 464,
+        "failed_pair_id": "3e5aac5aa4b2fba9acf8df61",
+        "failed_pair_index": 465,
+        "raw_vcm": {
+          "radius_m": 7090172.893712553,
+          "speed_m_s": 8138.363679334933,
+          "two_body_perigee_altitude_m": 647131.4014323065,
+          "eccentricity": 0.1856536582335863
+        },
+        "checkpoint_posterior": {
+          "radius_m": 7097596.999632275,
+          "speed_m_s": 8134.800660857482,
+          "two_body_perigee_altitude_m": 651275.6355165755,
+          "eccentricity": 0.18622483073303422
+        },
+        "position_discrepancy_m": 148059.3235291484,
+        "velocity_discrepancy_m_s": 158.45260510595435,
+        "dense_covariance_condition": 2.6048629373430236e+18,
+        "skipped": 0,
+        "stored_stm_covariance_replay": {
+          "pairs": 464,
+          "minimum_root_diagonal": 1.4146150380657326e-08,
+          "final_root_condition": 1620029786.7438278,
+          "causal_trajectory_recomputed": false
+        },
+        "raw_vcm_direct_forecast": {
+          "finite": true,
+          "position_error_m": 29.627108909090275
+        },
+        "original_dense_posterior_cholesky": "passed_in_reproduction",
+        "square_root_update_on_frozen_mean": {
+          "finite": true,
+          "nis": 135046180.31805068,
+          "root_condition": 51481766887.68219,
+          "position_error_m": 1398322.2231796125,
+          "covariance_finite": true
+        }
+      }
+    }
+  },
+  "neighborhoods": {
+    "10": {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\failure_neighborhoods\\validation_10\\full_70x70\\debug_from_605_count_7",
+      "config_key": "0cb0b312bfad4512bb2dae0a0bb113fe31ef202f1e7cf3036d335a43b85b19f7",
+      "pair_ids": [
+        "642333cb812474467291c2f8",
+        "c225610c0b469e1012486538",
+        "b950ca8f3c6a79995dfe5ffc",
+        "df32f6698427e869511679ce",
+        "baf50a1cd61943515d054bde",
+        "8452ea6ea5de3229044c71ad",
+        "0d3e890e01e4507ad66fae3c"
+      ],
+      "horizon_hours": [
+        5.172598333333333,
+        2.2818958333333335,
+        6.025475833333333,
+        9.316326944444445,
+        7.3576266666666665,
+        2.3058977777777776,
+        2.3414602777777778
+      ],
+      "old_failed_pair_prior_position_error_m": 18.36859190058466,
+      "old_failed_pair_prior_velocity_error_m_s": 0.016399438864540806,
+      "starts_from_raw_vcm": true,
+      "posteriors_carried": true
+    },
+    "100": {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt\\failure_neighborhoods\\validation_100\\full_70x70\\debug_from_462_count_6",
+      "config_key": "75126683b950dd8f87b70c2bd2c65f4e697ae160665f40c7570862352625c989",
+      "pair_ids": [
+        "3d01af8b88b0cd32c4c42d12",
+        "db317ca8cb00cf4327064586",
+        "837186add8f9f31d2929a035",
+        "3e5aac5aa4b2fba9acf8df61",
+        "11686987a0ce9a8234f582d0",
+        "fa14f2f163817fd813ef370d"
+      ],
+      "horizon_hours": [
+        70.72479,
+        40.46350638888889,
+        12.494377777777778,
+        22.279629166666666,
+        2.034643611111111,
+        0.5175858333333333
+      ],
+      "old_failed_pair_prior_position_error_m": 104.57305203088671,
+      "old_failed_pair_prior_velocity_error_m_s": 0.12899948391055865,
+      "starts_from_raw_vcm": true,
+      "posteriors_carried": true
+    }
+  },
+  "runs_complete": 41,
+  "forecasts": 59,
+  "passed": true,
+  "accepted_code_sha256": {
+    "orekit_vcm\\__init__.py": "0fb5bda75ba3521ca9099040f3fa33a9f8f57cd85a7ac0d163126c03d17ec19e",
+    "orekit_vcm\\analysis.py": "f7a800b6f05b53ec8017e9f6b2f4342e75f8d6c68dbc9fc667fbe1bc7c6ac124",
+    "orekit_vcm\\bstar.py": "9cd8a1264b22197f89f2d35e48b1290e96e46c5d05564fbb89dc00fb54e07d12",
+    "orekit_vcm\\checkpoint.py": "9222ccf72884199dca00cd076c6e42e33f94c98b4f8d6d83d4222bc8c70b1515",
+    "orekit_vcm\\config.py": "ee68cfe138e06660c70d73761b7b8a5ad9fc871fc3ae2cb5b367ef4276b638c1",
+    "orekit_vcm\\covariance.py": "79a7f6114b6390e682ad75c207f2087d35cfde722c17900db5de0bf2a4796dd1",
+    "orekit_vcm\\data.py": "a3192c12687e4f71dcf6cf487cd91d0b2e913dec8de5e866b816137a72e8ce30",
+    "orekit_vcm\\dsgp4_backend.py": "e94538d810d286aeeea1992977a018bc40c63e6c7f2d39cdbcaf5b2ec1b91e54",
+    "orekit_vcm\\ekf.py": "cd0e87b83c6c17b52215661ec7a0963fb4fa093079cdebbec7f5f051a007cfbf",
+    "orekit_vcm\\metrics.py": "a4da7537714b7c176a94ed777ca5af1d4c4ad5080441028672a0f6810f729292",
+    "orekit_vcm\\orekit_backend.py": "3451b83f3b85af11820459c2e2687ce3244f6df9fcd56d6b46a5b4d6e71c7bd0",
+    "orekit_vcm\\plotting.py": "ff45153d3ebd6e4b4de4df1226efe8269da2d49bcf1ec5fd69ec2553e0f507d5",
+    "orekit_vcm\\results.py": "b286c76723acd29eac8c8af1dda4e130ff8183513717295c105783f296579c8f",
+    "orekit_vcm\\runner.py": "0da344abda83d301b9b3ccac1babff6fea1f7259e0cac1593d7f54ef5a275dbe",
+    "orekit_vcm\\sqrt_ekf.py": "6e2e0fae96b62228a63563d0ae15da180594d7e9f267dabc76122c8135f960a3",
+    "orekit_vcm\\worker.py": "66018349c3e01f93c2477602e3adbf599f29ad904c80c90298d58986eec93855",
+    "experiments\\__init__.py": "882d5e153fbc7c6cb846614f889da8748ffadba50ad10d7160e1e91be0f87cac",
+    "experiments\\check_orekit_vcm.py": "7d26ada31ddb6c2197b9a1897a903bccd8d9e0e4f9c805b33b2442ba62673fbe",
+    "experiments\\import_bstar_history.py": "9c3afa953f8c2b625fe34b673dd7cd06e4723b5232312713e57e26c8596b3fa4",
+    "experiments\\import_vcm_v2.py": "f72bb516dffe1b3e5b05e41aea7b4573dd4186437e4413c3b638dd615e28f946",
+    "experiments\\run_orekit_force_ablation.py": "a4ea774ccbc0f7f8128a049c8660cb60bfdf91bab75103fef917133c5d7abefd",
+    "experiments\\run_orekit_full_baseline.py": "967a582f8bc2676045ccdf69f79b5c14233f47d2b77308b6d39026ef7dd672d5",
+    "experiments\\run_orekit_gravity_sweep.py": "e00b927a7473fdc9ee72c8f818e6069bb114c5f7799434585e7d02347b67b229",
+    "experiments\\run_orekit_vcm_10.py": "e40a0e629a8c90ed04d2f9be5ddedb0c773a92297aa2d66e9468996294c6cc40",
+    "experiments\\run_orekit_vcm_100.py": "8e936035528b6d7976d4768c971a431d86b4ec48e2a6987d8b4003a9316fe5fe",
+    "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+    "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+    "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+    "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+    "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f"
+  },
+  "source_before_fix_sha256": {
+    "orekit_vcm\\__init__.py": "0fb5bda75ba3521ca9099040f3fa33a9f8f57cd85a7ac0d163126c03d17ec19e",
+    "orekit_vcm\\analysis.py": "6baa6cf1db5b8abd3e447851b9157f1e3ad24bcd7bfdbeeef418de3dddc1f0bf",
+    "orekit_vcm\\bstar.py": "9cd8a1264b22197f89f2d35e48b1290e96e46c5d05564fbb89dc00fb54e07d12",
+    "orekit_vcm\\checkpoint.py": "9222ccf72884199dca00cd076c6e42e33f94c98b4f8d6d83d4222bc8c70b1515",
+    "orekit_vcm\\config.py": "b9773ac2bf07093e22d04b6b0f6bdfd65c9fc6ce4a8eacc6838b7cb1d8ed8178",
+    "orekit_vcm\\covariance.py": "79a7f6114b6390e682ad75c207f2087d35cfde722c17900db5de0bf2a4796dd1",
+    "orekit_vcm\\data.py": "a3192c12687e4f71dcf6cf487cd91d0b2e913dec8de5e866b816137a72e8ce30",
+    "orekit_vcm\\dsgp4_backend.py": "e94538d810d286aeeea1992977a018bc40c63e6c7f2d39cdbcaf5b2ec1b91e54",
+    "orekit_vcm\\ekf.py": "cd0e87b83c6c17b52215661ec7a0963fb4fa093079cdebbec7f5f051a007cfbf",
+    "orekit_vcm\\metrics.py": "a4da7537714b7c176a94ed777ca5af1d4c4ad5080441028672a0f6810f729292",
+    "orekit_vcm\\orekit_backend.py": "3451b83f3b85af11820459c2e2687ce3244f6df9fcd56d6b46a5b4d6e71c7bd0",
+    "orekit_vcm\\plotting.py": "ff45153d3ebd6e4b4de4df1226efe8269da2d49bcf1ec5fd69ec2553e0f507d5",
+    "orekit_vcm\\results.py": "b286c76723acd29eac8c8af1dda4e130ff8183513717295c105783f296579c8f",
+    "orekit_vcm\\runner.py": "0da344abda83d301b9b3ccac1babff6fea1f7259e0cac1593d7f54ef5a275dbe",
+    "orekit_vcm\\worker.py": "4c0a9ac8b2529d033ccdf0c3cbf3eaeb0100742989edfce61fce362d5052949e",
+    "experiments\\__init__.py": "882d5e153fbc7c6cb846614f889da8748ffadba50ad10d7160e1e91be0f87cac",
+    "experiments\\check_orekit_vcm.py": "7d26ada31ddb6c2197b9a1897a903bccd8d9e0e4f9c805b33b2442ba62673fbe",
+    "experiments\\import_bstar_history.py": "9c3afa953f8c2b625fe34b673dd7cd06e4723b5232312713e57e26c8596b3fa4",
+    "experiments\\import_vcm_v2.py": "f72bb516dffe1b3e5b05e41aea7b4573dd4186437e4413c3b638dd615e28f946",
+    "experiments\\run_orekit_force_ablation.py": "a4ea774ccbc0f7f8128a049c8660cb60bfdf91bab75103fef917133c5d7abefd",
+    "experiments\\run_orekit_full_baseline.py": "ded4d3529a754985ac8f450687b38fab9972e8ab8f66214d71677a3627a4de96",
+    "experiments\\run_orekit_gravity_sweep.py": "e00b927a7473fdc9ee72c8f818e6069bb114c5f7799434585e7d02347b67b229",
+    "experiments\\run_orekit_vcm_10.py": "e40a0e629a8c90ed04d2f9be5ddedb0c773a92297aa2d66e9468996294c6cc40",
+    "experiments\\run_orekit_vcm_100.py": "8e936035528b6d7976d4768c971a431d86b4ec48e2a6987d8b4003a9316fe5fe",
+    "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+    "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+    "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+    "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+    "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f"
+  },
+  "notebook_sha256": "96187ecf16cf2cf26a7d2761a1ec342eb07efd308eb560ba57c86696177ff5fe"
+}

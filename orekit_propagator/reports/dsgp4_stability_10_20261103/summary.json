@@ -1,0 +1,383 @@
+{
+  "total": 1186,
+  "accepted": 1136,
+  "accepted_percent": 95.7841483979764,
+  "reasons": {
+    "": 1136,
+    "initial_residual_exceeds_threshold": 45,
+    "lm_nonfinite_trial": 5
+  },
+  "lm_success": 1181,
+  "accepted_stats": {
+    "initial_dr_m": {
+      "count": 1136,
+      "finite": 1136,
+      "min": 9.313509958912413e-10,
+      "median": 1.630271744414241e-08,
+      "p95": 1.0434399318814204e-07,
+      "max": 2.580123101787759e-07
+    },
+    "initial_dv_m_s": {
+      "count": 1136,
+      "finite": 1136,
+      "min": 2.2737367544323206e-13,
+      "median": 1.0341434729625694e-11,
+      "p95": 3.0354616517982884e-11,
+      "max": 1.5910130737672427e-10
+    },
+    "nfev": {
+      "count": 1136,
+      "finite": 1136,
+      "min": 4.0,
+      "median": 5.0,
+      "p95": 12.0,
+      "max": 31.0
+    },
+    "jac_condition": {
+      "count": 1136,
+      "finite": 1136,
+      "min": 6.380625618515603,
+      "median": 92.30315925896653,
+      "p95": 50115.69054440792,
+      "max": 96677.67369748713
+    },
+    "elapsed_seconds": {
+      "count": 1136,
+      "finite": 1136,
+      "min": 0.1130468999981531,
+      "median": 0.2928014000008261,
+      "p95": 0.465108474997578,
+      "max": 2.140923999999359
+    }
+  },
+  "refused_stats": {
+    "initial_dr_m": {
+      "count": 45,
+      "finite": 45,
+      "min": 137.90327019784752,
+      "median": 1446.455931860798,
+      "p95": 2867.2971497624458,
+      "max": 3473.431137625509
+    },
+    "initial_dv_m_s": {
+      "count": 45,
+      "finite": 45,
+      "min": 0.1806383121840052,
+      "median": 3.0914537539428606,
+      "p95": 3.424078627694256,
+      "max": 3.8511474281799245
+    },
+    "fitted_eccentricity": {
+      "count": 45,
+      "finite": 45,
+      "min": 3.673253975711335e-33,
+      "median": 2.1990710608966486e-09,
+      "p95": 5.113770045636421e-07,
+      "max": 9.856641670641137e-07
+    },
+    "vcm_eccentricity": {
+      "count": 45,
+      "finite": 45,
+      "min": 0.0002023025055049966,
+      "median": 0.0004484399909445617,
+      "p95": 0.0010465594883296654,
+      "max": 0.0010539302426998236
+    },
+    "jac_condition": {
+      "count": 45,
+      "finite": 45,
+      "min": 4.110222182164962e+31,
+      "median": 1.2843192714178033e+37,
+      "p95": 4.646466868774993e+71,
+      "max": 7.06344618814631e+83
+    }
+  },
+  "refused_e_below_1e_8": 27,
+  "frame_status_counts": {
+    "ok": 11364,
+    "fit_failed": 553
+  },
+  "total_pairs": 11917,
+  "successful_pairs": 11364,
+  "checkpoint_fingerprint": "2dec24d969e8392413d15146f22abb242b0e41c56ef4a65193a4120f3f70cdb6",
+  "fit_by_satellite": [
+    {
+      "norad_id": 20,
+      "name": null,
+      "starts": 174,
+      "ok": 174,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.1650753348858886,
+      "vcm_e_max": 0.16758690780267202
+    },
+    {
+      "norad_id": 12295,
+      "name": null,
+      "starts": 98,
+      "ok": 98,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.4953248709294603,
+      "vcm_e_max": 0.4968370364150443
+    },
+    {
+      "norad_id": 12624,
+      "name": null,
+      "starts": 31,
+      "ok": 31,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.618757796879882,
+      "vcm_e_max": 0.6197224148078079
+    },
+    {
+      "norad_id": 20169,
+      "name": null,
+      "starts": 178,
+      "ok": 178,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.7161694432627949,
+      "vcm_e_max": 0.719834879034684
+    },
+    {
+      "norad_id": 23715,
+      "name": null,
+      "starts": 116,
+      "ok": 116,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.833662014296639,
+      "vcm_e_max": 0.8390684195353273
+    },
+    {
+      "norad_id": 32263,
+      "name": null,
+      "starts": 137,
+      "ok": 114,
+      "initial_threshold_failed": 20,
+      "nonfinite_trial": 3,
+      "success_percent": 83.21167883211679,
+      "vcm_e_min": 0.00029815854971332957,
+      "vcm_e_max": 0.0012592911008044523
+    },
+    {
+      "norad_id": 37818,
+      "name": null,
+      "starts": 85,
+      "ok": 85,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.46655498663888423,
+      "vcm_e_max": 0.46725019263753714
+    },
+    {
+      "norad_id": 41847,
+      "name": null,
+      "starts": 176,
+      "ok": 176,
+      "initial_threshold_failed": 0,
+      "nonfinite_trial": 0,
+      "success_percent": 100.0,
+      "vcm_e_min": 0.03484355446536411,
+      "vcm_e_max": 0.03775534076606042
+    },
+    {
+      "norad_id": 49954,
+      "name": null,
+      "starts": 139,
+      "ok": 119,
+      "initial_threshold_failed": 19,
+      "nonfinite_trial": 1,
+      "success_percent": 85.61151079136691,
+      "vcm_e_min": 0.00031446168905265064,
+      "vcm_e_max": 0.0025266899693844715
+    },
+    {
+      "norad_id": 51000,
+      "name": null,
+      "starts": 52,
+      "ok": 45,
+      "initial_threshold_failed": 6,
+      "nonfinite_trial": 1,
+      "success_percent": 86.53846153846155,
+      "vcm_e_min": 0.0002023025055049966,
+      "vcm_e_max": 0.002656533044347874
+    }
+  ],
+  "forecast_by_horizon": [
+    {
+      "horizon": "0.5–1",
+      "pairs": 5,
+      "satellites": 2,
+      "position_median_km": 5.5273142254388405,
+      "position_p95_km": 6.966495475053814,
+      "velocity_median_m_s": 0.4379269035816548,
+      "velocity_p95_m_s": 7.245079256478261,
+      "radial_abs_median_km": 0.15230593005529602,
+      "along_abs_median_km": 5.048806921469189,
+      "cross_abs_median_km": 0.6113348598855355
+    },
+    {
+      "horizon": "1–2",
+      "pairs": 215,
+      "satellites": 9,
+      "position_median_km": 2.869177867066711,
+      "position_p95_km": 41.69006623633081,
+      "velocity_median_m_s": 1.2244207998986347,
+      "velocity_p95_m_s": 15.5193218598304,
+      "radial_abs_median_km": 0.08136211482968474,
+      "along_abs_median_km": 2.737233456841518,
+      "cross_abs_median_km": 0.10977025632438348
+    },
+    {
+      "horizon": "2–4",
+      "pairs": 347,
+      "satellites": 10,
+      "position_median_km": 6.9145275467909135,
+      "position_p95_km": 36.09697625788381,
+      "velocity_median_m_s": 2.753083313662969,
+      "velocity_p95_m_s": 15.246587710003473,
+      "radial_abs_median_km": 0.3460147548100689,
+      "along_abs_median_km": 6.454282053288845,
+      "cross_abs_median_km": 0.1929530964855667
+    },
+    {
+      "horizon": "4–8",
+      "pairs": 659,
+      "satellites": 10,
+      "position_median_km": 8.336715556778708,
+      "position_p95_km": 82.547116310223,
+      "velocity_median_m_s": 4.824612878664559,
+      "velocity_p95_m_s": 53.53030927222123,
+      "radial_abs_median_km": 0.42845158395838484,
+      "along_abs_median_km": 8.260750434208347,
+      "cross_abs_median_km": 0.2583345795480328
+    },
+    {
+      "horizon": "8–16",
+      "pairs": 1201,
+      "satellites": 10,
+      "position_median_km": 11.864991479799551,
+      "position_p95_km": 173.49524301139243,
+      "velocity_median_m_s": 9.577885957078253,
+      "velocity_p95_m_s": 110.00230085912077,
+      "radial_abs_median_km": 0.8558760718924046,
+      "along_abs_median_km": 11.55845069566686,
+      "cross_abs_median_km": 0.2609575138128894
+    },
+    {
+      "horizon": "16–32",
+      "pairs": 2733,
+      "satellites": 10,
+      "position_median_km": 26.456393463775463,
+      "position_p95_km": 720.8437913456348,
+      "velocity_median_m_s": 20.08766108613768,
+      "velocity_p95_m_s": 317.0474466147485,
+      "radial_abs_median_km": 1.2495503837618476,
+      "along_abs_median_km": 23.70248768513782,
+      "cross_abs_median_km": 0.1965659556406033
+    },
+    {
+      "horizon": "32–72",
+      "pairs": 6204,
+      "satellites": 10,
+      "position_median_km": 53.28738245578926,
+      "position_p95_km": 1710.2373065598435,
+      "velocity_median_m_s": 42.383719317352316,
+      "velocity_p95_m_s": 784.8632358107708,
+      "radial_abs_median_km": 2.507011874278022,
+      "along_abs_median_km": 50.90261587537873,
+      "cross_abs_median_km": 0.2502629642781761
+    }
+  ],
+  "forecast_32_72h_by_satellite": [
+    {
+      "norad_id": 20,
+      "pairs": 1083,
+      "median_km": 268.0016142501193,
+      "p95_km": 833.4145629372623,
+      "max_km": 1261.6634334468915,
+      "median_dv_m_s": 230.34615666223485
+    },
+    {
+      "norad_id": 12295,
+      "pairs": 266,
+      "median_km": 1116.7066102700924,
+      "p95_km": 3936.0950081540736,
+      "max_km": 5876.027833628113,
+      "median_dv_m_s": 542.4010478039593
+    },
+    {
+      "norad_id": 12624,
+      "pairs": 56,
+      "median_km": 98.45117591935079,
+      "p95_km": 255.27697705945593,
+      "max_km": 301.35491167690685,
+      "median_dv_m_s": 28.545358106075888
+    },
+    {
+      "norad_id": 20169,
+      "pairs": 1096,
+      "median_km": 41.25303914366147,
+      "p95_km": 3036.971833704522,
+      "max_km": 9748.267741247462,
+      "median_dv_m_s": 7.592292719557587
+    },
+    {
+      "norad_id": 23715,
+      "pairs": 286,
+      "median_km": 660.6654274894053,
+      "p95_km": 12646.375475650846,
+      "max_km": 17960.05496550157,
+      "median_dv_m_s": 103.25341925701167
+    },
+    {
+      "norad_id": 32263,
+      "pairs": 712,
+      "median_km": 11.30766882136574,
+      "p95_km": 21.104247216405533,
+      "max_km": 26.94501884924659,
+      "median_dv_m_s": 10.230796734718494
+    },
+    {
+      "norad_id": 37818,
+      "pairs": 193,
+      "median_km": 249.07095731631816,
+      "p95_km": 602.8177032703026,
+      "max_km": 741.5502338960366,
+      "median_dv_m_s": 127.70838336606063
+    },
+    {
+      "norad_id": 41847,
+      "pairs": 1474,
+      "median_km": 61.33782471192907,
+      "p95_km": 211.4610527033642,
+      "max_km": 322.35750177486904,
+      "median_dv_m_s": 64.06254268943502
+    },
+    {
+      "norad_id": 49954,
+      "pairs": 781,
+      "median_km": 34.170814979748336,
+      "p95_km": 52.03001200746963,
+      "max_km": 66.83733820361172,
+      "median_dv_m_s": 37.23196392360097
+    },
+    {
+      "norad_id": 51000,
+      "pairs": 257,
+      "median_km": 13.84640926653941,
+      "p95_km": 47.494397829269545,
+      "max_km": 144.62343933109668,
+      "median_dv_m_s": 15.197113693587738
+    }
+  ]
+}

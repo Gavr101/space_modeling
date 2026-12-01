@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+results/
+/data/*
+!/data/README.md
+.ipynb_checkpoints/
+
+# Локальные копии ноутбуков на 10 КА и снимки проверок
+/notebooks/validation_10/
+/reports/*/before/
+/reports/dsgp4_ipc_fix/reproduction/
+/reports/recovery_20261117/immutable_before.json

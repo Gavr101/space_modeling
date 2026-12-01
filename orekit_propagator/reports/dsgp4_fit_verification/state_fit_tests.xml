@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="0" tests="37" time="20.276" timestamp="2026-11-03T11:33:06.556219+03:00" hostname="DESKTOP-P1KCAB5"><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-0]" time="0.008" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-1]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-9]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-10]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-95]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-999]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-10000]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-99999]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-100000]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar0-999999]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-0]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-1]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-9]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-10]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-95]" time="0.000" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-999]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-10000]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-99999]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-100000]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_split_epoch_against_independent_calendar[calendar1-999999]" time="0.001" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.0-0.9-95.0]" time="10.089" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[1e-08-0.9-95.0]" time="0.301" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[1e-06-0.9-95.0]" time="0.294" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.0002-1e-08-95.0]" time="0.218" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.0002-3.141591653589793-95.0]" time="1.173" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.001-1.710422666954443-100.0]" time="0.372" /><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.0001-1e-06-1440.0]" time="3.966"><failure message="orbit_propagators.errors.Sgp4FitFailure: No seed met both independent initial-state thresholds">eccentricity = 0.0001, inclination = 1e-06, period = 1440.0
+
+    @pytest.mark.parametrize('eccentricity,inclination,period', [
+        (0., .9, 95.), (1e-8, .9, 95.), (1e-6, .9, 95.),
+        (.0002, 1e-8, 95.), (.0002, np.pi-1e-6, 95.),
+        (.001, np.radians(98.), 100.), (.0001, 1e-6, 1440.), (.6, 1.1, 720.),
+    ])
+    def test_recover_synthetic_sgp4_states(eccentricity, inclination, period):
+        configure_data(DataPaths())
+        original, epoch = synthetic_record(eccentricity, inclination, period)
+        target_teme = independent_state(original, epoch)*1000.
+        target = transform_state(target_teme, absolute_date(epoch), 'TEME', 'EME2000')
+        spacecraft = Sgp4Spacecraft(Sgp4FitSettings(bstar=original.bstar))
+&gt;       _, states = spacecraft.propagate(target, epoch_seconds=epoch, duration_seconds=0.)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_state_fit.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+orbit_propagators\sgp4.py:34: in propagate
+    record, info = fit_state(teme, epoch_seconds=epoch_seconds, date=date, policy=self.fit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+target_si = array([-2.42680431e+07, -3.45711982e+07,  8.34974427e+03,  2.51425107e+03,
+       -1.76526943e+03,  2.61204665e-01])
+epoch_seconds = 1672617599.000095
+date = &lt;AbsoluteDate: 2023-01-01T23:59:59.000095000000001733Z&gt;
+policy = Sgp4FitSettings(bstar=0.0, norad_id=99999, max_nfev=300, ftol=1e-12, xtol=1e-12, gtol=1e-12, position_threshold_m=0.001, velocity_threshold_m_s=1e-06)
+
+    def fit_state(target_si: np.ndarray, *, epoch_seconds: float, date, policy) -&gt; tuple[MeanElements, dict]:
+        """One initial state, fixed B*, independent strict acceptance, full audit."""
+        from scipy.optimize import least_squares
+        day, fraction = utc_jd(epoch_seconds)
+        utc = datetime.fromtimestamp(float(epoch_seconds), timezone.utc).isoformat(timespec='microseconds')
+        target = np.asarray(target_si, dtype=float) / 1000.
+        scales = np.repeat([np.linalg.norm(target[:3]), np.linalg.norm(target[3:])], 3)
+        if not np.isfinite(scales).all() or np.any(scales &lt;= 0):
+            raise Sgp4FitFailure('Invalid state scales', reason_code='invalid_initializer')
+        chart = 1 if np.cross(target[:3], target[3:])[2] &gt;= 0 else -1
+        attempts = []; total_calls = 0; best = None
+    
+        def record_for(elements):
+            return MeanElements(tuple(map(float, elements)), day, fraction, utc, policy.bstar, policy.norad_id)
+    
+        for seed_name, initial, seed_error in _seeds(target_si, date, policy.bstar, policy.norad_id, policy.max_nfev):
+            attempt = {'seed': seed_name, 'success': False, 'sgp4_calls': 0, 'invalid_trials': 0, 'iterations': 0}
+            attempts.append(attempt)
+            if seed_error:
+                attempt.update(reason_code='invalid_initializer', message=seed_error)
+                continue
+            try:
+                _validate_elements(initial)
+                z0 = encode(initial, chart)
+                attempt['initial_elements'] = list(initial)
+    
+                def residual(z):
+                    nonlocal total_calls, best
+                    try:
+                        record = record_for(decode(z, chart))
+                        total_calls += 1; attempt['sgp4_calls'] += 1
+                        actual = propagate_raw(initialize(record), 0.)
+                        difference = actual - target
+                        dr, dv = np.linalg.norm(difference[:3]) * 1000., np.linalg.norm(difference[3:]) * 1000.
+                        score = max(dr / policy.position_threshold_m, dv / policy.velocity_threshold_m_s)
+                        if best is None or score &lt; best['score']:
+                            best = dict(position_residual_m=float(dr), velocity_residual_m_s=float(dv),
+                                score=float(score), elements=list(record.elements), seed=seed_name)
+                        return difference / scales
+                    except Sgp4FitFailure as exc:
+                        attempt['invalid_trials'] += 1
+                        attempt['last_invalid_trial'] = {'reason_code': exc.reason_code, **exc.diagnostics}
+                        # TRF rejects nonfinite trial residuals and reduces its
+                        # trust region. Unlike the old LM, do not abort the fit.
+                        return np.full(6, np.nan)
+    
+                def callback(x):
+                    attempt['iterations'] += 1
+    
+                result = least_squares(residual, z0, jac=lambda z: numerical_jacobian(residual, z),
+                    method='trf', tr_solver='exact', loss='linear', x_scale='jac',
+                    max_nfev=policy.max_nfev, ftol=policy.ftol, xtol=policy.xtol, gtol=policy.gtol,
+                    callback=callback)
+                # Accept the optimizer point, never a finite-difference probe.
+                final_record = record_for(decode(result.x, chart))
+                final = propagate_raw(initialize(final_record), 0.)
+                total_calls += 1; attempt['sgp4_calls'] += 1
+                independent = independent_state(final_record, epoch_seconds)
+                dr, dv = [float(np.linalg.norm((final - target)[sl]) * 1000.)
+                          for sl in (slice(0, 3), slice(3, 6))]
+                ir, iv = [float(np.linalg.norm((independent - target)[sl]) * 1000.)
+                          for sl in (slice(0, 3), slice(3, 6))]
+                singular = np.linalg.svd(result.jac, compute_uv=False)
+                rank = int(np.sum(singular &gt; singular[0] * 6 * np.finfo(float).eps))
+                attempt.update(nfev=int(result.nfev), njev=int(result.njev), optimizer_success=bool(result.success),
+                    optimizer_status=int(result.status), message=result.message, rank=rank,
+                    singular_values=singular.tolist(), scaled_fit_jacobian_condition=float(np.linalg.cond(result.jac)),
+                    position_residual_m=dr, velocity_residual_m_s=dv,
+                    independent_position_residual_m=ir, independent_velocity_residual_m_s=iv)
+                if (max(dr, ir) &lt;= policy.position_threshold_m
+                        and max(dv, iv) &lt;= policy.velocity_threshold_m_s):
+                    attempt['success'] = True
+                    info = dict(method='equinoctial_trf', scenario=SCENARIO, success=True,
+                        chart=chart, seed=seed_name, attempts=attempts, sgp4_calls=total_calls,
+                        nfev=sum(a.get('nfev', 0) for a in attempts),
+                        iterations=sum(a['iterations'] for a in attempts),
+                        position_residual_m=dr, velocity_residual_m_s=dv,
+                        independent_position_residual_m=ir, independent_velocity_residual_m_s=iv,
+                        scaled_fit_jacobian_condition=attempt['scaled_fit_jacobian_condition'],
+                        rank=rank, full_precision_tle=final_record.to_dict(), elements=list(final_record.elements),
+                        bstar=policy.bstar, ndot=0., nddot=0., gravity_constants='wgs-84')
+                    print(f'  dSGP4 NORAD={policy.norad_id}: {seed_name}; iterations={info["iterations"]}; '
+                          f'dr={dr:.3g} m; dv={dv:.3g} m/s; SGP4={total_calls}', flush=True)
+                    return final_record, info
+                attempt['reason_code'] = 'initial_residual_exceeds_threshold'
+            except (Sgp4FitFailure, ValueError, np.linalg.LinAlgError) as exc:
+                attempt.update(reason_code=getattr(exc, 'reason_code', 'optimizer_failure'), message=str(exc))
+            print(f'  dSGP4 NORAD={policy.norad_id}: {seed_name}; '
+                  f'rejected={attempt.get("reason_code")}; trying next seed', flush=True)
+        info = dict(method='equinoctial_trf', scenario=SCENARIO, success=False, chart=chart,
+                    attempts=attempts, sgp4_calls=total_calls, best_candidate=best)
+&gt;       raise Sgp4FitFailure('No seed met both independent initial-state thresholds',
+                             reason_code='initial_fit_failed', diagnostics=info)
+E       orbit_propagators.errors.Sgp4FitFailure: No seed met both independent initial-state thresholds
+
+orbit_propagators\_lm.py:307: Sgp4FitFailure</failure></testcase><testcase classname="tests.test_state_fit" name="test_recover_synthetic_sgp4_states[0.6-1.1-720.0]" time="0.660" /><testcase classname="tests.test_state_fit" name="test_kernel_independent_at_four_horizons[95.0-0.001-0.9]" time="0.016" /><testcase classname="tests.test_state_fit" name="test_kernel_independent_at_four_horizons[720.0-0.6-1.1]" time="0.035" /><testcase classname="tests.test_state_fit" name="test_kernel_independent_at_four_horizons[1440.0-0.0001-0.01]" time="0.025" /><testcase classname="tests.test_state_fit" name="test_elapsed_si_time_across_utc_leap_second" time="0.011" /><testcase classname="tests.test_state_fit" name="test_invalid_difference_probes_reduce_step_and_continue" time="0.003" /><testcase classname="tests.test_state_fit" name="test_invalid_seed_falls_back_with_diagnostics" time="0.114" /><testcase classname="tests.test_state_fit" name="test_initial_acceptance_precedes_forecasts" time="0.012" /><testcase classname="tests.test_state_fit" name="test_old_checkpoint_is_preserved_then_current_launch_reuses_new_protocol" time="0.072"><error message="failed on setup with &quot;OSError: could not create numbered dir with prefix pytest- in C:\Users\Gavriil\AppData\Local\Packages\sandbox.{76ba5d1f-8b60-4b1a-934f-30a9615742db}\AC\Temp\pytest-of-Gavriil after 10 tries&quot;">cls = &lt;class '_pytest.runner.CallInfo'&gt;
+func = &lt;function call_and_report.&lt;locals&gt;.&lt;lambda&gt; at 0x000001A4258BF920&gt;
+when = 'setup'
+reraise = (&lt;class '_pytest.outcomes.Exit'&gt;, &lt;class 'KeyboardInterrupt'&gt;)
+
+    @classmethod
+    def from_call(
+        cls,
+        func: Callable[[], TResult],
+        when: Literal["collect", "setup", "call", "teardown"],
+        reraise: type[BaseException] | tuple[type[BaseException], ...] | None = None,
+    ) -&gt; CallInfo[TResult]:
+        """Call func, wrapping the result in a CallInfo.
+    
+        :param func:
+            The function to call. Called without arguments.
+        :type func: Callable[[], _pytest.runner.TResult]
+        :param when:
+            The phase in which the function is called.
+        :param reraise:
+            Exception or exceptions that shall propagate if raised by the
+            function, instead of being wrapped in the CallInfo.
+        """
+        excinfo = None
+        instant = timing.Instant()
+        try:
+&gt;           result: TResult | None = func()
+                                     ^^^^^^
+
+..\.venv\Lib\site-packages\_pytest\runner.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\.venv\Lib\site-packages\_pytest\runner.py:250: in &lt;lambda&gt;
+    lambda: runtest_hook(item=item, **kwds),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\logging.py:858: in pytest_runtest_setup
+    yield
+..\.venv\Lib\site-packages\_pytest\capture.py:895: in pytest_runtest_setup
+    return (yield)
+            ^^^^^
+..\.venv\Lib\site-packages\_pytest\runner.py:170: in pytest_runtest_setup
+    item.session._setupstate.setup(item)
+..\.venv\Lib\site-packages\_pytest\runner.py:536: in setup
+    col.setup()
+..\.venv\Lib\site-packages\_pytest\python.py:1710: in setup
+    self._request._fillfixtures()
+..\.venv\Lib\site-packages\_pytest\fixtures.py:806: in _fillfixtures
+    item.funcargs[argname] = self.getfixturevalue(argname)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\fixtures.py:630: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\fixtures.py:726: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+..\.venv\Lib\site-packages\_pytest\fixtures.py:1232: in execute
+    result: FixtureValue = ihook.pytest_fixture_setup(
+..\.venv\Lib\site-packages\pluggy\_hooks.py:512: in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\pluggy\_manager.py:120: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\pluggy\_callers.py:53: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\pluggy\_callers.py:38: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+..\.venv\Lib\site-packages\_pytest\setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\.venv\Lib\site-packages\_pytest\fixtures.py:1328: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\fixtures.py:998: in call_fixture_func
+    fixture_result = next(generator)
+                     ^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\tmpdir.py:300: in tmp_path
+    path = _mk_tmp(request, tmp_path_factory)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\tmpdir.py:287: in _mk_tmp
+    return factory.mktemp(name, numbered=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\tmpdir.py:136: in mktemp
+    basename = self._ensure_relative_to_basetemp(basename)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\tmpdir.py:117: in _ensure_relative_to_basetemp
+    if (self.getbasetemp() / basename).resolve().parent != self.getbasetemp():
+        ^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\_pytest\tmpdir.py:213: in getbasetemp
+    basetemp = make_numbered_dir_with_cleanup(
+..\.venv\Lib\site-packages\_pytest\pathlib.py:420: in make_numbered_dir_with_cleanup
+    raise e
+..\.venv\Lib\site-packages\_pytest\pathlib.py:401: in make_numbered_dir_with_cleanup
+    p = make_numbered_dir(root, prefix, mode)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+root = WindowsPath('C:/Users/Gavriil/AppData/Local/Packages/sandbox.{76ba5d1f-8b60-4b1a-934f-30a9615742db}/AC/Temp/pytest-of-Gavriil')
+prefix = 'pytest-', mode = 448
+
+    def make_numbered_dir(root: Path, prefix: str, mode: int = 0o700) -&gt; Path:
+        """Create a directory with an increased number as suffix for the given prefix."""
+        for i in range(10):
+            # try up to 10 times to create the directory
+            max_existing = max(map(parse_num, find_suffixes(root, prefix)), default=-1)
+            new_number = max_existing + 1
+            new_path = root.joinpath(f"{prefix}{new_number}")
+            try:
+                new_path.mkdir(mode=mode)
+            except Exception:
+                pass
+            else:
+                _force_symlink(root, prefix + "current", new_path)
+                return new_path
+        else:
+&gt;           raise OSError(
+                "could not create numbered dir with prefix "
+                f"{prefix} in {root} after 10 tries"
+            )
+E           OSError: could not create numbered dir with prefix pytest- in C:\Users\Gavriil\AppData\Local\Packages\sandbox.{76ba5d1f-8b60-4b1a-934f-30a9615742db}\AC\Temp\pytest-of-Gavriil after 10 tries
+
+..\.venv\Lib\site-packages\_pytest\pathlib.py:239: OSError</error></testcase><testcase classname="tests.test_state_fit" name="test_targeted_selection_contains_regression_sets_and_one_per_satellite" time="1.348" /></testsuite></testsuites>

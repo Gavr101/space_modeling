@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "dsgp4": "1.3.0",
+    "sgp4": "2.27",
+    "torch": "2.8.0+cpu",
+    "scipy": "1.18.1",
+    "orekit-jpype": "13.1.7.0"
+  },
+  "source_sha256": {
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\util.py": "c7dcce9232c53a35e81e99f8ced1e8274fa30860e142cb65d29e1a8697ebcfb6",
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\tle.py": "65d541647a77e85dfa59e3865dfddb0bd47f3fd9031f8fef90ebcb18d298deb9",
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\orbit_propagators\\sgp4.py": "abf468815ab8afab3e6b95cc87d9a5e0105d759b356390420dd07b3fc3a48eba",
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\orbit_propagators\\_lm.py": "6613fa5e12c4b677bbaaa5ac43b21e5ab1c8430eb9aa05847f799d98ed63d57c",
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\results\\study\\validation_10\\dsgp4\\fit_lm\\manifest.json": "e37890e84472291a3d00e0d8a135a3b3feeed7ed534515d82894a451e1f0f6d9"
+  }
+}

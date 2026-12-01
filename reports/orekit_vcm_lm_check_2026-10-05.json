@@ -1,0 +1,916 @@
+{
+  "kind": "LM_short_check_not_full_validation",
+  "results_root": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm",
+  "fit_policy": {
+    "version": 1,
+    "default_method": "lm",
+    "methods": [
+      "lm",
+      "newton"
+    ],
+    "lm": {
+      "algorithm": "scipy least_squares method=lm",
+      "max_nfev": 300,
+      "ftol": 1e-12,
+      "xtol": 1e-12,
+      "gtol": 1e-12,
+      "x_scale": "jac",
+      "residual_scaling": "r/norm(r0), v/norm(v0); initial VCM only",
+      "parameters": [
+        "logit(e)",
+        "argp",
+        "logit(i/pi)",
+        "M",
+        "log(n_rad_min)",
+        "RAAN"
+      ],
+      "initializer": "dsgp4 initial_guess_tle, identical to upstream Newton"
+    },
+    "newton": {
+      "max_iter": 12,
+      "new_tol": 1e-09
+    },
+    "acceptance": {
+      "maximum_position_residual_m": 1000.0,
+      "velocity_residual": "recorded; no additional threshold",
+      "sgp4_model_error_code": 0
+    },
+    "bstar": "fixed historical source value; no optimization"
+  },
+  "tests": {
+    "total_passed_after_retry": 109,
+    "initial_suite_passed": 108,
+    "initial_suite_failed": 1,
+    "failure": "old resume assertion compared numerical JSON exactly",
+    "test_only_fix": "compare numerical JSON with tolerances; preserve exact identity/status checks",
+    "retry_passed": 1
+  },
+  "short_check": {
+    "passed": true,
+    "scenarios": 39,
+    "pairs": 46,
+    "samples": {
+      "10": {
+        "input_counts": {
+          "objects": 10,
+          "segments": 36,
+          "observations": 4321,
+          "pairs": 4285,
+          "passed": true,
+          "sigma_complete_pairs": 22,
+          "sigma_unmodified_pairs": 22
+        },
+        "bstar_coverage": {
+          "observations": 4321,
+          "available_observations": 4321,
+          "pairs": 4285,
+          "available_pairs": 4285,
+          "actual_zero_pairs": 0,
+          "negative_pairs": 447,
+          "earlier_tle_after_rejection_pairs": 7,
+          "maximum_age_hours": 83.49916321111111
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "e66efbf5c48e6477cdf38832",
+          "d71f990a1388942a413afcbf"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+        "high_e_pair": "3aa02fc411d8a820fef932d8",
+        "high_e_eccentricity": 0.7195798397656179,
+        "high_e_horizon_seconds": 2522.973,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      },
+      "100": {
+        "input_counts": {
+          "objects": 100,
+          "segments": 409,
+          "observations": 77252,
+          "pairs": 76843,
+          "passed": true,
+          "sigma_complete_pairs": 18,
+          "sigma_unmodified_pairs": 18
+        },
+        "bstar_coverage": {
+          "observations": 77252,
+          "available_observations": 77252,
+          "pairs": 76843,
+          "available_pairs": 76843,
+          "actual_zero_pairs": 2939,
+          "negative_pairs": 5371,
+          "earlier_tle_after_rejection_pairs": 25,
+          "maximum_age_hours": 118.26222592
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "c709d0edbe7ff05f7a6c00ea",
+          "be1741086e14564cafe10338"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+        "high_e_pair": "5974e2a82b6c5221ea2241e4",
+        "high_e_eccentricity": 0.6403129248939187,
+        "high_e_horizon_seconds": 1394.874,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\demo\\validation_10\\full_70x70\\debug_from_1_count_2",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "ok": 2
+        },
+        "config_key": "40ac2402f6ba24a1d57b33dbf8a74e8b65a14bd7742eca0ef39fecbd37ef7c82"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\ablation_full_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "80c75ecd24ec38554ce207c9895978a0b82931fe61ec2ef15d0b27a68e95b177"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+        "pairs": 3,
+        "ekf_status": {
+          "ok": 3
+        },
+        "sgp4_status": {
+          "ok": 3
+        },
+        "config_key": "51f704fe78904c5df00e51f12226bf2a1bc507a3d23544df6a6460df2e24374d"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "06bb244e65d5f0c7fbbae55708dc9ca87c4130c228f883095c06dd2171de0b1b"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "not_requested": 2
+        },
+        "config_key": "fe35ef02af0ec33733df2e2702546cabd51356d9cd00785b2d91f42de0768502"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_10x10\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "47f9cc22230f6f8976cc58fcc520fc91028fd73d3a3e8dc3814727aafffbb15f"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_20x20\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e8a9b1bbf62b689581eb3ff80a2f35f583229c9140110343c58f0f12f0b2f189"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_2x2\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e23278d5fd4c0ce1152dbb06f62f451c0df8b0300e9b4ab6e91aa4f24bc0c70d"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_50x50\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "9206c0c1c9abca7c53681c9f63efbedee9be4f3b3c178cd8ac9727b9a93d7fea"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_5x5\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "abd075dd82e618f9747a18229f5d832463604a6ae9d20427a225babce2c2f2b0"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_60x60\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "c98ba19da99fc602ccdeba9abaa6d6f079ede1b4919a488537698b6828350020"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\gravity_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "b2964674f4623d3bc0ccf0af92690696fa6675a741a1f7049021d58f9bb46271"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_drag\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "cce87ad08418f4c90c258abfc1a8a92884114c48cb16f354d042e362eb985021"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_earth_radiation\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "30c529820a053b1f53a508562c79ccc9ff62d235a3d18199df2e16aac45e7472"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_moon\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "d472475064eb23859ab01e54abb3cfd5f9ae0869c6ed732aaa1fe5f9ca6413b7"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_ocean_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "d540d6a928f3c993b69b66203e8db1d69193773bd535040d5dac5958046c0da7"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_relativity\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "16b5812ee828b56f1f1fc731739d33a18aa31067a9f1e07e09c92b4e879722ef"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_solid_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "9acbd53d28f316d49488892bd4dd96f68262844333398df55269d1d93018acd8"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_srp\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "ae6ec4e7bbf2180a411996a03fac4dc0d2fa747b3569c3f7361455b42a3a0d4e"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_10\\without_sun\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "97007c9d6dca6fff0cc438e17b49b7f44126355d1e17a815f80aaea419adf76f"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\ablation_full_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "1de4398593b762f1823f9591a910524d17f9158ecc72f2214763fa1b05a27458"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+        "pairs": 3,
+        "ekf_status": {
+          "ok": 3
+        },
+        "sgp4_status": {
+          "ok": 3
+        },
+        "config_key": "003be984356341490a9faac396924af4f2c69e9409612d2a596afcbaa8f0074e"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "not_requested": 2
+        },
+        "config_key": "ec5bd38a0bef948f8e6a3fc887a5d485133dee966201fd9c5e49220bc58853d9"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "0656d25b60c3a9ad864cb446151157c2cc69f885e518140f6d91562b04ab5137"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_10x10\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "fa8173fafd401dfe96b379ba6056e85fa8d6d770b96f05450761d6ed9e902b37"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_20x20\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "9a55d900658fe7f24194fa1e0ab0de61fe699cbbaf96d69fcda9265ca52bf72d"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_2x2\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "c6f4dc3712ec7efa143b4a8283604655bf132d2f9df8f47c7c95dc4d50220091"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_50x50\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "bc9ea8641d95d400f3e83198574e1d66e3ed765f8c0eecf52376fcbaec83c1ae"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_5x5\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "f3f42b096eea096464de113fcf15dd5605a884d8c627b75044bbaa030a45e86a"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_60x60\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "154bdc6236ac99d0747f1267ab17594ade98d9409153306f45642e76b58cd4fa"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\gravity_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "c69e62027d240bc42f9d11d80ffb346cc3f82c263ebc1395d06b218915f19d67"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_drag\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "fa243a84a60b4e3baef8b4bdd76a425053bc159a1f723bbce27299d3ea67bbae"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_earth_radiation\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "4eeffdbbad6b6c1308e08c7b7598dcecee12f35eca38a5af40f551a86a6c16f7"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_moon\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "ef9ffef4801148488eacc77c01dcdc30f84316765ad99a0f4b5b709699c1dc2f"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_ocean_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "cbfb1665f0b90f9df06c65b88d17b941c65c104f8a8bcf5111c576c74e3d8c48"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_relativity\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "1e376f3ccfd63f129d99faa28e4e75872926d733c26aea31e2e288c09b4fff41"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_solid_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e116dd3d00688edad951a08d4c532222c3d13fa58a569496db8b89fe67d274e8"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_srp\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "92807cb67c5c88711b145c79dcefedaaf4b6512567ed4c0a1c517dcd51ecbc52"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\validation_100\\without_sun\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "a0b592fe2d07387f8847282e84b81dd010dd63c6d330bad6d79995ebbbf1f6b7"
+      }
+    ]
+  },
+  "problem_audit": {
+    "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\validation_10\\full_70x70\\debug_from_1930_count_2",
+    "pairs": 2,
+    "ekf_status": {
+      "ok": 2
+    },
+    "sgp4_status": {
+      "ok": 2
+    },
+    "config_key": "4981ed020198ecdc64740e63e9be8f083b3f87c7d65a2882878059caa418b939"
+  },
+  "problem_metrics": [
+    {
+      "original_pair_index": 1930,
+      "pair_id": "ec59eabbd78b2dff3f7c4d07",
+      "horizon_hours": 7.716594166666667,
+      "fit_position_m": 3.964395494713857e-09,
+      "fit_velocity_m_s": 4.027524346742929e-12,
+      "forecast_position_error_m": 683.5670767653972,
+      "forecast_velocity_error_m_s": 0.601009291830854,
+      "orekit_direct_position_error_m": 38.1195483551229,
+      "bstar_used_per_earth_radius": 0.00019067000000000002,
+      "diagnostics": {
+        "fitted_elements": [
+          0.0001140775100017088,
+          2.764602870024731,
+          0.9070375914443499,
+          3.8053690668989835,
+          0.054132295784508316,
+          2.4949399861990917
+        ],
+        "fitted_parameters": [
+          -9.0785183442924,
+          2.764602870024731,
+          -0.9016135147186326,
+          3.8053690668989835,
+          -2.9163243066486837,
+          2.4949399861990917
+        ],
+        "forecast_state_jacobian_condition": 573579376.442922,
+        "initial_elements": [
+          0.0022328,
+          1.1765334300863854,
+          0.9074717272696877,
+          5.393753303058513,
+          0.05403405043635211,
+          2.4952937409177887
+        ],
+        "initial_state_jacobian_condition": 36854489.92535628,
+        "message": "`xtol` termination condition is satisfied.",
+        "method": "lm",
+        "nfev": 15,
+        "njev": 12,
+        "optimality": 1.0147704730327845e-15,
+        "position_residual_m": 3.964395494713857e-09,
+        "position_residual_scale_km": 7881.696889511041,
+        "scaled_cost": 2.867648252290805e-31,
+        "scaled_fit_jacobian_condition": 52960.45363069175,
+        "state_transition_eme2000_si": [
+          [
+            -11.578519814444938,
+            6.448156649503614,
+            3.2562573435931954,
+            -2202.063031593545,
+            -10296.303159589519,
+            12158.909561074004
+          ],
+          [
+            -40.031450996749655,
+            21.492905953124133,
+            10.335698341218997,
+            -6756.112830133113,
+            -32825.17861777014,
+            38681.523954043056
+          ],
+          [
+            50.333109890467014,
+            -25.778100114764467,
+            -12.014107385543344,
+            8498.152111697978,
+            41192.9256597554,
+            -48741.2789738602
+          ],
+          [
+            0.05022310116459666,
+            -0.025689091714175365,
+            -0.012970413973625954,
+            9.495675557962272,
+            41.16889172270715,
+            -48.615474144036575
+          ],
+          [
+            -0.02918753278403859,
+            0.015003407030805648,
+            0.007540429473791034,
+            -4.950521754331515,
+            -22.94304247747207,
+            28.280913358677214
+          ],
+          [
+            -0.010613286291238666,
+            0.005429510249453876,
+            0.0028022361420877743,
+            -1.8042150816263183,
+            -8.701400794829029,
+            11.287744241759048
+          ]
+        ],
+        "status": 3,
+        "success": true,
+        "velocity_residual_m_s": 4.027524346742929e-12,
+        "velocity_residual_scale_km_s": 7.113800624187303
+      }
+    },
+    {
+      "original_pair_index": 1931,
+      "pair_id": "3d797599e8cf87e1c639a363",
+      "horizon_hours": 10.517413888888889,
+      "fit_position_m": 1.8749713606747085e-09,
+      "fit_velocity_m_s": 2.4424906541753444e-12,
+      "forecast_position_error_m": 1820.2550017305982,
+      "forecast_velocity_error_m_s": 1.605282238750665,
+      "orekit_direct_position_error_m": 67.06420002270828,
+      "bstar_used_per_earth_radius": 0.00019067000000000002,
+      "diagnostics": {
+        "fitted_elements": [
+          0.0001228493197141769,
+          2.750197918298967,
+          0.9070686872640363,
+          3.7619240639005684,
+          0.05413175111953606,
+          2.478520831503404
+        ],
+        "fitted_parameters": [
+          -9.004429139678246,
+          2.750197918298967,
+          -0.9015653164861234,
+          3.7619240639005684,
+          -2.916334368437206,
+          2.478520831503404
+        ],
+        "forecast_state_jacobian_condition": 638193864.7058432,
+        "initial_elements": [
+          0.0021964,
+          1.1237110402747772,
+          0.9075328137935075,
+          5.388665668288948,
+          0.054027473075799505,
+          2.478807360803451
+        ],
+        "initial_state_jacobian_condition": 33748259.76854869,
+        "message": "`xtol` termination condition is satisfied.",
+        "method": "lm",
+        "nfev": 14,
+        "njev": 11,
+        "optimality": 3.726875341136987e-16,
+        "position_residual_m": 1.8749713606747085e-09,
+        "position_residual_scale_km": 7882.207437605952,
+        "scaled_cost": 8.724005949909432e-32,
+        "scaled_fit_jacobian_condition": 48517.24626464204,
+        "state_transition_eme2000_si": [
+          [
+            41.789579420724735,
+            -23.890191371515996,
+            -10.021367923950296,
+            11918.08078306238,
+            31784.342210599112,
+            -41169.552658893226
+          ],
+          [
+            33.99430082679805,
+            -19.316909454731128,
+            -8.567203428471906,
+            10331.433370625693,
+            26540.331524244393,
+            -34544.586764935
+          ],
+          [
+            -68.62889586060282,
+            37.771717635983514,
+            15.762773018223793,
+            -19640.233160187807,
+            -51885.00368354541,
+            68363.88074629675
+          ],
+          [
+            -0.054776213690506975,
+            0.03095453803957597,
+            0.012232001620004335,
+            -15.316861998615291,
+            -42.28660584752208,
+            54.05547393315152
+          ],
+          [
+            0.05578956975443306,
+            -0.03166083150970902,
+            -0.012933490829491696,
+            15.537677820781647,
+            42.88465171738433,
+            -56.506806411283236
+          ],
+          [
+            -0.010568987097267892,
+            0.005618248608164825,
+            0.002435135250346004,
+            -3.555486325707178,
+            -8.703357783533464,
+            10.675665008223865
+          ]
+        ],
+        "status": 3,
+        "success": true,
+        "velocity_residual_m_s": 2.4424906541753444e-12,
+        "velocity_residual_scale_km_s": 7.113496710269569
+      }
+    }
+  ],
+  "independent_transition_check": {
+    "dimensionless_relative_error": 2.805224602724047e-09,
+    "fit_position_m": 3.964395494713857e-09,
+    "fit_velocity_m_s": 4.027524346742929e-12,
+    "diagnostics": {
+      "method": "lm",
+      "success": true,
+      "status": 3,
+      "message": "`xtol` termination condition is satisfied.",
+      "nfev": 15,
+      "njev": 12,
+      "scaled_cost": 2.867648252290805e-31,
+      "optimality": 1.0147704730327845e-15,
+      "position_residual_scale_km": 7881.696889511041,
+      "velocity_residual_scale_km_s": 7.113800624187303,
+      "initial_elements": [
+        0.0022328,
+        1.1765334300863854,
+        0.9074717272696877,
+        5.393753303058513,
+        0.05403405043635211,
+        2.4952937409177887
+      ],
+      "fitted_parameters": [
+        -9.0785183442924,
+        2.764602870024731,
+        -0.9016135147186326,
+        3.8053690668989835,
+        -2.9163243066486837,
+        2.4949399861990917
+      ],
+      "fitted_elements": [
+        0.0001140775100017088,
+        2.764602870024731,
+        0.9070375914443499,
+        3.8053690668989835,
+        0.054132295784508316,
+        2.4949399861990917
+      ],
+      "scaled_fit_jacobian_condition": 52960.45363069175,
+      "position_residual_m": 3.964395494713857e-09,
+      "velocity_residual_m_s": 4.027524346742929e-12,
+      "initial_state_jacobian_condition": 36854489.92535628,
+      "forecast_state_jacobian_condition": 573579376.442922,
+      "state_transition_eme2000_si": [
+        [
+          -11.57851981444499,
+          6.44815664950364,
+          3.2562573435932083,
+          -2202.0630315935528,
+          -10296.303159589559,
+          12158.90956107405
+        ],
+        [
+          -40.03145099680748,
+          21.492905953153745,
+          10.335698341232797,
+          -6756.112830142876,
+          -32825.178617817466,
+          38681.523954099044
+        ],
+        [
+          50.33310989042085,
+          -25.778100114739686,
+          -12.01410738553143,
+          8498.152111690188,
+          41192.92565971756,
+          -48741.278973815606
+        ],
+        [
+          0.0502231011645966,
+          -0.025689091714175338,
+          -0.012970413973625935,
+          9.495675557962262,
+          41.1688917227071,
+          -48.61547414403652
+        ],
+        [
+          -0.029187532783988845,
+          0.015003407030780177,
+          0.007540429473778852,
+          -4.9505217543231055,
+          -22.94304247743134,
+          28.28091335862788
+        ],
+        [
+          -0.010613286291242337,
+          0.005429510249455078,
+          0.0028022361420887276,
+          -1.8042150816269664,
+          -8.701400794830898,
+          11.287744241762683
+        ]
+      ]
+    }
+  },
+  "notebooks": [
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\short_check\\orekit_vcm_10_demo.executed.ipynb",
+      "sha256": "326bded4272eae85530c202e9936590f883b07c5e01f6b041957b910be58b9c0"
+    },
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\diagnostics\\orekit_vcm_10_results.executed.ipynb",
+      "sha256": "8b60022938489675ac172bc7afd790a94d500da5dd7d046399fe71822907dc29"
+    }
+  ],
+  "own_propagator_unchanged": true,
+  "previous_checkpoint_unchanged": true,
+  "full_series_started": false
+}

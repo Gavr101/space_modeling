@@ -10,4 +10,5 @@ tmp/
 docs/*.aux
 docs/*.log
 docs/*.toc
-data/cache/orekit-gravity/
+/data/*
+!/data/README.md

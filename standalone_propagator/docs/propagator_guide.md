@@ -172,7 +172,7 @@ $$
 =
 \begin{bmatrix}
 x & y & z & v_x & v_y & v_z
-\end{bmatrix}^{\mathsf T}.
+\end{bmatrix}^{\mathsf T}
 $$
 
 ### ITRS
@@ -195,7 +195,7 @@ ITRS также имеет начало в центре масс Земли, н�
 $$
 \mathbf r_I = \mathbf R_{G\rightarrow I}(t)\,\mathbf r_G,
 \qquad
-\mathbf a_G = \mathbf R_{G\rightarrow I}^{\mathsf T}(t)\,\mathbf a_I.
+\mathbf a_G = \mathbf R_{G\rightarrow I}^{\mathsf T}(t)\,\mathbf a_I
 $$
 
 ![Связь GCRS и ITRS](images/gcrs_itrs_frames.png)
@@ -205,7 +205,7 @@ $$
 $$
 \mathbf R_{G\rightarrow I}(t)
 =\mathbf R_{\mathrm{CIRS}\rightarrow\mathrm{ITRS}}(t)
-\mathbf R_{\mathrm{GCRS}\rightarrow\mathrm{CIRS}}(t).
+\mathbf R_{\mathrm{GCRS}\rightarrow\mathrm{CIRS}}(t)
 $$
 
 Функции Astropy учитывают прецессию-нутацию, вращение Земли и движение полюса.
@@ -232,7 +232,7 @@ $$
 $$
 \mathbf v_{\mathrm{atm},G}
 = \mathbf R_{G\rightarrow I}^{\mathsf T}
-\left(\boldsymbol\omega_E \times \mathbf r_I\right).
+\left(\boldsymbol\omega_E \times \mathbf r_I\right)
 $$
 
 ### Геодезические координаты
@@ -334,7 +334,7 @@ $$
 \displaystyle\sum_i \mathbf a_i(t,\mathbf r,\mathbf v)
 \end{bmatrix},
 \qquad
-\mathbf y(0)=\mathbf y_0.
+\mathbf y(0)=\mathbf y_0
 $$
 
 ![Цикл численного интегрирования](images/propagation_flow.png)
@@ -366,43 +366,48 @@ U(r,\varphi,\lambda)
 \bar C_{nm}\cos m\lambda +
 \bar S_{nm}\sin m\lambda
 \right)
-\right].
+\right]
 $$
 
 Здесь $N$ и $M$ - выбранные степень и порядок, $R_E$ - опорный радиус
 EGM2008, $\varphi$ - геоцентрическая широта, $\lambda$ - долгота. Фаза
-Кондона-Шортли $(-1)^m$ не используется.
+Кондона-Шортли не используется.
 
 Ускорение получается аналитически:
 
 $$
 \mathbf a_E = \nabla U
-= a_r\,\mathbf e_r+a_\varphi\,\mathbf e_\varphi+a_\lambda\,\mathbf e_\lambda,
+= a_r\,\mathbf e_r+a_\varphi\,\mathbf e_\varphi+a_\lambda\,\mathbf e_\lambda
 $$
 
 $$
-a_r = -\frac{\mu_E}{r^2}
-\left[1+\sum_{n=2}^{N}(n+1)\left(\frac{R_E}{r}\right)^n
-\sum_m \bar P_{nm}\,T_{nm}\right],
+S_r = \sum_{n=2}^{N}k_n\left(\frac{R_E}{r}\right)^n
+\sum_m \bar P_{nm}\,T_{nm}
+$$
+
+Здесь $k_n=n+1$.
+
+$$
+a_r = -\frac{\mu_E}{r^2}(1+S_r)
 $$
 
 $$
 a_\varphi = \frac{\mu_E}{r^2}
 \sum_{n=2}^{N}\left(\frac{R_E}{r}\right)^n
-\sum_m \frac{\partial \bar P_{nm}}{\partial\varphi}\,T_{nm},
+\sum_m \frac{\partial \bar P_{nm}}{\partial\varphi}\,T_{nm}
 $$
 
 $$
 a_\lambda = \frac{\mu_E}{r^2\cos\varphi}
 \sum_{n=2}^{N}\left(\frac{R_E}{r}\right)^n
 \sum_m m\bar P_{nm}
-\left(-\bar C_{nm}\sin m\lambda+\bar S_{nm}\cos m\lambda\right),
+\left(-\bar C_{nm}\sin m\lambda+\bar S_{nm}\cos m\lambda\right)
 $$
 
 где
 
 $$
-T_{nm}=\bar C_{nm}\cos m\lambda+\bar S_{nm}\sin m\lambda.
+T_{nm}=\bar C_{nm}\cos m\lambda+\bar S_{nm}\sin m\lambda
 $$
 
 Нормированные $\bar P_{nm}$ и их производные вычисляются устойчивой
@@ -418,7 +423,7 @@ $$
 -\frac{1}{2}\rho C_D\frac{A}{m}
 \lVert\mathbf v_{\mathrm{rel}}\rVert\mathbf v_{\mathrm{rel}},
 \qquad
-\mathbf v_{\mathrm{rel}}=\mathbf v_G-\mathbf v_{\mathrm{atm},G}.
+\mathbf v_{\mathrm{rel}}=\mathbf v_G-\mathbf v_{\mathrm{atm},G}
 $$
 
 При `density_model="nrlmsise00"` плотность $\rho$ зависит от UTC, геодезической
@@ -426,7 +431,7 @@ $$
 $A_p$. При `density_model="exp"` используется контрольная модель
 
 $$
-\rho(h)=1.225\exp\left(-\frac{h}{8500}\right)\;\mathrm{kg\,m^{-3}}.
+\rho(h)=1.225\exp\left(-\frac{h}{8500}\right)\;\mathrm{kg\,m^{-3}}
 $$
 
 Она слишком груба для точного LEO-прогноза и предназначена только для проверки
@@ -442,7 +447,7 @@ $$
 \left[
 \frac{\mathbf r_b-\mathbf r}{\lVert\mathbf r_b-\mathbf r\rVert^3}
 -\frac{\mathbf r_b}{\lVert\mathbf r_b\rVert^3}
-\right].
+\right]
 $$
 
 Второй член вычитает ускорение центра Земли от того же тела. Без него формула
@@ -459,7 +464,7 @@ $$
 C_R\frac{A}{m}
 \frac{\mathbf r-\mathbf r_\odot}{d_\odot},
 \qquad
-d_\odot=\lVert\mathbf r-\mathbf r_\odot\rVert.
+d_\odot=\lVert\mathbf r-\mathbf r_\odot\rVert
 $$
 
 Здесь $P_0=4.56\cdot10^{-6}$ Н/м², а $\nu\in[0,1]$ - видимая доля
@@ -476,7 +481,7 @@ $$
 \left(\frac{R_E}{r}\right)^2
 C_R\frac{A}{m}\frac{\mathbf r}{r},
 \qquad
-F_{\mathrm{IR}}=239\;\mathrm{W\,m^{-2}}.
+F_{\mathrm{IR}}=239\;\mathrm{W\,m^{-2}}
 $$
 
 Не учитываются карта альбедо, облачность, суточное распределение температуры и
@@ -490,20 +495,25 @@ $$
 степени 2 с постоянным числом Лява $k_2=0.3$:
 
 $$
-\begin{aligned}
 \mathbf a_{\mathrm{tide},b}
-&= \frac{k_2\mu_bR_E^5}{2r_b^3}
+= \frac{k_2\mu_bR_E^5}{2r_b^3}
 \left(
 \frac{6q\,\hat{\mathbf b}}{r^5}
 - \frac{15q^2\mathbf r}{r^7}
 + \frac{3\mathbf r}{r^5}
-\right), \\
-\hat{\mathbf b} &= \frac{\mathbf r_b}{r_b},
-& q &= \mathbf r\cdot\hat{\mathbf b}, \\
+\right)
+$$
+
+$$
+\hat{\mathbf b} = \frac{\mathbf r_b}{r_b},
+\qquad
+q = \mathbf r\cdot\hat{\mathbf b}
+$$
+
+$$
 \mathbf a_{\mathrm{tide}}
-&= \mathbf a_{\mathrm{tide},\mathrm{Sun}}
-+ \mathbf a_{\mathrm{tide},\mathrm{Moon}}.
-\end{aligned}
+= \mathbf a_{\mathrm{tide},\mathrm{Sun}}
++ \mathbf a_{\mathrm{tide},\mathrm{Moon}}
 $$
 
 Расчёт выполняется в ITRS, после чего поправка возвращается в GCRS. Частотная
@@ -554,13 +564,13 @@ $-\mu_E\mathbf r/r^3$ из полного земного ускорения.
 $$
 \beta_D=\frac{C_DA}{m},
 \qquad
-B_D=\frac{m}{C_DA}=\beta_D^{-1},
+B_D=\frac{m}{C_DA}=\beta_D^{-1}
 $$
 
 а в radiation-модели - отношение
 
 $$
-\beta_R=\frac{C_RA}{m}.
+\beta_R=\frac{C_RA}{m}
 $$
 
 По одной траектории обычно лучше определяются именно $\beta_D$ и $\beta_R$,
@@ -595,6 +605,53 @@ $$
 локальный набор EOF/SP3 и файлы космической погоды составляют среду
 воспроизведения приведённых ниже результатов.
 
+### Паспортная точность опорных орбит
+
+Паспортную неопределённость исходных EOF/SP3-продуктов следует рассматривать
+отдельно от ошибок 12-часового прогноза, приведённых в следующем подразделе.
+Доступные первичные источники описывают точность положения неодинаковыми
+показателями; поэтому значения ниже нельзя интерпретировать как одну и ту же
+статистику для всех аппаратов.
+
+Для Swarm A/B/C использованы датированные отчёты `SP3xVAL`, соответствующие
+суточным файлам `SP3xCOM` за 7 января 2024 года. Опубликованные стандартные
+отклонения по радиальной, вдольтраекторной и нормальной компонентам объединены
+по формуле. Для Swarm A исходные значения $(\sigma_R,\sigma_T,\sigma_N)$ равны
+$(1{,}1, 0{,}5, 0{,}4)$ см, для Swarm B — $(1{,}2, 0{,}5, 0{,}4)$ см, для
+Swarm C — $(1{,}0, 0{,}5, 0{,}4)$ см.
+
+$$
+\sigma_{3D}=\sqrt{\sigma_R^2+\sigma_T^2+\sigma_N^2}
+$$
+
+| Аппарат | Исходный продукт и эпоха | Опубликованная точность положения | Точность скорости | Характер оценки | Источник |
+|---|---|---:|---|---|---|
+| Sentinel-1A | AUX_POEORB; 31.07.2023 22:59:42 — 02.08.2023 00:59:42 UTC | 5 см | не опубликовано | Требование: 3D RMS, $1\sigma$ | [SentiWiki](https://sentiwiki.copernicus.eu/web/s1-processing) |
+| Sentinel-1B | AUX_POEORB; 13.01.2021 22:59:42 — 15.01.2021 00:59:42 UTC | 5 см | не опубликовано | Требование: 3D RMS, $1\sigma$ | [SentiWiki](https://sentiwiki.copernicus.eu/web/s1-processing) |
+| Swarm A | SP3ACOM; 07.01.2024 | 1,27 см | не опубликовано | Комбинация RTN-компонентов | [VAL A](https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FVAL%2FSat_A%2FSW_OPER_SP3AVAL_2__20240106T235942_20240107T235942_0201.ZIP) |
+| Swarm B | SP3BCOM; 07.01.2024 | 1,36 см | не опубликовано | Комбинация RTN-компонентов | [VAL B](https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FVAL%2FSat_B%2FSW_OPER_SP3BVAL_2__20240106T235942_20240107T235942_0201.ZIP) |
+| Swarm C | SP3CCOM; 07.01.2024 | 1,19 см | не опубликовано | Комбинация RTN-компонентов | [VAL C](https://swarm-diss.eo.esa.int/?do=download&file=swarm%2FLevel2daily%2FLatest_baselines%2FPOD%2FVAL%2FSat_C%2FSW_OPER_SP3CVAL_2__20240106T235942_20240107T235942_0201.ZIP) |
+| CASSIOPE / Swarm-E | SP3; 01.02.2017 | около 5 м | не опубликовано | Приблизительная миссионная оценка; не $1\sigma$ | [Отчёт Swarm-E](https://epop.phys.ucalgary.ca/wp-content/Swarm-E_Final_Operations_Report.pdf) |
+
+Для Sentinel-1A/1B значение 5 см является требованием к классу AUX_POEORB,
+а не вычисленной статистикой конкретного локального файла. Для CASSIOPE /
+Swarm-E источник приводит приблизительную миссионную оценку ошибки положения и
+не утверждает, что она соответствует уровню $1\sigma$.
+
+Значения 1,27, 1,36 и 1,19 см для Swarm A/B/C являются комбинированными
+3D-оценками по опубликованным RTN-компонентам, а не стандартными отклонениями
+самих рядов $\lVert\Delta r\rVert$. Описание продукта приведено в
+[каталоге SP3xCOM](https://swarm-disc.github.io/product-catalogue-tools/SW_SP3xCOM_2_.html),
+а датированные отчёты доступны также в
+[официальном каталоге ESA](https://swarm-diss.eo.esa.int/#swarm/Level2daily/Latest_baselines/POD/VAL).
+
+Локальные EOF-файлы содержат только признак `Quality=NOMINAL`, а используемые
+SP3-файлы не заполняют опциональные поля дисперсий. Паспортная неопределённость
+скорости продуктового уровня официально не опубликована ни для одного из шести
+рассматриваемых аппаратов. Числовое разрешение записи координат и скорости в
+файле не является оценкой точности; характеристики бортового GNSS-приёмника
+также не заменяют точность конечного орбитального продукта.
+
 ### Точность прогноза
 
 В следующих таблицах приведены максимальная норма ошибки положения относительно
@@ -607,7 +664,7 @@ $$
 На рисунке показаны полная норма ошибки положения, компоненты ошибки положения
 в орбитальной системе RTN и норма ошибки скорости для каждого аппарата.
 
-| Аппарат | max $\lvert\Delta r\rvert$ propagator, км | max $\lvert\Delta r\rvert$ Orekit, км | final $\lvert\Delta v\rvert$ propagator, м/с | final $\lvert\Delta v\rvert$ Orekit, м/с |
+| Аппарат | max $\lVert\Delta r\rVert$ propagator, км | max $\lVert\Delta r\rVert$ Orekit, км | final $\lVert\Delta v\rVert$ propagator, м/с | final $\lVert\Delta v\rVert$ Orekit, м/с |
 |---|---:|---:|---:|---:|
 | CASSIOPE / Swarm-E | 0.189 | 0.211 | 0.0927 | 0.1239 |
 | Sentinel-1B | 0.580 | 0.581 | 0.5400 | 0.5411 |
@@ -618,7 +675,7 @@ $$
 
 Прямое сравнение прогнозов характеризует согласованность двух реализаций:
 
-| Аппарат | max прямое $\lvert\Delta r\rvert$, м | max прямое $\lvert\Delta v\rvert$, мм/с |
+| Аппарат | max прямое $\lVert\Delta r\rVert$, м | max прямое $\lVert\Delta v\rVert$, мм/с |
 |---|---:|---:|
 | CASSIOPE / Swarm-E | 34.879 | 33.274 |
 | Sentinel-1B | 1.037 | 1.100 |
@@ -660,10 +717,10 @@ EGM2008 8×8, NRLMSISE-00, притяжение Солнца и Луны, дав
 полным набором сил. Это мера накопленного вклада изменённой модели, а не ошибка
 относительно точной EOF/SP3-орбиты. В таблице для каждого сценария приведён
 максимум среди шести аппаратов на всём 12-часовом интервале. Аппарат указан для
-максимума $|\Delta r|$; максимум $|\Delta v|$ может относиться к другому
+максимума $\lVert\Delta r\rVert$; максимум $\lVert\Delta v\rVert$ может относиться к другому
 аппарату.
 
-| Сценарий | max $\lvert\Delta r\rvert$, км | Аппарат с max $\lvert\Delta r\rvert$ | max $\lvert\Delta v\rvert$, м/с |
+| Сценарий | max $\lVert\Delta r\rVert$, км | Аппарат с max $\lVert\Delta r\rVert$ | max $\lVert\Delta v\rVert$, м/с |
 |---|---:|---|---:|
 | Без притяжения Солнца | 0.035872 | CASSIOPE / Swarm-E | 0.034692 |
 | Без притяжения Луны | 0.068457 | CASSIOPE / Swarm-E | 0.067139 |

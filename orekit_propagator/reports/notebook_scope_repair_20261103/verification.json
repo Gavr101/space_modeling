@@ -1,0 +1,22 @@
+[
+  {
+    "study": "comparison",
+    "code_cells": 7,
+    "executed": true,
+    "errors": 0,
+    "images": 6,
+    "series_status": "complete",
+    "matched_pairs": 11364,
+    "linked_notebook_identical": true
+  },
+  {
+    "study": "ablation",
+    "code_cells": 7,
+    "executed": true,
+    "errors": 0,
+    "images": 0,
+    "series_status": "partial",
+    "matched_pairs": 0,
+    "linked_notebook_identical": true
+  }
+]

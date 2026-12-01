@@ -1,0 +1,233 @@
+{
+  "kind": "short_check_not_full_validation",
+  "tests_passed": 102,
+  "smoke_scenarios": 39,
+  "smoke_pairs": 46,
+  "native_fault_checks": [
+    {
+      "sample": "10",
+      "kind": "continuous",
+      "output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\injected_fault_checks\\validation_10\\continuous",
+      "pair_ids": [
+        "22bdfce83d295d95694ce6e4",
+        "c0618510bc4e6480090b86ea",
+        "fe4ec43da0bb4ba26ec262e2",
+        "d71f990a1388942a413afcbf",
+        "353c2ea6c2ba1abbf6012a26"
+      ],
+      "status_counts": {
+        "ok": 3,
+        "chain_failed": 1,
+        "not_run_chain_broken": 1
+      },
+      "fixture": "EKF prior inside ellipsoid on second pair; raw VCM unchanged; crash after pause on resumed path"
+    },
+    {
+      "sample": "10",
+      "kind": "resumed_after_pause_and_crash",
+      "output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\injected_fault_checks\\validation_10\\resumed_after_pause_and_crash",
+      "pair_ids": [
+        "22bdfce83d295d95694ce6e4",
+        "c0618510bc4e6480090b86ea",
+        "fe4ec43da0bb4ba26ec262e2",
+        "d71f990a1388942a413afcbf",
+        "353c2ea6c2ba1abbf6012a26"
+      ],
+      "status_counts": {
+        "ok": 3,
+        "chain_failed": 1,
+        "not_run_chain_broken": 1
+      },
+      "fixture": "EKF prior inside ellipsoid on second pair; raw VCM unchanged; crash after pause on resumed path"
+    },
+    {
+      "sample": "100",
+      "kind": "continuous",
+      "output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\injected_fault_checks\\validation_100\\continuous",
+      "pair_ids": [
+        "be1741086e14564cafe10338",
+        "f9e19b9dde010e2d567dd8fd",
+        "aa78a7e803d2990d73b0ae5a",
+        "cc3455ce13272ed71ebbdad0",
+        "2d3db50f1b97a66b7bbfd408"
+      ],
+      "status_counts": {
+        "ok": 3,
+        "chain_failed": 1,
+        "not_run_chain_broken": 1
+      },
+      "fixture": "EKF prior inside ellipsoid on second pair; raw VCM unchanged; crash after pause on resumed path"
+    },
+    {
+      "sample": "100",
+      "kind": "resumed_after_pause_and_crash",
+      "output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\injected_fault_checks\\validation_100\\resumed_after_pause_and_crash",
+      "pair_ids": [
+        "be1741086e14564cafe10338",
+        "f9e19b9dde010e2d567dd8fd",
+        "aa78a7e803d2990d73b0ae5a",
+        "cc3455ce13272ed71ebbdad0",
+        "2d3db50f1b97a66b7bbfd408"
+      ],
+      "status_counts": {
+        "ok": 3,
+        "chain_failed": 1,
+        "not_run_chain_broken": 1
+      },
+      "fixture": "EKF prior inside ellipsoid on second pair; raw VCM unchanged; crash after pause on resumed path"
+    }
+  ],
+  "full_series_started": false,
+  "Q": 0.0,
+  "samples": {
+    "10": {
+      "input_counts": {
+        "objects": 10,
+        "segments": 36,
+        "observations": 4321,
+        "pairs": 4285,
+        "passed": true,
+        "sigma_complete_pairs": 22,
+        "sigma_unmodified_pairs": 22
+      },
+      "bstar_coverage": {
+        "observations": 4321,
+        "available_observations": 4321,
+        "pairs": 4285,
+        "available_pairs": 4285,
+        "actual_zero_pairs": 0,
+        "negative_pairs": 447,
+        "earlier_tle_after_rejection_pairs": 7,
+        "maximum_age_hours": 83.49916321111111
+      },
+      "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+      "baseline_run": 3,
+      "boundary_pairs": [
+        "e66efbf5c48e6477cdf38832",
+        "d71f990a1388942a413afcbf"
+      ],
+      "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+      "high_e_pair": "3aa02fc411d8a820fef932d8",
+      "high_e_eccentricity": 0.7195798397656179,
+      "high_e_horizon_seconds": 2522.973,
+      "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+      "gravity_levels": [
+        70,
+        60,
+        50,
+        20,
+        10,
+        5,
+        2
+      ],
+      "ablation_scenarios": [
+        "ablation_full_70x70",
+        "without_drag",
+        "without_sun",
+        "without_moon",
+        "without_srp",
+        "without_earth_radiation",
+        "without_solid_tides",
+        "without_ocean_tides",
+        "without_relativity"
+      ]
+    },
+    "100": {
+      "input_counts": {
+        "objects": 100,
+        "segments": 409,
+        "observations": 77252,
+        "pairs": 76843,
+        "passed": true,
+        "sigma_complete_pairs": 18,
+        "sigma_unmodified_pairs": 18
+      },
+      "bstar_coverage": {
+        "observations": 77252,
+        "available_observations": 77252,
+        "pairs": 76843,
+        "available_pairs": 76843,
+        "actual_zero_pairs": 2939,
+        "negative_pairs": 5371,
+        "earlier_tle_after_rejection_pairs": 25,
+        "maximum_age_hours": 118.26222592
+      },
+      "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+      "baseline_run": 3,
+      "boundary_pairs": [
+        "c709d0edbe7ff05f7a6c00ea",
+        "be1741086e14564cafe10338"
+      ],
+      "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+      "high_e_pair": "5974e2a82b6c5221ea2241e4",
+      "high_e_eccentricity": 0.6403129248939187,
+      "high_e_horizon_seconds": 1394.874,
+      "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+      "gravity_levels": [
+        70,
+        60,
+        50,
+        20,
+        10,
+        5,
+        2
+      ],
+      "ablation_scenarios": [
+        "ablation_full_70x70",
+        "without_drag",
+        "without_sun",
+        "without_moon",
+        "without_srp",
+        "without_earth_radiation",
+        "without_solid_tides",
+        "without_ocean_tides",
+        "without_relativity"
+      ]
+    }
+  },
+  "code_sha256": {
+    "orekit_vcm\\__init__.py": "0fb5bda75ba3521ca9099040f3fa33a9f8f57cd85a7ac0d163126c03d17ec19e",
+    "orekit_vcm\\analysis.py": "f6f0adab67cf36256a11d4d532685676853387e56e5c8d6118c685c665d943b3",
+    "orekit_vcm\\bstar.py": "9cd8a1264b22197f89f2d35e48b1290e96e46c5d05564fbb89dc00fb54e07d12",
+    "orekit_vcm\\checkpoint.py": "9222ccf72884199dca00cd076c6e42e33f94c98b4f8d6d83d4222bc8c70b1515",
+    "orekit_vcm\\config.py": "e108689b2427442f67ee121278b7058a918a2e6bc42d48332497d2c45451d2b3",
+    "orekit_vcm\\covariance.py": "79a7f6114b6390e682ad75c207f2087d35cfde722c17900db5de0bf2a4796dd1",
+    "orekit_vcm\\data.py": "a3192c12687e4f71dcf6cf487cd91d0b2e913dec8de5e866b816137a72e8ce30",
+    "orekit_vcm\\dsgp4_backend.py": "e94538d810d286aeeea1992977a018bc40c63e6c7f2d39cdbcaf5b2ec1b91e54",
+    "orekit_vcm\\ekf.py": "cd0e87b83c6c17b52215661ec7a0963fb4fa093079cdebbec7f5f051a007cfbf",
+    "orekit_vcm\\metrics.py": "a4da7537714b7c176a94ed777ca5af1d4c4ad5080441028672a0f6810f729292",
+    "orekit_vcm\\orekit_backend.py": "3451b83f3b85af11820459c2e2687ce3244f6df9fcd56d6b46a5b4d6e71c7bd0",
+    "orekit_vcm\\plotting.py": "d1e9ed1a8c193239222f1d3ac7d59553c82b1ffac3060e515c9e5f14b89ea358",
+    "orekit_vcm\\results.py": "eac4d6e3a863e59b7c0557c91f81648d84698f5356f226a20245f9c4d4e759f8",
+    "orekit_vcm\\runner.py": "0da344abda83d301b9b3ccac1babff6fea1f7259e0cac1593d7f54ef5a275dbe",
+    "orekit_vcm\\sqrt_ekf.py": "a4cc8eeee4c91f5b427a953aed619fc76817fd8a26cd7254a67c16c01344d037",
+    "orekit_vcm\\worker.py": "9e5ae775c5bf47fa6ab54e6c4b2c617332928742b9269fa85d73e8f9f355ec75",
+    "experiments\\__init__.py": "882d5e153fbc7c6cb846614f889da8748ffadba50ad10d7160e1e91be0f87cac",
+    "experiments\\check_orekit_vcm.py": "7d26ada31ddb6c2197b9a1897a903bccd8d9e0e4f9c805b33b2442ba62673fbe",
+    "experiments\\import_bstar_history.py": "9c3afa953f8c2b625fe34b673dd7cd06e4723b5232312713e57e26c8596b3fa4",
+    "experiments\\import_vcm_v2.py": "f72bb516dffe1b3e5b05e41aea7b4573dd4186437e4413c3b638dd615e28f946",
+    "experiments\\run_orekit_force_ablation.py": "a4ea774ccbc0f7f8128a049c8660cb60bfdf91bab75103fef917133c5d7abefd",
+    "experiments\\run_orekit_full_baseline.py": "5a7cefbcde978d805b518903a29173a7d2ec50a9009d236201090b0da46ea5af",
+    "experiments\\run_orekit_gravity_sweep.py": "e00b927a7473fdc9ee72c8f818e6069bb114c5f7799434585e7d02347b67b229",
+    "experiments\\run_orekit_vcm_10.py": "e40a0e629a8c90ed04d2f9be5ddedb0c773a92297aa2d66e9468996294c6cc40",
+    "experiments\\run_orekit_vcm_100.py": "8e936035528b6d7976d4768c971a431d86b4ec48e2a6987d8b4003a9316fe5fe",
+    "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+    "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+    "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+    "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+    "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f"
+  },
+  "notebook_sha256": "222bd5b69d6e6d380a624c9c3ff7d22c0cfd3bd5b9e1b4c6f91090a48aa1ec5e",
+  "propagator_unchanged_since_previous_check": true,
+  "passed": true,
+  "results_notebook": {
+    "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\orekit_vcm_10_results.executed.ipynb",
+    "sha256": "67fedc0ba3ae21d1e5e62f8b06bd861263c829553cc7e73969122ce8ef48c9aa",
+    "fixture": "deliberately interrupted EKF chain; successful independent forecasts"
+  },
+  "java_reference_tests": {
+    "passed": 2,
+    "pytest_faulthandler": false,
+    "log": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\diagnostics\\java_reference_tests_console.log"
+  }
+}

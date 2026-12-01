@@ -1,0 +1,47 @@
+{
+  "notebooks": [
+    {
+      "sample": "10",
+      "study": "comparison",
+      "executed_cells": 7,
+      "errors": 0,
+      "status": "complete",
+      "matched_pairs": 11364,
+      "notebook_sha256": "840e0590a3dd20cca8152c27986f00805046ea4055c37b23a981dc7f1b8bcbce"
+    },
+    {
+      "sample": "10",
+      "study": "ablation",
+      "executed_cells": 7,
+      "errors": 0,
+      "status": "partial",
+      "matched_pairs": 0,
+      "notebook_sha256": "5052cbbb4a2477fc4ba00cc745af5d76756075ef2f4b53b73907f996f785b24c"
+    },
+    {
+      "sample": "100",
+      "study": "comparison",
+      "executed_cells": 7,
+      "errors": 0,
+      "status": "partial",
+      "matched_pairs": 0,
+      "notebook_sha256": "d4954168287381bbb6f67697f56d25e42e2dba80f8b4dac683f38daa549b0109"
+    },
+    {
+      "sample": "100",
+      "study": "ablation",
+      "executed_cells": 7,
+      "errors": 0,
+      "status": "partial",
+      "matched_pairs": 0,
+      "notebook_sha256": "56c13dba547279ed0355e7b74d08c745e4276c9c9aa0dc6ae793c26feb52c6f1"
+    }
+  ],
+  "matched_pairs_10": 11364,
+  "figure_formats": [
+    "png",
+    "pdf",
+    "svg"
+  ],
+  "tests_passed": 31
+}

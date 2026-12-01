@@ -1,0 +1,98 @@
+{
+  "protocol": "full-precision-equinoctial-trf-v1",
+  "tests_passed": 96,
+  "targeted_checks": {
+    "10": {
+      "accepted": 171,
+      "elapsed_seconds": 67.85847680000006,
+      "failures": 0,
+      "first_satellites_checked": 10,
+      "fixture_counts": {
+        "previous_failures": 50,
+        "time_regressions": 111
+      },
+      "kernel_arcs": {
+        "d": 2,
+        "n": 2
+      },
+      "kernel_comparisons": 16,
+      "maximum_position_residual_m": 2.041924489978494e-05,
+      "maximum_velocity_residual_m_s": 7.060038024427051e-10,
+      "output": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\results\\study\\fit_checks\\validation_10\\20261103T084456861317Z_targeted",
+      "previous_failures_checked": 50,
+      "previous_failures_recovered": 50,
+      "protocol": "full-precision-equinoctial-trf-v1",
+      "sample": "10",
+      "status": "passed",
+      "time_regressions_checked": 111,
+      "time_regressions_passed": 111,
+      "total": 171
+    },
+    "100": {
+      "accepted": 100,
+      "elapsed_seconds": 43.839706200000364,
+      "failures": 0,
+      "first_satellites_checked": 100,
+      "fixture_counts": {
+        "previous_failures": 50,
+        "time_regressions": 111
+      },
+      "kernel_arcs": {
+        "d": 2,
+        "n": 2
+      },
+      "kernel_comparisons": 16,
+      "maximum_position_residual_m": 3.3918416094825453e-06,
+      "maximum_velocity_residual_m_s": 4.816741909646979e-10,
+      "output": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\results\\study\\fit_checks\\validation_100\\20261103T084513752283Z_targeted",
+      "previous_failures_checked": 0,
+      "previous_failures_recovered": 0,
+      "protocol": "full-precision-equinoctial-trf-v1",
+      "sample": "100",
+      "status": "passed",
+      "time_regressions_checked": 0,
+      "time_regressions_passed": 0,
+      "total": 100
+    }
+  },
+  "notebooks": [
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_10\\comparison_ru.ipynb",
+      "executed_cells": 7,
+      "errors": 0
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_10\\ablation_ru.ipynb",
+      "executed_cells": 7,
+      "errors": 0
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_100\\comparison_ru.ipynb",
+      "executed_cells": 7,
+      "errors": 0
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_100\\ablation_ru.ipynb",
+      "executed_cells": 7,
+      "errors": 0
+    }
+  ],
+  "orekit_scientific_sources_unchanged": true,
+  "full_experiments_started": false,
+  "maximum_kernel_discrepancy_m": 4.5301601514119366e-08,
+  "maximum_kernel_discrepancy_m_s": 1.2208541631501526e-11,
+  "scientific_sources": {
+    "settings.py": "b007dfcf9210d805f5e0fd39fd43137f33edcdb63b1ccd49f8992382ea434fe8",
+    "runtime.py": "ff54659a4ad01a5bd1ba42625af1da10d78eec31c157a0c70ed9b0ea49e4ddd4",
+    "propagation.py": "d5b48217fa31000c376448586306f2b046fe369d68d1ebab1acc5b9eae7b38ae",
+    "data.py": "01b4a48884fff8ace83d48a4409a41ab0a8c2f047298edc0861cc231dbd81654",
+    "runner.py": "252919eb8525f9166989473b426f015d1e77be0d153a75cd854b1e73e4be3856",
+    "provenance.py": "c4fab455f3ba0a5fb9793ee48d56e6be8ae7304d5f3855f5c755a7874d4bb590",
+    "storage.py": "046d1f153daebf9bc5342b8974ac1dd0d74f4ab73219c24653996824cc9ca996",
+    "resume.py": "5c22508df5ca82383065e9bece3e7abc865603bede01179c11b01ac0533f52b9",
+    "sgp4.py": "4e07b4c1c10dfa4067c821f0e69142ec6a2484cde2dc0ab1b91760fa608b3678",
+    "_lm.py": "4cf4aed6b36cd788dc1b7e7d95dd01e6cec629f6b45d59dbb91b1fffb13265cc",
+    "errors.py": "5f82f155a9815491e68926538467fdc372ad7907d4d6b2b7e441651c41156690",
+    "bstar.py": "0b756d15790960d0d1629f0e5327a5f0b34dbecf82d64faed40138d4d9bbfb36"
+  }
+}

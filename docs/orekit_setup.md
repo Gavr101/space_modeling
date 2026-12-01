@@ -52,7 +52,8 @@ Expand-Archive -Path "data\cache\orekit-data-main.zip" -DestinationPath "data\ca
 удалена из `data/cache`, класс продолжит расчёт с доступными силами и заполнит
 `capability_warnings` конкретной причиной отключения модели.
 
-На Windows связка JPype/JDK может печатать сообщение `Windows fatal exception:
-access violation` при завершении процесса после успешных тестов. Если exit code
-равен 0 и pytest показывает passed, это шум завершения JVM, а не ошибка
-распространения орбиты.
+VCM-эксперименты используют закреплённую Java 21 из jdk4py, явный путь JVM
+и изолированный рабочий процесс. Аварийное завершение рабочего процесса
+останавливает сценарий и сохраняет checkpoint; его нельзя записывать как
+непригодность VCM. Сведения о воспроизводимых проверках приведены в
+`docs/orekit_vcm_experiments.md`.

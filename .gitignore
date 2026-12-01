@@ -1,38 +1,64 @@
-# Скрытые папки
-data/
+# Загружаемые данные, результаты расчётов и рабочие файлы
+**/data/*
+!**/data/README.md
+results/
+tmp/
+notebooks_backup/
+*.log
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
 
-# Виртуальное окружение
+# Виртуальные окружения и локальные зависимости
 .venv/
-.env/
-.env.local
+.venv.*/
+venv/
+.uv-cache/
+.wheelhouse/
 
-# Кэш Python
+# Локальные настройки и ключи
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.direnv/
+.aws/
+.ssh/
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Кэши Python, тесты и сборки пакетов
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+.jupyter_runtime/
 
 # IDE и редакторы
 .vscode/
 .idea/
 *.swp
 *.swo
+AGENTS.md
 
 # Операционные системы
 .DS_Store
 Thumbs.db
-
-# Логи и базы данных
-*.log
-*.sqlite3
-
-# PyCharm
-.idea/
-
-# Jupyter Notebook
-notebooks_backup/
-.ipynb_checkpoints/
-
-# Вспомогательное
-AGENTS.md
-tmp/
+Desktop.ini

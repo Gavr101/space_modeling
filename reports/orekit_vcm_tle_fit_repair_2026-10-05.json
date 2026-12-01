@@ -1,0 +1,676 @@
+{
+  "kind": "short_check_and_bug_regression_not_full_validation",
+  "pytest": {
+    "passed": 108,
+    "seconds": 273.67,
+    "faulthandler": false
+  },
+  "short_check": {
+    "scenarios": 39,
+    "pairs": 46,
+    "passed": true,
+    "samples": {
+      "10": {
+        "input_counts": {
+          "objects": 10,
+          "segments": 36,
+          "observations": 4321,
+          "pairs": 4285,
+          "passed": true,
+          "sigma_complete_pairs": 22,
+          "sigma_unmodified_pairs": 22
+        },
+        "bstar_coverage": {
+          "observations": 4321,
+          "available_observations": 4321,
+          "pairs": 4285,
+          "available_pairs": 4285,
+          "actual_zero_pairs": 0,
+          "negative_pairs": 447,
+          "earlier_tle_after_rejection_pairs": 7,
+          "maximum_age_hours": 83.49916321111111
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "e66efbf5c48e6477cdf38832",
+          "d71f990a1388942a413afcbf"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+        "high_e_pair": "3aa02fc411d8a820fef932d8",
+        "high_e_eccentricity": 0.7195798397656179,
+        "high_e_horizon_seconds": 2522.973,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      },
+      "100": {
+        "input_counts": {
+          "objects": 100,
+          "segments": 409,
+          "observations": 77252,
+          "pairs": 76843,
+          "passed": true,
+          "sigma_complete_pairs": 18,
+          "sigma_unmodified_pairs": 18
+        },
+        "bstar_coverage": {
+          "observations": 77252,
+          "available_observations": 77252,
+          "pairs": 76843,
+          "available_pairs": 76843,
+          "actual_zero_pairs": 2939,
+          "negative_pairs": 5371,
+          "earlier_tle_after_rejection_pairs": 25,
+          "maximum_age_hours": 118.26222592
+        },
+        "baseline": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+        "baseline_run": 3,
+        "boundary_pairs": [
+          "c709d0edbe7ff05f7a6c00ea",
+          "be1741086e14564cafe10338"
+        ],
+        "boundary_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+        "high_e_pair": "5974e2a82b6c5221ea2241e4",
+        "high_e_eccentricity": 0.6403129248939187,
+        "high_e_horizon_seconds": 1394.874,
+        "high_e_output": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+        "gravity_levels": [
+          70,
+          60,
+          50,
+          20,
+          10,
+          5,
+          2
+        ],
+        "ablation_scenarios": [
+          "ablation_full_70x70",
+          "without_drag",
+          "without_sun",
+          "without_moon",
+          "without_srp",
+          "without_earth_radiation",
+          "without_solid_tides",
+          "without_ocean_tides",
+          "without_relativity"
+        ]
+      }
+    },
+    "runs": [
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\demo\\validation_10\\full_70x70\\debug_from_1_count_2",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "ok": 2
+        },
+        "config_key": "705abb96e46eb2b9322ed9b538a767ad041ba25f19a7147a5dc4e2bca51f39ff"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\ablation_full_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "793a583ebcd1acde2f147305573d9a6444074e47d2696d60db6c188a5700b986"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+        "pairs": 3,
+        "ekf_status": {
+          "ok": 3
+        },
+        "sgp4_status": {
+          "ok": 3
+        },
+        "config_key": "18d22983942db3164807dbcfb5dd41b86dd60b3abfafe85ad09d8c80e5ec50e4"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "27e18f4217b3a9be9fc3bea53cf1d970c60f39695f2f174574503e174eb48946"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "not_requested": 2
+        },
+        "config_key": "fed52997bc247e6449b2d3d5d64617005c6610e35dc28946e7943d01a88fb425"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_10x10\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "55028b47d73b01c13687b584a620989f39b852801b95e267bfef8b8656e724bc"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_20x20\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "6e589c307ef0d35cba707cf6c1469da55ab002c7b06ee85734dacac72d5500ec"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_2x2\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "02f721229af945c90ebf2e56893409781180b65a0000746cf918cfecd9fdfd2d"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_50x50\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "212d474a6c178593704e727aa3f479563d3a33739bb78cd7268c072e6aa1228b"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_5x5\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "d3b6a5a79ab1977b90cbf02ccee1e865f9294c893a8711e9a11d51c1f651aa3a"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_60x60\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e7c8bbea6ef55ad0d36d17a19ff5c8ca0edcc1b652c27d52f541a1febcbb1e99"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\gravity_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "8bc6d7daa259f6ee9bb632cbc8accf87bf6769ab2b78d5bba14664282810b61c"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_drag\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "1af357b0139c5862931c4b269f0d8d9109e0e965941b87384c79ab6477577319"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_earth_radiation\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "cbe3954977e03943fe4b628917a7e71b8e302c46cb967c09e4fab0e51b863cf6"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_moon\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "f346b2aa306abda74fe5c50156f635863be994fb3d8f5e6bd8004566156398e2"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_ocean_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "5321375d19321a039e092ff8df9d5064ed64464eec9a4016f3ad93741db9619c"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_relativity\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "33e003072e9559538474faf455adbea7aa2d6be764b85f8292e201710ca96f44"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_solid_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "d85a30a94c8f013d56ae545fa0e138e48ae90fbd60d1c44054d9cd290d291704"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_srp\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "f5be461ed64d64ad56ff3d11a03e3f88f6ad51dadd8df2a297f427f3ca1bd496"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_10\\without_sun\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "19878de2ffb26ab5f6b8d8afa969e23d86f0281645bfa6944f6b30e138362de3"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\ablation_full_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "327c4f22b869a6cf9c41c87d584d14a692597fc1f6110d80f7e482cf1b734c0e"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+        "pairs": 3,
+        "ekf_status": {
+          "ok": 3
+        },
+        "sgp4_status": {
+          "ok": 3
+        },
+        "config_key": "99f248edc3a569865cbfd8754939b9438fee52d16e6fa0700de600d582f4ac51"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+        "pairs": 2,
+        "ekf_status": {
+          "ok": 2
+        },
+        "sgp4_status": {
+          "not_requested": 2
+        },
+        "config_key": "cd41d26f0f38efb15a7ed5f18acff4b17ff55bd6c318ee68fad3b2af71f91856"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "470796861b777a0afffaafcd7a9b4f5c434d68db3391286cba6df28bbc8acb62"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_10x10\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "113f65b1cae93cc8810f3c1c38c950bd4f1de0d723493a16fd5f44da578f04b9"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_20x20\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e31fd6ecbf36aecabebc15bfdf3f385b7473d7e901da1d1b9f8ee304493886f4"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_2x2\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "ee49a5d63fa5e539476fdb1cc9e5a07c21b607a5f948e5fa6ff1c8ddf3fdc58b"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_50x50\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "d5121a9bfa40a8ec7421dc578c9c3537bf643d2b0f2817ba5f9b92976b821ddd"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_5x5\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "cc7bc45eb6d4d9d7e5818c0e89c2160985dab642870e92068dc79f36933a5550"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_60x60\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "a440f4ccf8d65df2769853ee0b4482196b5b07367c63f9f610a2c35201d1237f"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\gravity_70x70\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "25e92a4ffb31909fbf24bc7cf0388b663d3f74c747da37d05373dd4838724910"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_drag\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "96f8db5af46758602a135559d1529b0d7e2a74d2d01f7f21942234a04b5a9290"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_earth_radiation\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "449a57f4bf04e9efe10d1ad6b727a73dafadf4c538bb9429c3a1b2bb9909c657"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_moon\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "997e34b3ed87da8861808876d139a7ec54fec3f5705d7efd8c3c01e597302060"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_ocean_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "6192215bca9b399bd81ea4a49295a3d15589bc74efdfa8a14a75cab601498e40"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_relativity\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "043bdd21ad3caab0377e684251ce486ef0c3b7e887a7f55b7867938ca4d5a7fb"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_solid_tides\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e1f70aa2c8b8f2166856a1edfa16ca701440ba3f5b50f01263c891dfb559bd2a"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_srp\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "e3f4e70a07d206a187904ac5a581c03d7f4032fc389e96762b067eda4cf6f62e"
+      },
+      {
+        "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\validation_100\\without_sun\\debug_from_1_count_1",
+        "pairs": 1,
+        "ekf_status": {
+          "ok": 1
+        },
+        "sgp4_status": {
+          "not_requested": 1
+        },
+        "config_key": "621f6ee884602dcde5750fe83f83240a6aa9085b6a8643c6d252686f02629e22"
+      }
+    ]
+  },
+  "newton_regression": [
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\diagnostics\\newton_tle_regression\\continuous",
+      "pairs": 2,
+      "ekf_status": {
+        "ok": 2
+      },
+      "sgp4_status": {
+        "fit_failed": 2
+      },
+      "config_key": "36108e012df46abc10fe24a4e90f2b36be6ee5a2910fd9389dc95c25da827229"
+    },
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\diagnostics\\newton_tle_regression\\resumed",
+      "pairs": 2,
+      "ekf_status": {
+        "ok": 2
+      },
+      "sgp4_status": {
+        "fit_failed": 2
+      },
+      "config_key": "36108e012df46abc10fe24a4e90f2b36be6ee5a2910fd9389dc95c25da827229"
+    }
+  ],
+  "saved_prior_replay": {
+    "kind": "diagnostic_replay_not_a_resumed_full_run",
+    "worker_pid": 31480,
+    "source_checkpoint_generation": "c13495831cc44fd194b9a5c31407e3b3",
+    "source_checkpoint_files_sha256": {
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\run.json": "9287eddfb1ba7e5a8640b18820583bae08f95ffcfe28f96701a2919aa55eaa04",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\failure.json": "4239497dcba781588205d03584a8537aa3f024e6d5d86caf71cbb87e53a7da50",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\checkpoint.json": "658e2dbd83eaca459f009937e5c2cf6d8279038a9d3dd2488c1a2b1c206739ca",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\checkpoints\\c13495831cc44fd194b9a5c31407e3b3\\state.json": "69ad70d9a293345b7d52eea55edc258ee030e862ea6bc6608ca3056e2190fd2f",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\checkpoints\\c13495831cc44fd194b9a5c31407e3b3\\pairs.parquet": "92a2a14b89595bfe86f2b364d1dbb4b464d5d60b24b38e51ae6a1443db2cec70",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments\\validation_10\\full_70x70\\checkpoints\\c13495831cc44fd194b9a5c31407e3b3\\skipped.parquet": "98cf55f341cbe0d0b7b15a987bf12d6a33ca4824b66084941081f44f67e0f674"
+    },
+    "source_prefix_accepted_pairs": 1929,
+    "old_checkpoint_unchanged": true,
+    "rows": [
+      {
+        "pair_id": "ec59eabbd78b2dff3f7c4d07",
+        "pair_index": 1930,
+        "ekf_status": "ok",
+        "sgp4_status": "fit_failed",
+        "sgp4_reason_code": "newton_tle_out_of_range",
+        "position_error_norm_m": 64.492962311523,
+        "direct_position_error_norm_m": 38.1195483551229
+      },
+      {
+        "pair_id": "3d797599e8cf87e1c639a363",
+        "pair_index": 1931,
+        "ekf_status": "ok",
+        "sgp4_status": "fit_failed",
+        "sgp4_reason_code": "element_fit_failed",
+        "position_error_norm_m": 111.033941545018,
+        "direct_position_error_norm_m": 67.06420002270828
+      }
+    ]
+  },
+  "initial_failure_diagnosis": {
+    "pair_id": "ec59eabbd78b2dff3f7c4d07",
+    "bstar": 0.00019067000000000002,
+    "backend_before_sha256": "e94538d810d286aeeea1992977a018bc40c63e6c7f2d39cdbcaf5b2ec1b91e54",
+    "core_sha256": {
+      "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+      "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+      "propagator\\frames.py": "795a8aa33123bac3de613f07476d574606fb774a07e783f48e6e4928ce71cf01",
+      "propagator\\gravity.py": "50c20ea113aa515b94c77aaa06a6d40d78c907a2d1c28149ac278f7b4a6eaaeb",
+      "propagator\\measurements.py": "9f372d80720af13983e00003b23b26f116cf9b3cd37ff32b09382abb1ab924c3",
+      "propagator\\optimization.py": "cb60426fea55b3807b714d4833831fdecbc6fd4dbff621881d9d1229d9268018",
+      "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+      "propagator\\plots.py": "da7e8eb17b05580a0a8b2ac186490de3514cc69c3dc55eb050a66db7dafe2d17",
+      "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+      "propagator\\spacecraft.py": "fdd125dcb0f99b37d1369cfea3ad062c9f503ef1a2fb0cc9c0d17f9b7d962010",
+      "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f"
+    },
+    "exception": "TLE line 2 has unexpected length (80)",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\tmp\\diagnose_dsgp4_tle.py\", line 21, in <module>\n    fit_and_propagate(pair.initial_state_si, np.eye(6), pair.epoch_utc.timestamp(),\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_vcm\\dsgp4_backend.py\", line 88, in fit_and_propagate\n    fitted, elements = dsgp4.newton_method(\n                       ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\newton_method.py\", line 174, in newton_method\n    next_tle = update_TLE(next_tle, y0)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\newton_method.py\", line 43, in update_TLE\n    return type(old_tle)(tle_elements)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\tle.py\", line 407, in __init__\n    self._lines, self._data = load_from_data(data)\n                              ^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Gavriil\\VS_projects\\space_modeling\\.venv\\Lib\\site-packages\\dsgp4\\tle.py\", line 336, in load_from_data\n    raise RuntimeError('TLE line 2 has unexpected length ({})'.format(len(line2)))\nRuntimeError: TLE line 2 has unexpected length (80)\n",
+    "iteration": 3,
+    "newton_elements": [
+      1.0000000208911706,
+      -48460.38058208975,
+      0.907026877282845,
+      -5787.137305531987,
+      8421797596.197064,
+      66936.15804004352
+    ],
+    "residual_km_km_s": [
+      0.5893515850648328,
+      -1.0128696211322676,
+      0.5792190736162866,
+      0.0002734563819574154,
+      -0.0006304419009843798,
+      0.0004327726912958241
+    ],
+    "bad_line2": "2 32263  51.9688  79.3525 1000000 104.7190 341.4569 1930133832702.05493164    08",
+    "bad_elements": {
+      "inclination": 0.907026877282845,
+      "mean_motion": 140363293.26995108,
+      "eccentricity": 1.0000000208911706,
+      "raan": 1.3849626593874476,
+      "argument_of_perigee": 1.8276921864017126,
+      "mean_anomaly": 5.959547687591211
+    }
+  },
+  "notebooks": [
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\short_check\\orekit_vcm_10_demo.executed.ipynb",
+      "sha256": "fcdb0ead6198c3826d710d08ca631b81f6fbb83b9aea3700a76d6a51e71921e2"
+    },
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit\\diagnostics\\orekit_vcm_10_results.executed.ipynb",
+      "sha256": "d53e57a0866073e2618e707a2e176fbb6bf59a96e6e56f6467e769bbba4a5fe4"
+    }
+  ],
+  "own_propagator_unchanged": true,
+  "full_series_started": false,
+  "changed_executable_sources": [
+    "orekit_vcm/config.py",
+    "orekit_vcm/dsgp4_backend.py",
+    "orekit_vcm/plotting.py",
+    "orekit_vcm/worker.py",
+    "experiments/run_orekit_full_baseline.py"
+  ],
+  "results_root": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_tlefit",
+  "resume_old_version_allowed": false
+}

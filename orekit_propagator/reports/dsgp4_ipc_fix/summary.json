@@ -1,0 +1,98 @@
+{
+  "cause": "JPype JDouble diagnostic values unpickled in a JVM-free parent",
+  "tests_passed": 99,
+  "test_groups": [
+    44,
+    55
+  ],
+  "parallel_test": {
+    "status": "passed",
+    "workers": 4,
+    "starts": 8,
+    "pairs": 123,
+    "parent_jvm_started": false,
+    "exact_resume": true,
+    "maximum_position_residual_m": 7.3329452898091985e-06,
+    "maximum_velocity_residual_m_s": 4.195919911517118e-10
+  },
+  "real_cli_check": {
+    "starts": 4,
+    "pairs": 70,
+    "status": "partial",
+    "remaining_starts": 1182
+  },
+  "orekit_scientific_sources_unchanged": true,
+  "notebooks_executed": [
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_10\\comparison_ru.ipynb",
+    "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\orekit_propagator\\notebooks\\validation_10\\ablation_ru.ipynb"
+  ],
+  "full_experiments_started": true,
+  "scientific_sources": {
+    "settings.py": "b007dfcf9210d805f5e0fd39fd43137f33edcdb63b1ccd49f8992382ea434fe8",
+    "runtime.py": "ff54659a4ad01a5bd1ba42625af1da10d78eec31c157a0c70ed9b0ea49e4ddd4",
+    "propagation.py": "d5b48217fa31000c376448586306f2b046fe369d68d1ebab1acc5b9eae7b38ae",
+    "data.py": "01b4a48884fff8ace83d48a4409a41ab0a8c2f047298edc0861cc231dbd81654",
+    "runner.py": "252919eb8525f9166989473b426f015d1e77be0d153a75cd854b1e73e4be3856",
+    "provenance.py": "c4fab455f3ba0a5fb9793ee48d56e6be8ae7304d5f3855f5c755a7874d4bb590",
+    "storage.py": "046d1f153daebf9bc5342b8974ac1dd0d74f4ab73219c24653996824cc9ca996",
+    "resume.py": "5c22508df5ca82383065e9bece3e7abc865603bede01179c11b01ac0533f52b9",
+    "sgp4.py": "4e07b4c1c10dfa4067c821f0e69142ec6a2484cde2dc0ab1b91760fa608b3678",
+    "_lm.py": "1307aa18715fafc410f1fc5e6f4af11ca392570d9b0e1caa80fb1c331113636f",
+    "errors.py": "5f82f155a9815491e68926538467fdc372ad7907d4d6b2b7e441651c41156690",
+    "bstar.py": "0b756d15790960d0d1629f0e5327a5f0b34dbecf82d64faed40138d4d9bbfb36"
+  },
+  "full_recalculation_10": {
+    "status": "complete",
+    "starts": 1186,
+    "pairs": 11917,
+    "successful_starts": 1186,
+    "successful_pairs": 11917,
+    "failures": 0,
+    "max_initial_dr_m": 2.6832375617846e-05,
+    "max_initial_dv_m_s": 4.481100504800382e-09,
+    "by_satellite": {
+      "23715": 116,
+      "20169": 178,
+      "12624": 31,
+      "20": 174,
+      "12295": 98,
+      "41847": 176,
+      "32263": 137,
+      "37818": 85,
+      "51000": 52,
+      "49954": 139
+    },
+    "seed_counts": {
+      "orekit_fixed_point": 1186
+    },
+    "manifest_fingerprint": "1997c17f83e6db2fbc7607f4aade44df08ed0a61c198bb32e35dca85bbcf16f3",
+    "source_hashes": {
+      "settings.py": "b007dfcf9210d805f5e0fd39fd43137f33edcdb63b1ccd49f8992382ea434fe8",
+      "runtime.py": "ff54659a4ad01a5bd1ba42625af1da10d78eec31c157a0c70ed9b0ea49e4ddd4",
+      "propagation.py": "d5b48217fa31000c376448586306f2b046fe369d68d1ebab1acc5b9eae7b38ae",
+      "data.py": "01b4a48884fff8ace83d48a4409a41ab0a8c2f047298edc0861cc231dbd81654",
+      "runner.py": "252919eb8525f9166989473b426f015d1e77be0d153a75cd854b1e73e4be3856",
+      "provenance.py": "c4fab455f3ba0a5fb9793ee48d56e6be8ae7304d5f3855f5c755a7874d4bb590",
+      "storage.py": "046d1f153daebf9bc5342b8974ac1dd0d74f4ab73219c24653996824cc9ca996",
+      "resume.py": "5c22508df5ca82383065e9bece3e7abc865603bede01179c11b01ac0533f52b9",
+      "sgp4.py": "4e07b4c1c10dfa4067c821f0e69142ec6a2484cde2dc0ab1b91760fa608b3678",
+      "_lm.py": "1307aa18715fafc410f1fc5e6f4af11ca392570d9b0e1caa80fb1c331113636f",
+      "errors.py": "5f82f155a9815491e68926538467fdc372ad7907d4d6b2b7e441651c41156690",
+      "bstar.py": "0b756d15790960d0d1629f0e5327a5f0b34dbecf82d64faed40138d4d9bbfb36"
+    }
+  },
+  "notebook_verification": {
+    "comparison": {
+      "status": "complete",
+      "matched_pairs": 11917,
+      "executed_cells": 7,
+      "errors": 0
+    },
+    "ablation": {
+      "status": "partial",
+      "matched_pairs": 0,
+      "executed_cells": 7,
+      "errors": 0
+    }
+  }
+}

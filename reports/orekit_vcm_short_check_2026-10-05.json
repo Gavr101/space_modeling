@@ -1,0 +1,1046 @@
+{
+  "date": "2026-10-05",
+  "tests_passed": 87,
+  "tests_warning": "Upstream dSGP4 Newton tensor-to-scalar warning",
+  "notebook_sha256": "fa8fffa980f865916461717522675bd6b71e9240f7adf282b83c501fdc9c2f6b",
+  "full_series_started": false,
+  "samples": {
+    "10": {
+      "input_counts": {
+        "objects": 10,
+        "segments": 36,
+        "observations": 4321,
+        "pairs": 4285,
+        "passed": true,
+        "sigma_complete_pairs": 22,
+        "sigma_unmodified_pairs": 22
+      },
+      "bstar_coverage": {
+        "observations": 4321,
+        "available_observations": 4321,
+        "pairs": 4285,
+        "available_pairs": 4285,
+        "actual_zero_pairs": 0,
+        "negative_pairs": 447,
+        "earlier_tle_after_rejection_pairs": 7,
+        "maximum_age_hours": 83.49916321111111
+      },
+      "baseline_bstar_used": [
+        7.4876e-05,
+        4.2243e-05,
+        4.2243e-05
+      ],
+      "baseline_bstar_age_hours": [
+        1.1351761955555555,
+        0.19580594444444444,
+        4.818167333333333
+      ],
+      "baseline_bstar_epochs_utc": [
+        "2022-09-01 12:05:33.645696+00:00",
+        "2022-09-01 20:22:56.409600+00:00",
+        "2022-09-01 20:22:56.409600+00:00"
+      ],
+      "local_manifest_sha256": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+      "upstream_manifest_sha256": "7995d7705454f2c3a302df94f2d6435f3622932e099adb1ea12d307cd59ec504",
+      "scenarios_complete": 19,
+      "scenario_forecasts": 22,
+      "baseline_pair_ids": [
+        "22bdfce83d295d95694ce6e4",
+        "c0618510bc4e6480090b86ea",
+        "fe4ec43da0bb4ba26ec262e2"
+      ],
+      "baseline_objects": [
+        20
+      ],
+      "baseline_horizon_hours": [
+        7.350286388888889,
+        4.622361388888889,
+        2.3174283333333334
+      ],
+      "baseline_prior_position_range_m": [
+        1.84622494409133,
+        13.78568184648019
+      ],
+      "baseline_prior_velocity_range_m_s": [
+        0.003777456718056492,
+        0.010329274744054609
+      ],
+      "baseline_direct_position_range_m": [
+        8.332173335148576,
+        18.099606180404837
+      ],
+      "baseline_sgp4_position_range_m": [
+        3576.2772403960453,
+        63098.855658978326
+      ],
+      "baseline_sigma_groups": [
+        {
+          "sigma_group": "real_unmodified",
+          "pairs": 0,
+          "objects": 0
+        },
+        {
+          "sigma_group": "real_floored",
+          "pairs": 0,
+          "objects": 0
+        },
+        {
+          "sigma_group": "fallback",
+          "pairs": 3,
+          "objects": 1
+        }
+      ],
+      "baseline_metrics": [
+        {
+          "model": "orekit_ekf",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 7.614434525465,
+          "position_error_m_rmse": 9.15483813181409,
+          "position_error_m_p95": 13.16855711437867,
+          "position_error_m_p16": 3.692052010130904,
+          "position_error_m_p84": 11.810882703755327,
+          "velocity_error_m_s_median": 0.0088934196065518,
+          "velocity_error_m_s_rmse": 0.0081661089937447,
+          "velocity_error_m_s_p95": 0.0101856892303043,
+          "velocity_error_m_s_p16": 0.0054145648423749,
+          "velocity_error_m_s_p84": 0.0098698011000537
+        },
+        {
+          "model": "orekit_direct",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 13.78568184648019,
+          "position_error_m_rmse": 13.98887510780243,
+          "position_error_m_p95": 17.668213747012373,
+          "position_error_m_p16": 10.077296058774692,
+          "position_error_m_p84": 16.71915039354895,
+          "velocity_error_m_s_median": 0.0127044121524213,
+          "velocity_error_m_s_rmse": 0.0123718354999174,
+          "velocity_error_m_s_p95": 0.0137116492831019,
+          "velocity_error_m_s_p16": 0.0110893187147319,
+          "velocity_error_m_s_p84": 0.0134654357622688
+        },
+        {
+          "model": "dsgp4_direct",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 21262.90476549959,
+          "position_error_m_rmse": 38498.33963276625,
+          "position_error_m_p95": 58915.260569630445,
+          "position_error_m_p16": 9235.99804842918,
+          "position_error_m_p84": 49711.351373065125,
+          "velocity_error_m_s_median": 16.90744543289349,
+          "velocity_error_m_s_rmse": 27.91678951905539,
+          "velocity_error_m_s_p95": 42.35736357114539,
+          "velocity_error_m_s_p16": 7.612104863742109,
+          "velocity_error_m_s_p84": 36.13627247068382
+        }
+      ],
+      "baseline_config_key": "1a65127c1806a449254f92ce65b709d4273ca4156c011469415b300734beac08",
+      "source_excluded_observations": 105,
+      "png_figures": 42,
+      "high_e_pair": "3aa02fc411d8a820fef932d8",
+      "high_e_eccentricity": 0.7195798397656179,
+      "high_e_horizon_seconds": 2522.973,
+      "comparisons": {
+        "gravity_sweep": {
+          "config_keys": {
+            "gravity_70x70": "09e884f8dd29c067bb4d6ade283241b9794cd6a3b88dee1f198d20f8cb937df1",
+            "gravity_60x60": "44b221b0178e31092a7b220e92853f3fb0c28805272f504c0ff9020345610c21",
+            "gravity_50x50": "b2b81fca7054beb37bd1905de16acf1d82306867df740fc486dcfe31df0b3929",
+            "gravity_20x20": "453ad15a12123389a2c671db327a96feda5c25faed26fd42ff1c2b738a68a744",
+            "gravity_10x10": "f2ce584f896d23c69150f40d064b94bd54fb8231485ff61049c6e7b7d4857b32",
+            "gravity_5x5": "6cc4c827ad3ff25c5287ef0a988ee37e96265fe87e3f667d7fb394616e6f35cc",
+            "gravity_2x2": "d79864f2e4657234c556fb5f9a83c47b4f0c7bad82ccf726bac54df450183183"
+          },
+          "matched_pairs": 1,
+          "input_manifest": {
+            "format": "orekit-ekf-v2-local-1",
+            "sample": "10",
+            "units": {
+              "position": "km",
+              "velocity": "km/s",
+              "position_sigma": "km",
+              "velocity_sigma": "km/s",
+              "BC": "m2/kg",
+              "SRP": "m2/kg",
+              "epoch": "UTC"
+            },
+            "state_frame": "J2000/EME2000",
+            "maximum_gap_seconds": 259200,
+            "upstream_manifest_sha256": "7995d7705454f2c3a302df94f2d6435f3622932e099adb1ea12d307cd59ec504",
+            "upstream_export": "C:\\Users\\Gavriil\\VS_projects\\space_VCM_dataset\\data\\results\\propagator-samples-orekit-ekf-v2",
+            "primary_sources": {
+              "raw_archive": {
+                "sha256": "71fe2375688e643ce57980d83ff8c242286914c82f386dcae74bce3161ff5251",
+                "size_bytes": 2923143616
+              },
+              "satcat": {
+                "sha256": "a7db24fc16af1e3fb87df9b61b7e95fd9f6e2cce44b9fa9629258c588f223abe",
+                "size_bytes": 6744832
+              },
+              "passive_corpus": {
+                "sha256": "ecfbd623d4db61c08822b9f31467516e1b9b6326478b224c7a6f6d9faa2801f1",
+                "size_bytes": 1212104203
+              },
+              "passive_segments": {
+                "sha256": "02066527cca69410b5c9716bc19cbf1c2dce769eb8e863b5558bd9bfae2df32e",
+                "size_bytes": 17060860
+              },
+              "temporal_labels": {
+                "sha256": "1eb29e2c478d2e5b25eb36a18bbd1eac0de984c2f63499740a8815ab5df642eb",
+                "size_bytes": 308312291
+              },
+              "maneuver_intervals": {
+                "sha256": "a0127bf629844874c7a4faab0ebe3009f4f5bb1fe85089bb6f220afd1ba6af5e",
+                "size_bytes": 8152047
+              }
+            },
+            "artifacts_sha256": {
+              "validation_10_objects.parquet": "2accc81ef21ce5471745331e2f1bdbad785e7285a1cc7dcf85240121305b62cb",
+              "validation_10_segments.parquet": "b9043ded5b54a341c8d40041564e9bfbadcade10a64a15a26ca9adb37d6b3a9b",
+              "validation_10_observations.parquet": "347cb83703d76cc38f9aa0fb669a6abc6f8e53029d7e1ec95c1253fd842d4123",
+              "validation_10_pairs.parquet": "ee743472600f5bf4872240f23110a206cddba6e151f25003abf584ff70cb7db3",
+              "validation_10_source_exclusions.csv": "2c86aabde7bd8280c73750d81af2679577f022f4fe07e1c47735f1dc93d87d16",
+              "validation_10_force_numeric_audit.csv": "437e326a1356d778920961c19e03decc42b43d61d850d4709369c16ba01d4423",
+              "validation_10_force_sigma_category_audit.csv": "c24ee6cb7e0f4eb4a37f797df5130cffa6079fcdb4a56dca3d19092cb9da6a79"
+            },
+            "preflight": {
+              "objects": 10,
+              "segments": 36,
+              "observations": 4321,
+              "pairs": 4285,
+              "passed": true,
+              "sigma_complete_pairs": 22,
+              "sigma_unmodified_pairs": 22
+            },
+            "pair_policy": "explicit validated original adjacency; no bridge over rejection",
+            "force_policy": "F10/F10A/BC/SRP>0; Ap in [0,400]; no imputation",
+            "local_manifest_sha256": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7"
+          },
+          "bstar_inputs": {
+            "format": "bstar-mirror-v1",
+            "source": "juliensimon/space-track-tle-history (Space-Track yearly bulk mirror)",
+            "license": "CC-BY-4.0",
+            "upstream_manifest_sha256": "4d8cf2b99ee1662c1fd54b803a69d1e0029589a928192c283841ed9634951ccb",
+            "upstream_files": {
+              "tle_2022.parquet": {
+                "sha256": "737c5dc91e494038dbed65c169a19de7cbec458b818deaeb7769688e040ac87e",
+                "size_bytes": 861096390,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2022.parquet?download=true"
+              },
+              "tle_2023.parquet": {
+                "sha256": "2803aaa935b40980ee734b138c44bccb513840d97386d324ad52932c4928cfdc",
+                "size_bytes": 789607664,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2023.parquet?download=true"
+              }
+            },
+            "history_raw_columns": [
+              "norad_id",
+              "epoch",
+              "inclination",
+              "raan",
+              "eccentricity",
+              "arg_perigee",
+              "mean_anomaly",
+              "mean_motion",
+              "mean_motion_dot",
+              "bstar",
+              "intl_designator",
+              "altitude_km"
+            ],
+            "slice_start_inclusive": "2022-08-27T01:00:54.621000+00:00",
+            "slice_end_inclusive": "2023-02-28T21:33:54.299000+00:00",
+            "policy": {
+              "units": "earth_radii^-1",
+              "maximum_age_hours": 120,
+              "selection": "latest finite unambiguous TLE epoch <= initial VCM epoch",
+              "conflicting_epoch": "reject entire epoch; use previous eligible epoch",
+              "equal_values": "smallest canonical record SHA-256",
+              "constant_on_pair": true,
+              "publication_date": "unavailable in mirror; epoch-only retrospective selection",
+              "zero_and_negative": "accept source values",
+              "fallback": "none",
+              "parameter_uncertainty": "not estimated"
+            },
+            "vcm_manifests_sha256": {
+              "10": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+              "100": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+            },
+            "objects": 110,
+            "unique_source_records": 36575,
+            "rejected_epochs": 14,
+            "coverage": {
+              "10": {
+                "observations": 4321,
+                "available_observations": 4321,
+                "pairs": 4285,
+                "available_pairs": 4285,
+                "actual_zero_pairs": 0,
+                "negative_pairs": 447,
+                "earlier_tle_after_rejection_pairs": 7,
+                "maximum_age_hours": 83.49916321111111
+              },
+              "100": {
+                "observations": 77252,
+                "available_observations": 77252,
+                "pairs": 76843,
+                "available_pairs": 76843,
+                "actual_zero_pairs": 2939,
+                "negative_pairs": 5371,
+                "earlier_tle_after_rejection_pairs": 25,
+                "maximum_age_hours": 118.26222592
+              }
+            },
+            "artifacts_sha256": {
+              "history.parquet": "364637870dbeb8e25232fa9940183005637936649367d16202a04dd2d05f1234",
+              "rejected_epochs.csv": "034d486e8529fbd6902e376a229949245f7304e2a79f842c81801a8d5f3b9975",
+              "validation_10_bstar.parquet": "4f8276f11894d7f8136a5986f170617bbc966f8b20096f308173603e20f99191",
+              "validation_100_bstar.parquet": "5aa31bb82e6ab89c5c39ec63c964a6534be257b0932a63670a373d621bdf235e",
+              "coverage.json": "b2f885a8d4db00deb1c21c2d606cba56610cf137de02b479089fd671343bda63"
+            },
+            "local_manifest_sha256": "1b52e90efdc208217a5ddffdc3aaca5b00db525f95734f77ad8000dc9e53c12a"
+          }
+        },
+        "force_ablation": {
+          "config_keys": {
+            "ablation_full_70x70": "c090f45e683aa3f630af3166d32d32c083b901c156f04af319b04ddfe4c31f63",
+            "without_drag": "a00fb8f9f8f6bed396aef5751ef75e746f27fd9bb9279fe1cf4e9f3d4d70820e",
+            "without_sun": "5778742b78aae2b7eba4cb981e5d6ba96c9b4c20af2e3d30809d4da9f5b241ad",
+            "without_moon": "095db77d3561d76b10df7a7fb9cfc8d744fcdc78de5df50cc99888c99ca64a1b",
+            "without_srp": "462dff25aeadc8dab7b71fd55ab7cb3efb9a9d90fbb0b99d95966d3080a343f5",
+            "without_earth_radiation": "a59c582258ab6bfe131c1c1b4af99043d52dbb7890488553990f96f329d6b0d2",
+            "without_solid_tides": "19eef05886c5d7003746e4393fe041dc2733d8c46070b3275b963465201c73e1",
+            "without_ocean_tides": "564866b258911530dc083502a0d05f0d4f89ecd8f6b09340be5902f225a7c09c",
+            "without_relativity": "351d2c09c6a134f3f40bc498b3fc76ead828b32d90726fc1ce890824327b0b03"
+          },
+          "matched_pairs": 1,
+          "input_manifest": {
+            "format": "orekit-ekf-v2-local-1",
+            "sample": "10",
+            "units": {
+              "position": "km",
+              "velocity": "km/s",
+              "position_sigma": "km",
+              "velocity_sigma": "km/s",
+              "BC": "m2/kg",
+              "SRP": "m2/kg",
+              "epoch": "UTC"
+            },
+            "state_frame": "J2000/EME2000",
+            "maximum_gap_seconds": 259200,
+            "upstream_manifest_sha256": "7995d7705454f2c3a302df94f2d6435f3622932e099adb1ea12d307cd59ec504",
+            "upstream_export": "C:\\Users\\Gavriil\\VS_projects\\space_VCM_dataset\\data\\results\\propagator-samples-orekit-ekf-v2",
+            "primary_sources": {
+              "raw_archive": {
+                "sha256": "71fe2375688e643ce57980d83ff8c242286914c82f386dcae74bce3161ff5251",
+                "size_bytes": 2923143616
+              },
+              "satcat": {
+                "sha256": "a7db24fc16af1e3fb87df9b61b7e95fd9f6e2cce44b9fa9629258c588f223abe",
+                "size_bytes": 6744832
+              },
+              "passive_corpus": {
+                "sha256": "ecfbd623d4db61c08822b9f31467516e1b9b6326478b224c7a6f6d9faa2801f1",
+                "size_bytes": 1212104203
+              },
+              "passive_segments": {
+                "sha256": "02066527cca69410b5c9716bc19cbf1c2dce769eb8e863b5558bd9bfae2df32e",
+                "size_bytes": 17060860
+              },
+              "temporal_labels": {
+                "sha256": "1eb29e2c478d2e5b25eb36a18bbd1eac0de984c2f63499740a8815ab5df642eb",
+                "size_bytes": 308312291
+              },
+              "maneuver_intervals": {
+                "sha256": "a0127bf629844874c7a4faab0ebe3009f4f5bb1fe85089bb6f220afd1ba6af5e",
+                "size_bytes": 8152047
+              }
+            },
+            "artifacts_sha256": {
+              "validation_10_objects.parquet": "2accc81ef21ce5471745331e2f1bdbad785e7285a1cc7dcf85240121305b62cb",
+              "validation_10_segments.parquet": "b9043ded5b54a341c8d40041564e9bfbadcade10a64a15a26ca9adb37d6b3a9b",
+              "validation_10_observations.parquet": "347cb83703d76cc38f9aa0fb669a6abc6f8e53029d7e1ec95c1253fd842d4123",
+              "validation_10_pairs.parquet": "ee743472600f5bf4872240f23110a206cddba6e151f25003abf584ff70cb7db3",
+              "validation_10_source_exclusions.csv": "2c86aabde7bd8280c73750d81af2679577f022f4fe07e1c47735f1dc93d87d16",
+              "validation_10_force_numeric_audit.csv": "437e326a1356d778920961c19e03decc42b43d61d850d4709369c16ba01d4423",
+              "validation_10_force_sigma_category_audit.csv": "c24ee6cb7e0f4eb4a37f797df5130cffa6079fcdb4a56dca3d19092cb9da6a79"
+            },
+            "preflight": {
+              "objects": 10,
+              "segments": 36,
+              "observations": 4321,
+              "pairs": 4285,
+              "passed": true,
+              "sigma_complete_pairs": 22,
+              "sigma_unmodified_pairs": 22
+            },
+            "pair_policy": "explicit validated original adjacency; no bridge over rejection",
+            "force_policy": "F10/F10A/BC/SRP>0; Ap in [0,400]; no imputation",
+            "local_manifest_sha256": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7"
+          },
+          "bstar_inputs": {
+            "format": "bstar-mirror-v1",
+            "source": "juliensimon/space-track-tle-history (Space-Track yearly bulk mirror)",
+            "license": "CC-BY-4.0",
+            "upstream_manifest_sha256": "4d8cf2b99ee1662c1fd54b803a69d1e0029589a928192c283841ed9634951ccb",
+            "upstream_files": {
+              "tle_2022.parquet": {
+                "sha256": "737c5dc91e494038dbed65c169a19de7cbec458b818deaeb7769688e040ac87e",
+                "size_bytes": 861096390,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2022.parquet?download=true"
+              },
+              "tle_2023.parquet": {
+                "sha256": "2803aaa935b40980ee734b138c44bccb513840d97386d324ad52932c4928cfdc",
+                "size_bytes": 789607664,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2023.parquet?download=true"
+              }
+            },
+            "history_raw_columns": [
+              "norad_id",
+              "epoch",
+              "inclination",
+              "raan",
+              "eccentricity",
+              "arg_perigee",
+              "mean_anomaly",
+              "mean_motion",
+              "mean_motion_dot",
+              "bstar",
+              "intl_designator",
+              "altitude_km"
+            ],
+            "slice_start_inclusive": "2022-08-27T01:00:54.621000+00:00",
+            "slice_end_inclusive": "2023-02-28T21:33:54.299000+00:00",
+            "policy": {
+              "units": "earth_radii^-1",
+              "maximum_age_hours": 120,
+              "selection": "latest finite unambiguous TLE epoch <= initial VCM epoch",
+              "conflicting_epoch": "reject entire epoch; use previous eligible epoch",
+              "equal_values": "smallest canonical record SHA-256",
+              "constant_on_pair": true,
+              "publication_date": "unavailable in mirror; epoch-only retrospective selection",
+              "zero_and_negative": "accept source values",
+              "fallback": "none",
+              "parameter_uncertainty": "not estimated"
+            },
+            "vcm_manifests_sha256": {
+              "10": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+              "100": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+            },
+            "objects": 110,
+            "unique_source_records": 36575,
+            "rejected_epochs": 14,
+            "coverage": {
+              "10": {
+                "observations": 4321,
+                "available_observations": 4321,
+                "pairs": 4285,
+                "available_pairs": 4285,
+                "actual_zero_pairs": 0,
+                "negative_pairs": 447,
+                "earlier_tle_after_rejection_pairs": 7,
+                "maximum_age_hours": 83.49916321111111
+              },
+              "100": {
+                "observations": 77252,
+                "available_observations": 77252,
+                "pairs": 76843,
+                "available_pairs": 76843,
+                "actual_zero_pairs": 2939,
+                "negative_pairs": 5371,
+                "earlier_tle_after_rejection_pairs": 25,
+                "maximum_age_hours": 118.26222592
+              }
+            },
+            "artifacts_sha256": {
+              "history.parquet": "364637870dbeb8e25232fa9940183005637936649367d16202a04dd2d05f1234",
+              "rejected_epochs.csv": "034d486e8529fbd6902e376a229949245f7304e2a79f842c81801a8d5f3b9975",
+              "validation_10_bstar.parquet": "4f8276f11894d7f8136a5986f170617bbc966f8b20096f308173603e20f99191",
+              "validation_100_bstar.parquet": "5aa31bb82e6ab89c5c39ec63c964a6534be257b0932a63670a373d621bdf235e",
+              "coverage.json": "b2f885a8d4db00deb1c21c2d606cba56610cf137de02b479089fd671343bda63"
+            },
+            "local_manifest_sha256": "1b52e90efdc208217a5ddffdc3aaca5b00db525f95734f77ad8000dc9e53c12a"
+          }
+        }
+      }
+    },
+    "100": {
+      "input_counts": {
+        "objects": 100,
+        "segments": 409,
+        "observations": 77252,
+        "pairs": 76843,
+        "passed": true,
+        "sigma_complete_pairs": 18,
+        "sigma_unmodified_pairs": 18
+      },
+      "bstar_coverage": {
+        "observations": 77252,
+        "available_observations": 77252,
+        "pairs": 76843,
+        "available_pairs": 76843,
+        "actual_zero_pairs": 2939,
+        "negative_pairs": 5371,
+        "earlier_tle_after_rejection_pairs": 25,
+        "maximum_age_hours": 118.26222592
+      },
+      "baseline_bstar_used": [
+        0.00019852000000000002,
+        0.00019852000000000002,
+        0.00019852000000000002
+      ],
+      "baseline_bstar_age_hours": [
+        0.22678671333333333,
+        2.563541157777778,
+        4.498280046666666
+      ],
+      "baseline_bstar_epochs_utc": [
+        "2022-09-01 03:44:42.752832+00:00",
+        "2022-09-01 03:44:42.752832+00:00",
+        "2022-09-01 03:44:42.752832+00:00"
+      ],
+      "local_manifest_sha256": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf",
+      "upstream_manifest_sha256": "7f59ceb5ced5b1d0c106dca41f52ce8213213354257177223f8516432989452c",
+      "scenarios_complete": 19,
+      "scenario_forecasts": 22,
+      "baseline_pair_ids": [
+        "d72433b65215b047537c8164",
+        "9be09717e8469119ef202314",
+        "becc19aeec932f7452fdcda1"
+      ],
+      "baseline_objects": [
+        5
+      ],
+      "baseline_horizon_hours": [
+        2.336754444444445,
+        1.934738888888889,
+        2.9416816666666668
+      ],
+      "baseline_prior_position_range_m": [
+        3.0386310555770724,
+        56.86634839428928
+      ],
+      "baseline_prior_velocity_range_m_s": [
+        0.0027034262647841526,
+        0.05854661453044944
+      ],
+      "baseline_direct_position_range_m": [
+        0.5582591079057381,
+        58.93189073691121
+      ],
+      "baseline_sgp4_position_range_m": [
+        8380.800647303644,
+        35483.112344577654
+      ],
+      "baseline_sigma_groups": [
+        {
+          "sigma_group": "real_unmodified",
+          "pairs": 0,
+          "objects": 0
+        },
+        {
+          "sigma_group": "real_floored",
+          "pairs": 0,
+          "objects": 0
+        },
+        {
+          "sigma_group": "fallback",
+          "pairs": 3,
+          "objects": 1
+        }
+      ],
+      "baseline_metrics": [
+        {
+          "model": "orekit_ekf",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 37.43714976740695,
+          "position_error_m_rmse": 39.346982269291686,
+          "position_error_m_p95": 54.92342853160105,
+          "position_error_m_p16": 14.046157043362632,
+          "position_error_m_p84": 50.64900483368694,
+          "velocity_error_m_s_median": 0.0259841881102177,
+          "velocity_error_m_s_rmse": 0.0370143783697332,
+          "velocity_error_m_s_p95": 0.0552903718884262,
+          "velocity_error_m_s_p16": 0.0101532700553229,
+          "velocity_error_m_s_p84": 0.0481266380759752
+        },
+        {
+          "model": "orekit_direct",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 3.0386310555770724,
+          "position_error_m_rmse": 34.07106630632859,
+          "position_error_m_p95": 53.34256476877779,
+          "position_error_m_p16": 1.351978131160565,
+          "position_error_m_p84": 41.04604763888428,
+          "velocity_error_m_s_median": 0.0027034262647841,
+          "velocity_error_m_s_rmse": 0.0351277670392217,
+          "velocity_error_m_s_p95": 0.0549728548093713,
+          "velocity_error_m_s_p16": 0.0012337785564218,
+          "velocity_error_m_s_p84": 0.0421958833873611
+        },
+        {
+          "model": "dsgp4_direct",
+          "pairs": 3,
+          "objects": 1,
+          "position_error_m_median": 19815.89821495955,
+          "position_error_m_rmse": 23958.011208594377,
+          "position_error_m_p95": 33916.39093161584,
+          "position_error_m_p16": 12040.031868953534,
+          "position_error_m_p84": 30469.60382309986,
+          "velocity_error_m_s_median": 18.137257555443057,
+          "velocity_error_m_s_rmse": 19.386424867464097,
+          "velocity_error_m_s_p95": 26.26620131102184,
+          "velocity_error_m_s_p16": 11.087091831910676,
+          "velocity_error_m_s_p84": 24.27912617076925
+        }
+      ],
+      "baseline_config_key": "1596caaf2a2513b22998dcafc93f638298c049d36864ebcb63c2121311c69b93",
+      "source_excluded_observations": 4393,
+      "png_figures": 42,
+      "high_e_pair": "5974e2a82b6c5221ea2241e4",
+      "high_e_eccentricity": 0.6403129248939187,
+      "high_e_horizon_seconds": 1394.874,
+      "comparisons": {
+        "gravity_sweep": {
+          "config_keys": {
+            "gravity_70x70": "a8cc4863da7e748056cca428dfe064b384c60539b76fe8bbf78d44593ef38a8c",
+            "gravity_60x60": "9dfc4b24a576cf2187645d8e91b9144d167c8371b9933332b7a869d89f8c6920",
+            "gravity_50x50": "e9fc7c24a9ece96c79581791fb8be0a05156c1812d92a51accb5acc622507d84",
+            "gravity_20x20": "9902e5554e7a787c6b8f54e87914b02d356af1a44e032a66f3cdeaed94d1772f",
+            "gravity_10x10": "e98518b174072aa8b9d42e9987318a27d554ee50481d749efd101bd84b2dc3fb",
+            "gravity_5x5": "92606b3bb570d44469e198a9659f64fec89f322a9b36e617084393fe7c3a9bb5",
+            "gravity_2x2": "3258b054809cff04f34bc64c039cf64c4737f19412bfe7d22a2c34fd485afbf4"
+          },
+          "matched_pairs": 1,
+          "input_manifest": {
+            "format": "orekit-ekf-v2-local-1",
+            "sample": "100",
+            "units": {
+              "position": "km",
+              "velocity": "km/s",
+              "position_sigma": "km",
+              "velocity_sigma": "km/s",
+              "BC": "m2/kg",
+              "SRP": "m2/kg",
+              "epoch": "UTC"
+            },
+            "state_frame": "J2000/EME2000",
+            "maximum_gap_seconds": 259200,
+            "upstream_manifest_sha256": "7f59ceb5ced5b1d0c106dca41f52ce8213213354257177223f8516432989452c",
+            "upstream_export": "C:\\Users\\Gavriil\\VS_projects\\space_VCM_dataset\\data\\results\\propagator-samples-orekit-ekf-v2",
+            "primary_sources": {
+              "raw_archive": {
+                "sha256": "71fe2375688e643ce57980d83ff8c242286914c82f386dcae74bce3161ff5251",
+                "size_bytes": 2923143616
+              },
+              "satcat": {
+                "sha256": "a7db24fc16af1e3fb87df9b61b7e95fd9f6e2cce44b9fa9629258c588f223abe",
+                "size_bytes": 6744832
+              },
+              "passive_corpus": {
+                "sha256": "ecfbd623d4db61c08822b9f31467516e1b9b6326478b224c7a6f6d9faa2801f1",
+                "size_bytes": 1212104203
+              },
+              "passive_segments": {
+                "sha256": "02066527cca69410b5c9716bc19cbf1c2dce769eb8e863b5558bd9bfae2df32e",
+                "size_bytes": 17060860
+              },
+              "temporal_labels": {
+                "sha256": "1eb29e2c478d2e5b25eb36a18bbd1eac0de984c2f63499740a8815ab5df642eb",
+                "size_bytes": 308312291
+              },
+              "maneuver_intervals": {
+                "sha256": "a0127bf629844874c7a4faab0ebe3009f4f5bb1fe85089bb6f220afd1ba6af5e",
+                "size_bytes": 8152047
+              }
+            },
+            "artifacts_sha256": {
+              "validation_100_objects.parquet": "f88e473daf99df9912a49c35da60db246f3ef4e211b5033f07da5979db47f0c2",
+              "validation_100_segments.parquet": "31e2ec936780c61d9536dbb1d161ede7c4458a4b6ca40d9655839632cb6a703c",
+              "validation_100_observations.parquet": "5a818a71a9b2a0bfbe77f2445bd5b953cea45617e5a72e0e6bc0e3635a944d83",
+              "validation_100_pairs.parquet": "3c68d827c71e7ed8ff1a5a0ce0af3b71b57c638113e69071a5b23ae1cfd0a199",
+              "validation_100_source_exclusions.csv": "108af1d9be2ac2c2daaeaa483704c46e6d63376770b8993f72671372d4aa9c0f",
+              "validation_100_force_numeric_audit.csv": "90ce66611b01c9b66bfae7c563897811d3fa2ba9a04760d8a50fbc46510ceb6a",
+              "validation_100_force_sigma_category_audit.csv": "89e25c59071dc2d46addbed89808214f86db819772307028519b2833f6e46d7a"
+            },
+            "preflight": {
+              "objects": 100,
+              "segments": 409,
+              "observations": 77252,
+              "pairs": 76843,
+              "passed": true,
+              "sigma_complete_pairs": 18,
+              "sigma_unmodified_pairs": 18
+            },
+            "pair_policy": "explicit validated original adjacency; no bridge over rejection",
+            "force_policy": "F10/F10A/BC/SRP>0; Ap in [0,400]; no imputation",
+            "local_manifest_sha256": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+          },
+          "bstar_inputs": {
+            "format": "bstar-mirror-v1",
+            "source": "juliensimon/space-track-tle-history (Space-Track yearly bulk mirror)",
+            "license": "CC-BY-4.0",
+            "upstream_manifest_sha256": "4d8cf2b99ee1662c1fd54b803a69d1e0029589a928192c283841ed9634951ccb",
+            "upstream_files": {
+              "tle_2022.parquet": {
+                "sha256": "737c5dc91e494038dbed65c169a19de7cbec458b818deaeb7769688e040ac87e",
+                "size_bytes": 861096390,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2022.parquet?download=true"
+              },
+              "tle_2023.parquet": {
+                "sha256": "2803aaa935b40980ee734b138c44bccb513840d97386d324ad52932c4928cfdc",
+                "size_bytes": 789607664,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2023.parquet?download=true"
+              }
+            },
+            "history_raw_columns": [
+              "norad_id",
+              "epoch",
+              "inclination",
+              "raan",
+              "eccentricity",
+              "arg_perigee",
+              "mean_anomaly",
+              "mean_motion",
+              "mean_motion_dot",
+              "bstar",
+              "intl_designator",
+              "altitude_km"
+            ],
+            "slice_start_inclusive": "2022-08-27T01:00:54.621000+00:00",
+            "slice_end_inclusive": "2023-02-28T21:33:54.299000+00:00",
+            "policy": {
+              "units": "earth_radii^-1",
+              "maximum_age_hours": 120,
+              "selection": "latest finite unambiguous TLE epoch <= initial VCM epoch",
+              "conflicting_epoch": "reject entire epoch; use previous eligible epoch",
+              "equal_values": "smallest canonical record SHA-256",
+              "constant_on_pair": true,
+              "publication_date": "unavailable in mirror; epoch-only retrospective selection",
+              "zero_and_negative": "accept source values",
+              "fallback": "none",
+              "parameter_uncertainty": "not estimated"
+            },
+            "vcm_manifests_sha256": {
+              "10": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+              "100": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+            },
+            "objects": 110,
+            "unique_source_records": 36575,
+            "rejected_epochs": 14,
+            "coverage": {
+              "10": {
+                "observations": 4321,
+                "available_observations": 4321,
+                "pairs": 4285,
+                "available_pairs": 4285,
+                "actual_zero_pairs": 0,
+                "negative_pairs": 447,
+                "earlier_tle_after_rejection_pairs": 7,
+                "maximum_age_hours": 83.49916321111111
+              },
+              "100": {
+                "observations": 77252,
+                "available_observations": 77252,
+                "pairs": 76843,
+                "available_pairs": 76843,
+                "actual_zero_pairs": 2939,
+                "negative_pairs": 5371,
+                "earlier_tle_after_rejection_pairs": 25,
+                "maximum_age_hours": 118.26222592
+              }
+            },
+            "artifacts_sha256": {
+              "history.parquet": "364637870dbeb8e25232fa9940183005637936649367d16202a04dd2d05f1234",
+              "rejected_epochs.csv": "034d486e8529fbd6902e376a229949245f7304e2a79f842c81801a8d5f3b9975",
+              "validation_10_bstar.parquet": "4f8276f11894d7f8136a5986f170617bbc966f8b20096f308173603e20f99191",
+              "validation_100_bstar.parquet": "5aa31bb82e6ab89c5c39ec63c964a6534be257b0932a63670a373d621bdf235e",
+              "coverage.json": "b2f885a8d4db00deb1c21c2d606cba56610cf137de02b479089fd671343bda63"
+            },
+            "local_manifest_sha256": "1b52e90efdc208217a5ddffdc3aaca5b00db525f95734f77ad8000dc9e53c12a"
+          }
+        },
+        "force_ablation": {
+          "config_keys": {
+            "ablation_full_70x70": "426c463c64e90d86b8ba86db22ece952c8b263a1f046b0ec4b2820d3495e4b78",
+            "without_drag": "6cf26f1de48f827b5a3df93f91c98a17def8b6285de42b849a82df9a3567db68",
+            "without_sun": "e8363a9841682a981a7399e2078408fc6c09de49bcd7bd454d2a378cb6f60b0b",
+            "without_moon": "55cba0fc0705a6eabd77b6b303bd02d97ef82c975b9dce0cecadcc9cea88d00d",
+            "without_srp": "26dc5e00933050289ed6e637437726e275a2ff36e75eda5940dcfbf39c5ac9c6",
+            "without_earth_radiation": "e7d5aea0fc06cd1ab545182d61068bbb363fd2739fb7f8456856158349eceeeb",
+            "without_solid_tides": "6f7e7302d8bc842817971e34fcaff03309a1985167bb27eef7bfd24d9d39b259",
+            "without_ocean_tides": "ae263bfe7b02f5726e2f399ef18f438a1442aa21c9b0ae212bb2c52e12f2e265",
+            "without_relativity": "10de99103ff4befcea528ce10b196eedfe3c521b9d3546a4e177688a652893a5"
+          },
+          "matched_pairs": 1,
+          "input_manifest": {
+            "format": "orekit-ekf-v2-local-1",
+            "sample": "100",
+            "units": {
+              "position": "km",
+              "velocity": "km/s",
+              "position_sigma": "km",
+              "velocity_sigma": "km/s",
+              "BC": "m2/kg",
+              "SRP": "m2/kg",
+              "epoch": "UTC"
+            },
+            "state_frame": "J2000/EME2000",
+            "maximum_gap_seconds": 259200,
+            "upstream_manifest_sha256": "7f59ceb5ced5b1d0c106dca41f52ce8213213354257177223f8516432989452c",
+            "upstream_export": "C:\\Users\\Gavriil\\VS_projects\\space_VCM_dataset\\data\\results\\propagator-samples-orekit-ekf-v2",
+            "primary_sources": {
+              "raw_archive": {
+                "sha256": "71fe2375688e643ce57980d83ff8c242286914c82f386dcae74bce3161ff5251",
+                "size_bytes": 2923143616
+              },
+              "satcat": {
+                "sha256": "a7db24fc16af1e3fb87df9b61b7e95fd9f6e2cce44b9fa9629258c588f223abe",
+                "size_bytes": 6744832
+              },
+              "passive_corpus": {
+                "sha256": "ecfbd623d4db61c08822b9f31467516e1b9b6326478b224c7a6f6d9faa2801f1",
+                "size_bytes": 1212104203
+              },
+              "passive_segments": {
+                "sha256": "02066527cca69410b5c9716bc19cbf1c2dce769eb8e863b5558bd9bfae2df32e",
+                "size_bytes": 17060860
+              },
+              "temporal_labels": {
+                "sha256": "1eb29e2c478d2e5b25eb36a18bbd1eac0de984c2f63499740a8815ab5df642eb",
+                "size_bytes": 308312291
+              },
+              "maneuver_intervals": {
+                "sha256": "a0127bf629844874c7a4faab0ebe3009f4f5bb1fe85089bb6f220afd1ba6af5e",
+                "size_bytes": 8152047
+              }
+            },
+            "artifacts_sha256": {
+              "validation_100_objects.parquet": "f88e473daf99df9912a49c35da60db246f3ef4e211b5033f07da5979db47f0c2",
+              "validation_100_segments.parquet": "31e2ec936780c61d9536dbb1d161ede7c4458a4b6ca40d9655839632cb6a703c",
+              "validation_100_observations.parquet": "5a818a71a9b2a0bfbe77f2445bd5b953cea45617e5a72e0e6bc0e3635a944d83",
+              "validation_100_pairs.parquet": "3c68d827c71e7ed8ff1a5a0ce0af3b71b57c638113e69071a5b23ae1cfd0a199",
+              "validation_100_source_exclusions.csv": "108af1d9be2ac2c2daaeaa483704c46e6d63376770b8993f72671372d4aa9c0f",
+              "validation_100_force_numeric_audit.csv": "90ce66611b01c9b66bfae7c563897811d3fa2ba9a04760d8a50fbc46510ceb6a",
+              "validation_100_force_sigma_category_audit.csv": "89e25c59071dc2d46addbed89808214f86db819772307028519b2833f6e46d7a"
+            },
+            "preflight": {
+              "objects": 100,
+              "segments": 409,
+              "observations": 77252,
+              "pairs": 76843,
+              "passed": true,
+              "sigma_complete_pairs": 18,
+              "sigma_unmodified_pairs": 18
+            },
+            "pair_policy": "explicit validated original adjacency; no bridge over rejection",
+            "force_policy": "F10/F10A/BC/SRP>0; Ap in [0,400]; no imputation",
+            "local_manifest_sha256": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+          },
+          "bstar_inputs": {
+            "format": "bstar-mirror-v1",
+            "source": "juliensimon/space-track-tle-history (Space-Track yearly bulk mirror)",
+            "license": "CC-BY-4.0",
+            "upstream_manifest_sha256": "4d8cf2b99ee1662c1fd54b803a69d1e0029589a928192c283841ed9634951ccb",
+            "upstream_files": {
+              "tle_2022.parquet": {
+                "sha256": "737c5dc91e494038dbed65c169a19de7cbec458b818deaeb7769688e040ac87e",
+                "size_bytes": 861096390,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2022.parquet?download=true"
+              },
+              "tle_2023.parquet": {
+                "sha256": "2803aaa935b40980ee734b138c44bccb513840d97386d324ad52932c4928cfdc",
+                "size_bytes": 789607664,
+                "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2023.parquet?download=true"
+              }
+            },
+            "history_raw_columns": [
+              "norad_id",
+              "epoch",
+              "inclination",
+              "raan",
+              "eccentricity",
+              "arg_perigee",
+              "mean_anomaly",
+              "mean_motion",
+              "mean_motion_dot",
+              "bstar",
+              "intl_designator",
+              "altitude_km"
+            ],
+            "slice_start_inclusive": "2022-08-27T01:00:54.621000+00:00",
+            "slice_end_inclusive": "2023-02-28T21:33:54.299000+00:00",
+            "policy": {
+              "units": "earth_radii^-1",
+              "maximum_age_hours": 120,
+              "selection": "latest finite unambiguous TLE epoch <= initial VCM epoch",
+              "conflicting_epoch": "reject entire epoch; use previous eligible epoch",
+              "equal_values": "smallest canonical record SHA-256",
+              "constant_on_pair": true,
+              "publication_date": "unavailable in mirror; epoch-only retrospective selection",
+              "zero_and_negative": "accept source values",
+              "fallback": "none",
+              "parameter_uncertainty": "not estimated"
+            },
+            "vcm_manifests_sha256": {
+              "10": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+              "100": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+            },
+            "objects": 110,
+            "unique_source_records": 36575,
+            "rejected_epochs": 14,
+            "coverage": {
+              "10": {
+                "observations": 4321,
+                "available_observations": 4321,
+                "pairs": 4285,
+                "available_pairs": 4285,
+                "actual_zero_pairs": 0,
+                "negative_pairs": 447,
+                "earlier_tle_after_rejection_pairs": 7,
+                "maximum_age_hours": 83.49916321111111
+              },
+              "100": {
+                "observations": 77252,
+                "available_observations": 77252,
+                "pairs": 76843,
+                "available_pairs": 76843,
+                "actual_zero_pairs": 2939,
+                "negative_pairs": 5371,
+                "earlier_tle_after_rejection_pairs": 25,
+                "maximum_age_hours": 118.26222592
+              }
+            },
+            "artifacts_sha256": {
+              "history.parquet": "364637870dbeb8e25232fa9940183005637936649367d16202a04dd2d05f1234",
+              "rejected_epochs.csv": "034d486e8529fbd6902e376a229949245f7304e2a79f842c81801a8d5f3b9975",
+              "validation_10_bstar.parquet": "4f8276f11894d7f8136a5986f170617bbc966f8b20096f308173603e20f99191",
+              "validation_100_bstar.parquet": "5aa31bb82e6ab89c5c39ec63c964a6534be257b0932a63670a373d621bdf235e",
+              "coverage.json": "b2f885a8d4db00deb1c21c2d606cba56610cf137de02b479089fd671343bda63"
+            },
+            "local_manifest_sha256": "1b52e90efdc208217a5ddffdc3aaca5b00db525f95734f77ad8000dc9e53c12a"
+          }
+        }
+      }
+    }
+  },
+  "bstar_manifest": {
+    "format": "bstar-mirror-v1",
+    "source": "juliensimon/space-track-tle-history (Space-Track yearly bulk mirror)",
+    "license": "CC-BY-4.0",
+    "upstream_manifest_sha256": "4d8cf2b99ee1662c1fd54b803a69d1e0029589a928192c283841ed9634951ccb",
+    "upstream_files": {
+      "tle_2022.parquet": {
+        "sha256": "737c5dc91e494038dbed65c169a19de7cbec458b818deaeb7769688e040ac87e",
+        "size_bytes": 861096390,
+        "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2022.parquet?download=true"
+      },
+      "tle_2023.parquet": {
+        "sha256": "2803aaa935b40980ee734b138c44bccb513840d97386d324ad52932c4928cfdc",
+        "size_bytes": 789607664,
+        "source_url": "https://huggingface.co/datasets/juliensimon/space-track-tle-history/resolve/main/data/tle_2023.parquet?download=true"
+      }
+    },
+    "history_raw_columns": [
+      "norad_id",
+      "epoch",
+      "inclination",
+      "raan",
+      "eccentricity",
+      "arg_perigee",
+      "mean_anomaly",
+      "mean_motion",
+      "mean_motion_dot",
+      "bstar",
+      "intl_designator",
+      "altitude_km"
+    ],
+    "slice_start_inclusive": "2022-08-27T01:00:54.621000+00:00",
+    "slice_end_inclusive": "2023-02-28T21:33:54.299000+00:00",
+    "policy": {
+      "units": "earth_radii^-1",
+      "maximum_age_hours": 120,
+      "selection": "latest finite unambiguous TLE epoch <= initial VCM epoch",
+      "conflicting_epoch": "reject entire epoch; use previous eligible epoch",
+      "equal_values": "smallest canonical record SHA-256",
+      "constant_on_pair": true,
+      "publication_date": "unavailable in mirror; epoch-only retrospective selection",
+      "zero_and_negative": "accept source values",
+      "fallback": "none",
+      "parameter_uncertainty": "not estimated"
+    },
+    "vcm_manifests_sha256": {
+      "10": "ae7e58da5ac0b2019ac60bc42df44a2a7a6b7439cde4876d367eef99967423f7",
+      "100": "1d524f3d8d6c64b470e1bc115cceebac16a4542dfe174eb7950b58255c1b1ccf"
+    },
+    "objects": 110,
+    "unique_source_records": 36575,
+    "rejected_epochs": 14,
+    "coverage": {
+      "10": {
+        "observations": 4321,
+        "available_observations": 4321,
+        "pairs": 4285,
+        "available_pairs": 4285,
+        "actual_zero_pairs": 0,
+        "negative_pairs": 447,
+        "earlier_tle_after_rejection_pairs": 7,
+        "maximum_age_hours": 83.49916321111111
+      },
+      "100": {
+        "observations": 77252,
+        "available_observations": 77252,
+        "pairs": 76843,
+        "available_pairs": 76843,
+        "actual_zero_pairs": 2939,
+        "negative_pairs": 5371,
+        "earlier_tle_after_rejection_pairs": 25,
+        "maximum_age_hours": 118.26222592
+      }
+    },
+    "artifacts_sha256": {
+      "history.parquet": "364637870dbeb8e25232fa9940183005637936649367d16202a04dd2d05f1234",
+      "rejected_epochs.csv": "034d486e8529fbd6902e376a229949245f7304e2a79f842c81801a8d5f3b9975",
+      "validation_10_bstar.parquet": "4f8276f11894d7f8136a5986f170617bbc966f8b20096f308173603e20f99191",
+      "validation_100_bstar.parquet": "5aa31bb82e6ab89c5c39ec63c964a6534be257b0932a63670a373d621bdf235e",
+      "coverage.json": "b2f885a8d4db00deb1c21c2d606cba56610cf137de02b479089fd671343bda63"
+    }
+  },
+  "bstar_manifest_sha256": "1b52e90efdc208217a5ddffdc3aaca5b00db525f95734f77ad8000dc9e53c12a",
+  "accepted_code_sha256": {
+    "orekit_vcm\\__init__.py": "0fb5bda75ba3521ca9099040f3fa33a9f8f57cd85a7ac0d163126c03d17ec19e",
+    "orekit_vcm\\analysis.py": "6baa6cf1db5b8abd3e447851b9157f1e3ad24bcd7bfdbeeef418de3dddc1f0bf",
+    "orekit_vcm\\bstar.py": "9cd8a1264b22197f89f2d35e48b1290e96e46c5d05564fbb89dc00fb54e07d12",
+    "orekit_vcm\\checkpoint.py": "9222ccf72884199dca00cd076c6e42e33f94c98b4f8d6d83d4222bc8c70b1515",
+    "orekit_vcm\\config.py": "b9773ac2bf07093e22d04b6b0f6bdfd65c9fc6ce4a8eacc6838b7cb1d8ed8178",
+    "orekit_vcm\\covariance.py": "79a7f6114b6390e682ad75c207f2087d35cfde722c17900db5de0bf2a4796dd1",
+    "orekit_vcm\\data.py": "a3192c12687e4f71dcf6cf487cd91d0b2e913dec8de5e866b816137a72e8ce30",
+    "orekit_vcm\\dsgp4_backend.py": "e94538d810d286aeeea1992977a018bc40c63e6c7f2d39cdbcaf5b2ec1b91e54",
+    "orekit_vcm\\ekf.py": "cd0e87b83c6c17b52215661ec7a0963fb4fa093079cdebbec7f5f051a007cfbf",
+    "orekit_vcm\\metrics.py": "a4da7537714b7c176a94ed777ca5af1d4c4ad5080441028672a0f6810f729292",
+    "orekit_vcm\\orekit_backend.py": "3451b83f3b85af11820459c2e2687ce3244f6df9fcd56d6b46a5b4d6e71c7bd0",
+    "orekit_vcm\\plotting.py": "ff45153d3ebd6e4b4de4df1226efe8269da2d49bcf1ec5fd69ec2553e0f507d5",
+    "orekit_vcm\\results.py": "b286c76723acd29eac8c8af1dda4e130ff8183513717295c105783f296579c8f",
+    "orekit_vcm\\runner.py": "0da344abda83d301b9b3ccac1babff6fea1f7259e0cac1593d7f54ef5a275dbe",
+    "orekit_vcm\\worker.py": "4c0a9ac8b2529d033ccdf0c3cbf3eaeb0100742989edfce61fce362d5052949e",
+    "experiments\\__init__.py": "882d5e153fbc7c6cb846614f889da8748ffadba50ad10d7160e1e91be0f87cac",
+    "experiments\\check_orekit_vcm.py": "7d26ada31ddb6c2197b9a1897a903bccd8d9e0e4f9c805b33b2442ba62673fbe",
+    "experiments\\import_bstar_history.py": "9c3afa953f8c2b625fe34b673dd7cd06e4723b5232312713e57e26c8596b3fa4",
+    "experiments\\import_vcm_v2.py": "f72bb516dffe1b3e5b05e41aea7b4573dd4186437e4413c3b638dd615e28f946",
+    "experiments\\run_orekit_force_ablation.py": "a4ea774ccbc0f7f8128a049c8660cb60bfdf91bab75103fef917133c5d7abefd",
+    "experiments\\run_orekit_full_baseline.py": "ded4d3529a754985ac8f450687b38fab9972e8ab8f66214d71677a3627a4de96",
+    "experiments\\run_orekit_gravity_sweep.py": "e00b927a7473fdc9ee72c8f818e6069bb114c5f7799434585e7d02347b67b229",
+    "experiments\\run_orekit_vcm_10.py": "e40a0e629a8c90ed04d2f9be5ddedb0c773a92297aa2d66e9468996294c6cc40",
+    "experiments\\run_orekit_vcm_100.py": "8e936035528b6d7976d4768c971a431d86b4ec48e2a6987d8b4003a9316fe5fe",
+    "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+    "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+    "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+    "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+    "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f"
+  },
+  "passed": true
+}

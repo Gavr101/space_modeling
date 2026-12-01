@@ -1,0 +1,515 @@
+{
+  "date": "2026-10-06",
+  "kind": "short_check_not_full_validation",
+  "passed": true,
+  "before": {
+    "pair_id": "ae909c40e859eb9a5fb800b9",
+    "norad_id": 32263,
+    "horizon_h": 19.670955,
+    "fit_position_m": 140.60169346434114,
+    "fit_velocity_m_s": 0.2069566868199789,
+    "bstar": -3.8073000000000006e-05,
+    "position_error_m": 65503.824371959396,
+    "velocity_error_m_s": 59.48778804306755,
+    "dense_covariance_eigenvalues": [
+      -6.1960181299641745e+25,
+      -1.342225574076789e+21,
+      -3.331885625016406e+20,
+      1.5348132912992748e+18,
+      8.130230467940513e+25,
+      1.3089993224643691e+42
+    ],
+    "dense_covariance_condition": 6.655557167280736e+36,
+    "covariance_root_condition": 1.2764901586736484e+21,
+    "covariance_root_diagonal": [
+      3.954778154101965e+20,
+      503808.0,
+      108612.87721729287,
+      95.39718469350092,
+      2.8605869344947217,
+      5.890507681111167
+    ],
+    "dimensionless_transition_singular_values": [
+      3.6313690023040086e+19,
+      3943.2240692338396,
+      3287.004323753184,
+      1691.3857700448134,
+      89.51558089550817,
+      23.39880831650535
+    ],
+    "covariance_root_relative_difference": 5.103887623126298e-16,
+    "diagnostics": {
+      "method": "lm",
+      "success": true,
+      "status": 2,
+      "message": "`ftol` termination condition is satisfied.",
+      "nfev": 26,
+      "njev": 16,
+      "scaled_cost": 5.822925047190108e-10,
+      "optimality": 4.175885982490857e-15,
+      "position_residual_scale_km": 7881.91613215323,
+      "velocity_residual_scale_km_s": 7.113752241257158,
+      "initial_elements": [
+        0.00215,
+        1.0934714656547233,
+        0.9075781923540593,
+        5.4286197455256024,
+        0.05402810719754998,
+        1.4667816846930426
+      ],
+      "fitted_parameters": [
+        -14.53068130134474,
+        4.110780375193608,
+        -0.901484541495759,
+        2.4110791807146197,
+        -2.9164598962460455,
+        1.4664845206829444
+      ],
+      "fitted_elements": [
+        4.891083533847443e-07,
+        4.110780375193608,
+        0.9071208018924449,
+        2.4110791807146197,
+        0.054124956505894786,
+        1.4664845206829444
+      ],
+      "scaled_fit_jacobian_condition": 4.182678157398549e+32,
+      "position_residual_m": 140.60169346434114,
+      "velocity_residual_m_s": 0.2069566868199789,
+      "initial_state_jacobian_condition": 3.586409745080834e+35,
+      "forecast_state_jacobian_condition": 3.278681047304177e+35,
+      "state_transition_eme2000_si": [
+        [
+          8.351218799537162e+17,
+          1.8364088089064105e+18,
+          -8.10742590859366e+17,
+          -2.159049511479666e+21,
+          -2.1805365503889994e+21,
+          2.453337199409496e+21
+        ],
+        [
+          -1.791323374981092e+18,
+          -3.939068181997047e+18,
+          1.7390301810552535e+18,
+          4.6311274443789954e+21,
+          4.677216806879651e+21,
+          -5.262369933663387e+21
+        ],
+        [
+          1.3895191081053824e+18,
+          3.055512245003e+18,
+          -1.348955582167705e+18,
+          -3.59233858381588e+21,
+          -3.6280898338523143e+21,
+          4.081989705974619e+21
+        ],
+        [
+          -3852549348155366.0,
+          -8471644354583630.0,
+          3740083830769885.0,
+          9.960036957177006e+18,
+          1.0059160066906245e+19,
+          -1.1317632617785313e+19
+        ],
+        [
+          199404999826700.47,
+          438485815078906.9,
+          -193583870894114.7,
+          -5.1552387477418406e+17,
+          -5.206544109184763e+17,
+          5.857919850575598e+17
+        ],
+        [
+          -4864849016248862.0,
+          -1.0697661984301294e+16,
+          4722831948543644.0,
+          1.2577146095772948e+19,
+          1.2702314891621e+19,
+          -1.4291464931724087e+19
+        ]
+      ]
+    },
+    "protected_files_sha256": {
+      "propagator\\constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+      "propagator\\forces.py": "f31f56ae7f448c72fb040418d5a2b326b4f5793c6552fcebde270775110f29e5",
+      "propagator\\frames.py": "795a8aa33123bac3de613f07476d574606fb774a07e783f48e6e4928ce71cf01",
+      "propagator\\gravity.py": "50c20ea113aa515b94c77aaa06a6d40d78c907a2d1c28149ac278f7b4a6eaaeb",
+      "propagator\\measurements.py": "9f372d80720af13983e00003b23b26f116cf9b3cd37ff32b09382abb1ab924c3",
+      "propagator\\optimization.py": "cb60426fea55b3807b714d4833831fdecbc6fd4dbff621881d9d1229d9268018",
+      "propagator\\orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+      "propagator\\plots.py": "da7e8eb17b05580a0a8b2ac186490de3514cc69c3dc55eb050a66db7dafe2d17",
+      "propagator\\propagation.py": "6d63afdca5a42942c36d68e60001bc7d46ffc30856c623d66442dd87c2b82a79",
+      "propagator\\spacecraft.py": "fdd125dcb0f99b37d1369cfea3ad062c9f503ef1a2fb0cc9c0d17f9b7d962010",
+      "propagator\\__init__.py": "48f14fb85539770bcf87f23a5db6704766b56d35d83a3276be415999312bfd4f",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\validation_10\\full_70x70\\checkpoint.json": "955b0b3fd34898760e2ab96d61ce0ae966b7b3fa6ff859c3182d83df35b48b50",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\validation_10\\full_70x70\\debug_from_1930_count_2\\checkpoint.json": "e094ca11e2e4e63f0e6a59c14c6bc4f913ee9d06a0b57e4cc4b0720633f5a1e7",
+      "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\validation_100\\full_70x70\\checkpoint.json": "d71be1b038af91e9cbbbc1f085625ac5bfb1be9ca4304fc44b8b0645100c61cb"
+    },
+    "dense_cholesky": "Matrix is not positive definite"
+  },
+  "problem_pair_diagnostics": {
+    "fitted_elements": [
+      4.891083533847443e-07,
+      4.110780375193608,
+      0.9071208018924449,
+      2.4110791807146197,
+      0.054124956505894786,
+      1.4664845206829444
+    ],
+    "fitted_parameters": [
+      -14.53068130134474,
+      4.110780375193608,
+      -0.901484541495759,
+      2.4110791807146197,
+      -2.9164598962460455,
+      1.4664845206829444
+    ],
+    "initial_elements": [
+      0.00215,
+      1.0934714656547233,
+      0.9075781923540593,
+      5.4286197455256024,
+      0.05402810719754998,
+      1.4667816846930426
+    ],
+    "initial_jacobian_column_scales": [
+      3.9379633067274706e-17,
+      1.4150295008377134,
+      0.6450162224294681,
+      1.4150279188573742,
+      0.7455838270471157,
+      1.1745361266262127
+    ],
+    "initial_jacobian_numerical_rank": 5,
+    "initial_jacobian_rank_tolerance": 2.1736988184545963e-15,
+    "initial_jacobian_scaled_condition": 2.769484249755479e+16,
+    "initial_jacobian_scaled_singular_values": [
+      1.6315781981346344,
+      1.4142126200778604,
+      0.9999995704701632,
+      0.5813399243503339,
+      3.023059446571886e-07,
+      5.89127090460503e-17
+    ],
+    "initial_jacobian_state_scales_km_km_s": [
+      7881.91613215323,
+      7881.91613215323,
+      7881.91613215323,
+      7.113752241257158,
+      7.113752241257158,
+      7.113752241257158
+    ],
+    "message": "`ftol` termination condition is satisfied.",
+    "method": "lm",
+    "nfev": 26,
+    "njev": 16,
+    "optimality": 4.175885982490857e-15,
+    "position_residual_m": 140.60169346434114,
+    "position_residual_scale_km": 7881.91613215323,
+    "scaled_cost": 5.822925047190108e-10,
+    "scaled_fit_jacobian_condition": 4.182678157398549e+32,
+    "status": 2,
+    "success": true,
+    "velocity_residual_m_s": 0.2069566868199789,
+    "velocity_residual_scale_km_s": 7.113752241257158
+  },
+  "problem_pair_statuses": [
+    {
+      "pair_id": "ae909c40e859eb9a5fb800b9",
+      "horizon_seconds": 70815.438,
+      "sgp4_status": "fit_failed",
+      "sgp4_reason_code": "sgp4_initial_jacobian_rank_deficient",
+      "ekf_status": "ok",
+      "ekf_reset": true,
+      "direct_position_error_norm_m": 369.4964212905395,
+      "position_error_norm_m": 369.49603302899357
+    },
+    {
+      "pair_id": "02917bf391c541135bd1ae93",
+      "horizon_seconds": 12716.581,
+      "sgp4_status": "ok",
+      "sgp4_reason_code": "",
+      "ekf_status": "ok",
+      "ekf_reset": false,
+      "direct_position_error_norm_m": 19.849315338509154,
+      "position_error_norm_m": 83.09679319677487
+    }
+  ],
+  "tests_passed": 117,
+  "short_scenarios": 39,
+  "short_pairs": 46,
+  "runs": [
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\diagnostics\\rank_regression\\continuous\\validation_10\\full_70x70\\debug_ids_70643fde463a",
+      "pairs": 2,
+      "sgp4_ok": 1,
+      "ekf_ok": 2
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\diagnostics\\rank_regression\\resume\\validation_10\\full_70x70\\debug_ids_70643fde463a",
+      "pairs": 2,
+      "sgp4_ok": 1,
+      "ekf_ok": 2
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\demo\\validation_10\\full_70x70\\debug_from_1_count_2",
+      "pairs": 2,
+      "sgp4_ok": 2,
+      "ekf_ok": 2
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\ablation_full_70x70\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\full_70x70\\debug_from_1_count_3",
+      "pairs": 3,
+      "sgp4_ok": 3,
+      "ekf_ok": 3
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\full_70x70\\debug_ids_2f8d075be193",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\full_70x70\\debug_ids_f16bf6d911aa",
+      "pairs": 2,
+      "sgp4_ok": 0,
+      "ekf_ok": 2
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_10x10\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_20x20\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_2x2\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_50x50\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_5x5\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_60x60\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\gravity_70x70\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_drag\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_earth_radiation\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_moon\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_ocean_tides\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_relativity\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_solid_tides\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_srp\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_10\\without_sun\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\ablation_full_70x70\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\full_70x70\\debug_from_1_count_3",
+      "pairs": 3,
+      "sgp4_ok": 3,
+      "ekf_ok": 3
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\full_70x70\\debug_ids_991c0d7818d9",
+      "pairs": 2,
+      "sgp4_ok": 0,
+      "ekf_ok": 2
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\full_70x70\\debug_ids_e472e05e1c39",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_10x10\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_20x20\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_2x2\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_50x50\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_5x5\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_60x60\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\gravity_70x70\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_drag\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_earth_radiation\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_moon\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_ocean_tides\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_relativity\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_solid_tides\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_srp\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\validation_100\\without_sun\\debug_from_1_count_1",
+      "pairs": 1,
+      "sgp4_ok": 0,
+      "ekf_ok": 1
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\validation_10\\full_70x70\\debug_from_2273_count_2",
+      "pairs": 2,
+      "sgp4_ok": 1,
+      "ekf_ok": 2
+    }
+  ],
+  "executed_notebooks": [
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\short_check\\orekit_vcm_10_demo.executed.ipynb",
+      "sha256": "755dec06614dedba4674164b1ea17492f59605d17f1646277c7582d93a7cd7e5"
+    },
+    {
+      "path": "C:\\Users\\Gavriil\\VS_projects\\space_modeling\\results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm_rank\\diagnostics\\orekit_vcm_10_results.executed.ipynb",
+      "sha256": "93b58177f418b19ea59b8d9fa0f515ecff66b7b260042c8f74d5b3bfce67383c"
+    }
+  ],
+  "protected_immutable_hashes_verified": true,
+  "active_prior_100_checkpoint_changes": [
+    {
+      "path": "results\\orekit_vcm\\orekit_ekf_v2_bstar_sqrt_segments_lm\\validation_100\\full_70x70\\checkpoint.json",
+      "before_sha256": "d71be1b038af91e9cbbbc1f085625ac5bfb1be9ca4304fc44b8b0645100c61cb",
+      "observed_sha256": "0be48e1fd0091b36b74726d9d1849dc5d4db4851fc8c36f8a6b3e1b503ef9ebb"
+    }
+  ],
+  "full_series_started_by_agent": false,
+  "numerical_rank_reference": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html"
+}

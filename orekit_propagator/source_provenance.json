@@ -1,0 +1,17 @@
+{
+  "description": "Verifiable sources used to build an independent state-only package; no runtime imports",
+  "files": {
+    "propagator/orekit_baseline.py": "5bc2c5a802887fb52b830c251e5195ffe5a3593554669701e72a739c785aaf9a",
+    "propagator/constants.py": "c02ab106a5b3ec2991d35fe1cbce54da3b47a4f6f375fa2375ccd5250dc0760c",
+    "orekit_vcm/dsgp4_backend.py": "f9bbbea8e09cfced53e799a289dc66a6038e4ca91b80786539f00c3bb0786888",
+    "orekit_vcm/bstar.py": "9cd8a1264b22197f89f2d35e48b1290e96e46c5d05564fbb89dc00fb54e07d12",
+    "orekit_vcm/data.py": "a3192c12687e4f71dcf6cf487cd91d0b2e913dec8de5e866b816137a72e8ce30",
+    "standalone_propagator/propagator/spacecraft.py": "463d2cb86a9725da62d24ddffff2604f65ec1e885b96b0aaa87859dea8e51c79",
+    "notebooks/7_propagator_force_ablation_study.ipynb": "f466b27564a77fd819d47d9278ddc43a66e2fd3be3e25759954e216888a9424e"
+  },
+  "formulae": {
+    "exponential_atmosphere": "rho=1.225*exp(-h/8500) kg/m3; h geodetic metres in Orekit",
+    "SGP4_fit": "ESA dSGP4 gradient_based_optimization; local LM/autodiff method retained"
+  },
+  "data": "Exact copied local VCM/Bstar/Orekit data; input manifests retained"
+}

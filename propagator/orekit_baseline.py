@@ -20,6 +20,7 @@ from .propagation import normalize_output_times, output_times
 
 
 WGS84_FLATTENING = 1.0 / 298.257223563
+KNOCKE_ANGULAR_RESOLUTION_RAD = float(np.deg2rad(15.0))
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OREKIT_DATA_PATH = PROJECT_ROOT / "data" / "cache" / "orekit-data-unpacked" / "orekit-data-main"
 DEFAULT_EGM2008_FILE = PROJECT_ROOT / "data" / "cache" / "egm2008.gfc"
@@ -42,7 +43,11 @@ def _ensure_orekit_vm() -> None:
 
     import orekit_jpype as orekit
 
-    orekit.initVM()
+    # Explicit bundled JVM path prevents JAVA_HOME/system Java from silently
+    # changing the runtime of reproducible Orekit experiments.
+    import jdk4py
+    vm_library = Path(jdk4py.JAVA_HOME) / ("bin/server/jvm.dll" if os.name == "nt" else "lib/server/libjvm.so")
+    orekit.initVM(jvmpath=str(vm_library))
 
 
 def _absolute_date_from_unix(epoch_seconds: float):
@@ -123,7 +128,11 @@ class OrekitSpacecraft:
     min_step_seconds: float = 1.0
     max_step_seconds: float = 300.0
     position_tolerance_m: float = 1.0
+    inertial_frame: str = "GCRF"
+    vcm_space_weather: tuple[float, float, float] | None = None
     capability_warnings: list[str] = field(default_factory=list)
+    active_force_models: list[str] = field(default_factory=list)
+    _space_weather_proxy: object | None = field(default=None, init=False, repr=False)
 
     def _configure_data(self) -> bool:
         """Подключить локальные данные Orekit и вернуть признак успеха."""
@@ -171,18 +180,19 @@ class OrekitSpacecraft:
 
     def _add_force_models(self, propagator, body_frame, earth_shape) -> None:
         """Добавить выбранные модели сил Orekit."""
-        from jpype import JArray
+        from jpype import JArray, JDouble, JProxy
         from org.orekit.bodies import CelestialBodyFactory
         from org.orekit.forces.drag import DragForce, IsotropicDrag
-        from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, SolidTides, ThirdBodyAttraction
+        from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, OceanTides, Relativity, SolidTides, ThirdBodyAttraction
         from org.orekit.forces.gravity.potential import GravityFieldFactory, TideSystem
         from org.orekit.forces.radiation import (
             IsotropicRadiationSingleCoefficient,
             KnockeRediffusedForceModel,
             SolarRadiationPressure,
         )
-        from org.orekit.models.earth.atmosphere import NRLMSISE00, SimpleExponentialAtmosphere
+        from org.orekit.models.earth.atmosphere import NRLMSISE00, NRLMSISE00InputParameters, SimpleExponentialAtmosphere
         from org.orekit.models.earth.atmosphere.data import CssiSpaceWeatherData
+        from org.orekit.time import AbsoluteDate
         from org.orekit.time import TimeScalesFactory
         from org.orekit.utils import IERSConventions
 
@@ -222,8 +232,26 @@ class OrekitSpacecraft:
                 if self.forces.density_model == "nrlmsise00":
                     if sun is None:
                         raise RuntimeError("Sun ephemerides are required for NRLMSISE-00.")
-                    space_weather = CssiSpaceWeatherData("SpaceWeather-All-v1.2.txt")
+                    if self.vcm_space_weather is None:
+                        space_weather = CssiSpaceWeatherData("SpaceWeather-All-v1.2.txt")
+                    else:
+                        f10, average_f10, average_ap = self.vcm_space_weather
+                        if not (np.isfinite(f10) and f10 > 0 and np.isfinite(average_f10) and average_f10 > 0
+                                and np.isfinite(average_ap) and 0 <= average_ap <= 400):
+                            raise ValueError("VCM F10/F10A must be positive; Ap must be finite in [0,400].")
+                        self._space_weather_proxy = JProxy(NRLMSISE00InputParameters, dict={
+                            "getMinDate": lambda: AbsoluteDate.PAST_INFINITY,
+                            "getMaxDate": lambda: AbsoluteDate.FUTURE_INFINITY,
+                            "getDailyFlux": lambda date: float(f10),
+                            "getAverageFlux": lambda date: float(average_f10),
+                            "getAp": lambda date: JArray(JDouble)([float(average_ap), 0., 0., 0., 0., 0., 0.]),
+                        })
+                        space_weather = self._space_weather_proxy
                     atmosphere = NRLMSISE00(space_weather, sun, earth_shape)
+                    if self.vcm_space_weather is not None:
+                        # Switch 9=1 uses daily Ap (element 0); -1 would require
+                        # a measured three-hour history, absent from VCM.
+                        atmosphere = atmosphere.withSwitch(9, 1)
                 else:
                     atmosphere = SimpleExponentialAtmosphere(earth_shape, 1.225, 0.0, 8500.0)
                 drag = IsotropicDrag(
@@ -251,7 +279,7 @@ class OrekitSpacecraft:
                 if sun is None:
                     raise RuntimeError("Sun ephemerides are required for the Knocke rediffused model.")
                 propagator.addForceModel(
-                    KnockeRediffusedForceModel(sun, radiation, float(R_EARTH), float(WGS84_FLATTENING))
+                    KnockeRediffusedForceModel(sun, radiation, float(R_EARTH), KNOCKE_ANGULAR_RESOLUTION_RAD)
                 )
             except Exception as exc:
                 self.capability_warnings.append(f"Earth radiation was not enabled in Orekit: {exc}")
@@ -277,6 +305,29 @@ class OrekitSpacecraft:
             except Exception as exc:
                 self.capability_warnings.append(f"Solid tides were not enabled in Orekit: {exc}")
 
+        if self.forces.ocean_tides:
+            try:
+                ut1 = TimeScalesFactory.getUT1(IERSConventions.IERS_2010, True)
+                propagator.addForceModel(
+                    OceanTides(
+                        body_frame,
+                        float(R_EARTH),
+                        float(MU_EARTH),
+                        6,
+                        6,
+                        IERSConventions.IERS_2010,
+                        ut1,
+                    )
+                )
+            except Exception as exc:
+                self.capability_warnings.append(f"Ocean tides were not enabled in Orekit: {exc}")
+
+        if self.forces.relativity:
+            try:
+                propagator.addForceModel(Relativity(float(MU_EARTH)))
+            except Exception as exc:
+                self.capability_warnings.append(f"Relativity was not enabled in Orekit: {exc}")
+
     def propagate(
         self,
         initial_state: np.ndarray,
@@ -285,7 +336,8 @@ class OrekitSpacecraft:
         duration_seconds: float,
         step_seconds: float = 60.0,
         output_times_seconds: np.ndarray | None = None,
-    ) -> tuple[np.ndarray, np.ndarray]:
+        with_transition: bool = False,
+    ) -> tuple[np.ndarray, np.ndarray] | tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Распространить орбиту Orekit baseline и вернуть времена [с] и состояния SI."""
         _ensure_orekit_vm()
         self.capability_warnings.clear()
@@ -308,7 +360,12 @@ class OrekitSpacecraft:
             else output_times(float(duration_seconds), float(step_seconds))
         )
 
-        frame = FramesFactory.getGCRF()
+        if self.inertial_frame == "EME2000":
+            frame = FramesFactory.getEME2000()
+        elif self.inertial_frame == "GCRF":
+            frame = FramesFactory.getGCRF()
+        else:
+            raise ValueError(f"Unsupported Orekit inertial frame: {self.inertial_frame}")
         body_frame = FramesFactory.getITRF(IERSConventions.IERS_2010, True)
         earth_shape = OneAxisEllipsoid(float(R_EARTH), float(WGS84_FLATTENING), body_frame)
         date0 = _absolute_date_from_unix(epoch_seconds)
@@ -329,6 +386,25 @@ class OrekitSpacecraft:
         propagator.setInitialState(SpacecraftState(orbit0, float(self.parameters.mass_kg)))
         propagator.setOrbitType(orbit0.getType())
         self._add_force_models(propagator, body_frame, earth_shape)
+        self.active_force_models = [str(model.getClass().getSimpleName()) for model in propagator.getAllForceModels()]
+
+        if with_transition:
+            if len(times) != 2 or not np.isclose(times[0], 0.0):
+                raise ValueError("Transition output requires times [0, duration].")
+            harvester = propagator.setupMatricesComputation("vcm_stm", None, None)
+            final_state = propagator.propagate(date0.shiftedBy(float(times[-1])))
+            pv = final_state.getPVCoordinates(frame)
+            position = pv.getPosition()
+            velocity = pv.getVelocity()
+            states = np.array([
+                state0,
+                [position.getX(), position.getY(), position.getZ(),
+                 velocity.getX(), velocity.getY(), velocity.getZ()],
+            ], dtype=float)
+            transition = np.asarray(harvester.getStateTransitionMatrix(final_state).getData(), dtype=float)
+            if transition.shape != (6, 6) or not np.all(np.isfinite(transition)):
+                raise RuntimeError("Orekit returned an invalid 6x6 state transition matrix.")
+            return times, states, transition
 
         generator = propagator.getEphemerisGenerator()
         final_date = date0.shiftedBy(float(times[-1]))
