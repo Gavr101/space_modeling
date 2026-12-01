@@ -1,8 +1,11 @@
-"""Мгновенные ускорения выключаемых возмущений в начальных VCM."""
+"""Мгновенные ускорения моделей сил в начальных VCM."""
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 
 from .data import STATE_COLUMNS
+from .gravity_ablation import gravity_scenarios
 from .orekit import OrekitSpacecraft
 from .plotting import COLORS, STYLE
 from .runtime import absolute_date, configure_data, get_frame
@@ -39,12 +42,13 @@ class _ForceModels(list):
         return self
 
 
-def initial_force_accelerations(paths, starts: pd.DataFrame, sample: str) -> pd.DataFrame:
+def initial_force_accelerations(paths, starts: pd.DataFrame, sample: str, *, scenarios=()) -> pd.DataFrame:
     """Нормы ускорений Orekit в м/с². Каждое начальное состояние имеет один вес."""
     configure_data(paths)
     from org.hipparchus.geometry.euclidean.threed import Vector3D
     from org.orekit.bodies import OneAxisEllipsoid
-    from org.orekit.forces.gravity import NewtonianAttraction
+    from org.orekit.forces.gravity import HolmesFeatherstoneAttractionModel, NewtonianAttraction
+    from org.orekit.forces.gravity.potential import GravityFieldFactory
     from org.orekit.frames import FramesFactory
     from org.orekit.orbits import CartesianOrbit
     from org.orekit.propagation import SpacecraftState
@@ -54,8 +58,14 @@ def initial_force_accelerations(paths, starts: pd.DataFrame, sample: str) -> pd.
                'srp_coefficient_m2_kg', 'f10', 'average_f10', 'average_ap', *STATE_COLUMNS]
     obs = pd.read_parquet(paths.vcm / f'validation_{sample}_observations.parquet', columns=columns)
     obs = obs.set_index('observation_id').loc[starts.start_id]
+    gravity = {name: forces for name, forces in {'full': ForceSettings(), **gravity_scenarios()}.items()
+               if name in scenarios}
+    include_exponential = 'exponential_atmosphere' in scenarios
+    keys = ['central_gravity', *FORCE_LABELS, *gravity]
+    if include_exponential:
+        keys.append('exponential_atmosphere')
     if obs.empty:
-        return pd.DataFrame(columns=['norad_id', 'altitude_km', *FORCE_LABELS], index=obs.index)
+        return pd.DataFrame(columns=['norad_id', 'altitude_km', *keys], index=obs.index)
 
     inertial = get_frame('EME2000')
     body = FramesFactory.getITRF(IERSConventions.IERS_2010, True)
@@ -76,33 +86,41 @@ def initial_force_accelerations(paths, starts: pd.DataFrame, sample: str) -> pd.
             models[_MODEL_SCENARIOS[key]] = model
     if set(models) != set(FORCE_LABELS) - {'no_drag'}:
         raise RuntimeError('Unexpected Orekit perturbation models')
+    models['central_gravity'] = built[0]
+    for name, forces in gravity.items():
+        provider = GravityFieldFactory.getNormalizedProvider(forces.gravity_degree, forces.gravity_order)
+        models[name] = HolmesFeatherstoneAttractionModel(body, provider)
     drag_only = ForceSettings(third_body_sun=False, third_body_moon=False,
                               solar_radiation_pressure=False, earth_radiation_model=False,
                               tide_model=False, ocean_tides=False, relativity=False)
     states = obs[list(STATE_COLUMNS)].to_numpy(float) * 1000
     altitude = (np.linalg.norm(states[:, :3], axis=1) - R_EARTH) / 1000
-    values = np.empty((len(obs), len(FORCE_LABELS)))
+    drag_settings = {'no_drag': drag_only}
+    if include_exponential:
+        drag_settings['exponential_atmosphere'] = replace(drag_only, density_model='exp')
+    values = np.empty((len(obs), len(keys)))
     for i, (row, pv) in enumerate(zip(obs.itertuples(), states)):
         date = absolute_date(row.epoch_utc.timestamp())
         orbit = CartesianOrbit(PVCoordinates(Vector3D(*pv[:3]), Vector3D(*pv[3:])),
                                inertial, date, MU_EARTH)
         state = SpacecraftState(orbit, 1.)
-        drag = OrekitSpacecraft(
-            paths=paths, forces=drag_only,
-            parameters=SpacecraftParameters(drag_coefficient=row.ballistic_coefficient_m2_kg),
-            space_weather=SpaceWeather(row.f10, row.average_f10, row.average_ap))
-        built_drag = _ForceModels([NewtonianAttraction(MU_EARTH)])
-        drag._add_force_models(built_drag, body, earth)
-        drag._verify_forces(built_drag)
-        models['no_drag'] = next(model for model in built_drag
-                                if str(model.getClass().getSimpleName()) == 'DragForce')
-        for j, key in enumerate(FORCE_LABELS):
+        for key, forces in drag_settings.items():
+            drag = OrekitSpacecraft(
+                paths=paths, forces=forces,
+                parameters=SpacecraftParameters(drag_coefficient=row.ballistic_coefficient_m2_kg),
+                space_weather=SpaceWeather(row.f10, row.average_f10, row.average_ap))
+            built_drag = _ForceModels([NewtonianAttraction(MU_EARTH)])
+            drag._add_force_models(built_drag, body, earth)
+            drag._verify_forces(built_drag)
+            models[key] = next(model for model in built_drag
+                               if str(model.getClass().getSimpleName()) == 'DragForce')
+        for j, key in enumerate(keys):
             model = models[key]
             norm = model.acceleration(state, model.getParameters(date)).getNorm()
             values[i, j] = norm * row.srp_coefficient_m2_kg if key in _RADIATION_SCENARIOS else norm
     if not np.isfinite(values).all():
         raise FloatingPointError('Nonfinite perturbation acceleration')
-    return pd.DataFrame(values, columns=FORCE_LABELS, index=obs.index).assign(
+    return pd.DataFrame(values, columns=keys, index=obs.index).assign(
         norad_id=obs.norad_id, altitude_km=altitude)
 
 

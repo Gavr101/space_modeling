@@ -294,3 +294,163 @@ def test_tradeoff_groups_repeat_full_and_keep_only_their_ablation_series():
         'force_models': ['full', 'no_drag', 'exponential_atmosphere'],
         'gravity': ['full', 'gravity_50x50'],
     }
+
+
+def test_notebook_tradeoff_keeps_one_time_per_arc_and_assigns_24h_once():
+    from orbit_propagators.notebook_plots import NORM_METRICS, tradeoff_statistics
+
+    pairs = pd.DataFrame({'horizon_s': 3600 * np.array([1., 2., 6., 8., 12., 24., 25., 72.])})
+    errors = pd.DataFrame({metric: np.arange(8, dtype=float) for metric in NORM_METRICS})
+    times = pd.DataFrame({'start_id': ['a', 'a', 'b', 'b', 'a', 'b', 'a', 'b'],
+                          'elapsed_seconds': [10, 10, 30, 30, 10, 30, 10, 30]})
+    stats = [(panel, elapsed, error, arcs, count)
+             for panel, _, metric, elapsed, error, arcs, count in
+             tradeoff_statistics(pairs, {'full': errors}, {'full': times})
+             if metric == NORM_METRICS[0]]
+    assert [(panel, arcs, count) for panel, _, _, arcs, count in stats] == [(0, 2, 3), (1, 2, 2), (2, 2, 2)]
+    np.testing.assert_array_equal([row[1] for row in stats], [[15, 20, 25]] * 3)
+    np.testing.assert_array_equal([row[2][1] for row in stats], [1, 4.5, 6.5])
+
+
+def test_notebook_height_band_draws_no_polygons_between_supported_windows():
+    from orbit_propagators.notebook_plots import FigurePair, height_quantiles
+
+    height, quartiles = height_quantiles([0, 10, 1000, 1010], [1., 3., 11., 13.], minimum=2, width=100)
+    gap = (height > 100) & (height < 900)
+    assert np.isnan(quartiles[:, gap]).all()
+    np.testing.assert_array_equal(quartiles[:, [0, -1]], [[1.5, 11.5], [2, 12], [2.5, 12.5]])
+    figures = FigurePair([('', 'Ошибка', 'Высота')], ('', ''), columns=1)
+    figures.band(0, height, quartiles, 'Модель', '#0072B2', horizontal=True)
+    static, interactive = figures.figures()
+    assert len(static.axes[0].collections[0].get_paths()) == 2
+    assert list(interactive.data[0].x).count(None) == 2
+    plt.close(static)
+
+
+def test_notebook_horizon_and_paired_errors_match_scales_and_layers():
+    from orbit_propagators.notebook_plots import (
+        NOTEBOOK_WIDTH_PX, NORM_METRICS, PAIRED_POINT_LIMIT, paired_quantiles, plot_horizon, plot_paired,
+    )
+
+    size = 1000
+    altitude = np.roll(np.geomspace(400., 40000., size), 351)
+    pairs = pd.DataFrame({'horizon_s': 3600 * np.linspace(1., 72., size), 'altitude_km': altitude})
+    x = np.geomspace(.01, 100., size)
+    y = np.square(x)
+    y[0] = 0.
+    models = {
+        'Orekit': pd.DataFrame(dict.fromkeys(NORM_METRICS, x)),
+        'dSGP4': pd.DataFrame(dict.fromkeys(NORM_METRICS, y)),
+    }
+
+    static, interactive = plot_horizon('', pairs, models)
+    try:
+        assert all(ax.get_xscale() == 'linear' and ax.get_yscale() == 'log' for ax in static.axes)
+        assert interactive.layout.xaxis.type in (None, 'linear')
+        assert interactive.layout.yaxis.type == interactive.layout.yaxis2.type == 'log'
+        assert all(trace.mode == 'lines' for trace in interactive.data)
+        assert all(not isinstance(collection, PathCollection)
+                   for ax in static.axes for collection in ax.collections)
+        width, height = static.get_size_inches()
+        assert interactive.layout.height == round(NOTEBOOK_WIDTH_PX * height / width)
+    finally:
+        plt.close(static)
+    static, interactive = plot_paired(pairs, models, {})
+    try:
+        assert static.axes[0].get_yscale() == interactive.layout.yaxis.type == 'log'
+        assert 'Orekit' in static.axes[0].get_xlabel() and 'dSGP4' in static.axes[0].get_ylabel()
+        assert 'Orekit' in interactive.layout.xaxis.title.text
+        assert 'dSGP4' in interactive.layout.yaxis.title.text
+        _, dots, band, median = interactive.data[:4]
+        assert dots.type == 'scatter' and dots.mode == 'markers'
+        assert 0 < len(dots.x) <= PAIRED_POINT_LIMIT
+        assert np.all(np.asarray(dots.y) > 0)
+        assert interactive.layout.coloraxis.colorbar.title.text == static.axes[-1].get_ylabel() == 'Высота, км'
+        selected = np.searchsorted(x, dots.x)
+        np.testing.assert_array_equal(dots.customdata[:, 0], altitude[selected])
+        np.testing.assert_allclose(dots.marker.color, np.log10(altitude[selected] / 400.) / 2)
+        np.testing.assert_array_equal(static.axes[0].collections[0].get_array(), altitude[y > 0])
+        assert dots.zorder < band.zorder < median.zorder
+        assert static.axes[0].collections[0].get_zorder() < static.axes[0].collections[1].get_zorder()
+        assert static.axes[0].collections[1].get_zorder() < static.axes[0].lines[-1].get_zorder()
+        centers, quartiles = paired_quantiles(x, y)
+        np.testing.assert_array_equal(median.x, centers)
+        np.testing.assert_array_equal(median.y, quartiles[1])
+    finally:
+        plt.close(static)
+
+
+def test_notebook_height_draws_all_static_pairs_and_limits_interactive_points():
+    from orbit_propagators.notebook_plots import (
+        DETAIL_PLOTLY_AXES_PX, HEIGHT_POINT_LIMIT, NORM_METRICS, plot_height,
+    )
+
+    size = 800
+    altitude = np.linspace(400., 800., size)
+    pairs = pd.DataFrame({'horizon_s': 3600 * np.repeat([2., 12., 48.], size),
+                          'altitude_km': np.tile(altitude, 3)})
+    models = {name: pd.DataFrame(dict.fromkeys(NORM_METRICS, pairs.altitude_km * factor))
+              for name, factor in [('Orekit', .1), ('dSGP4', 1.)]}
+    for static, interactive in plot_height('', pairs, models, 'arc_mean'):
+        try:
+            for ax in static.axes[:3]:
+                clouds = [artist for artist in ax.collections if isinstance(artist, PathCollection)]
+                assert len(clouds) == 2
+                for cloud in clouds:
+                    np.testing.assert_array_equal(cloud.get_array(), altitude)
+                    np.testing.assert_array_equal(cloud.get_offsets()[:, 1], altitude)
+            for axis in ('y', 'y2', 'y3'):
+                traces = [t for t in interactive.data if t.yaxis == axis and t.mode == 'markers']
+                assert sum(len(t.x) for t in traces) == HEIGHT_POINT_LIMIT
+                for trace in traces:
+                    expected = np.log(np.asarray(trace.y) / 400.) / np.log(800. / 400.)
+                    np.testing.assert_allclose(trace.marker.color, expected)
+            layout = interactive.layout
+            assert layout.height - layout.margin.t - layout.margin.b >= DETAIL_PLOTLY_AXES_PX
+        finally:
+            plt.close(static)
+
+
+def test_force_ablation_compares_matched_pairs_and_weights_each_start_once():
+    from orbit_propagators.notebook_plots import force_ablation_statistics, plot_force_ablation
+
+    starts = np.r_[np.arange(24), np.zeros(36, dtype=int), np.arange(12, 24)]
+    hours = np.repeat([2., 24.], [60, 12])
+    pairs = pd.DataFrame({'initial_observation_id': starts, 'horizon_s': hours * 3600.})
+    change = np.where(starts == 0, 100., np.where(starts < 12, -3., hours / 2))
+    models = {'no_srp': pd.DataFrame({'position_error_m': 10. + change}).iloc[::-1],
+              'full': pd.DataFrame({'position_error_m': np.repeat(10., len(starts))})}
+    accelerations = pd.DataFrame({'no_srp': np.repeat([0., 1e-6], 12)})
+    centers, summary = force_ablation_statistics(pairs, models, accelerations.no_srp)
+    np.testing.assert_array_equal(centers, [0., 1e-6])
+    assert summary.starts.tolist() == [12, 12, 12]
+    np.testing.assert_array_equal(summary[['window', 'median']], [[0, -3], [0, 1], [1, 12]])
+    static, interactive = plot_force_ablation(accelerations, [(pairs, models)])
+    try:
+        assert interactive.layout.shapes[0].y0 == 0.
+        assert interactive.layout.xaxis.ticktext[0] == '0'
+        np.testing.assert_array_equal(interactive.data[0].customdata[:, 0], [-3., 1.])
+    finally:
+        plt.close(static)
+
+
+def test_full_orekit_force_height_chart_shares_axes_for_all_accelerations():
+    from orbit_propagators.force_analysis import FORCE_LABELS
+    from orbit_propagators.notebook_plots import plot_force_height
+
+    forces = {'central_gravity': 8., 'full': .01, **dict.fromkeys(FORCE_LABELS, 1e-6)}
+    accelerations = pd.DataFrame(forces, index=range(16)).assign(altitude_km=np.linspace(400, 800, 16))
+    figures = list(plot_force_height(accelerations))
+    try:
+        static, interactive = figures[0]
+        assert len(static.axes) == 1
+        assert len(static.axes[0].lines) == len(forces)
+        lines = [trace for trace in interactive.data if trace.showlegend]
+        assert len(lines) == len(forces)
+        assert {trace.xaxis for trace in lines} == {'x'}
+        assert {trace.yaxis for trace in lines} == {'y'}
+        np.testing.assert_allclose(lines[0].customdata[:, 1], 8.)
+        np.testing.assert_allclose(lines[1].customdata[:, 1], .01)
+    finally:
+        for static, _ in figures:
+            plt.close(static)

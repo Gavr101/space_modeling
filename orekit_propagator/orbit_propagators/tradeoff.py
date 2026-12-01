@@ -131,9 +131,8 @@ def rolling_tradeoff(frame, edges, *, window_octaves=1., minimum_pairs=25):
     ], ignore_index=True)
 
 
-def load_tradeoff(cfg: dict, root: Path, study: str, sample: str, *,
-                  window_octaves=1., minimum_pairs=25):
-    """Сводка из сохранённых прогнозов и диагностик по стартам."""
+def load_timed_frames(cfg: dict, root: Path, study: str, sample: str):
+    """Проверенные прогнозы с измеренным временем запуска."""
     folder = root / f'validation_{sample}'
     if study == 'comparison':
         specs = {'Orekit': folder / 'orekit' / 'full', 'dSGP4': folder / 'dsgp4' / DSGP4_SCENARIO}
@@ -158,11 +157,18 @@ def load_tradeoff(cfg: dict, root: Path, study: str, sample: str, *,
         timed = frame.loc[np.isfinite(frame.elapsed_seconds) & frame.elapsed_seconds.gt(0)]
         if not timed.empty:
             frames[model] = timed
+    return frames, incomplete, planned.index, specs
+
+
+def load_tradeoff(cfg: dict, root: Path, study: str, sample: str, *,
+                  window_octaves=1., minimum_pairs=25):
+    """Сводка из сохранённых прогнозов и диагностик по стартам."""
+    frames, incomplete, planned_ids, specs = load_timed_frames(cfg, root, study, sample)
 
     # Mature ablations share a fixed cohort. Live runs use the available subset
     # of that cohort so they don't change the already completed curves.
     cohort = [model for model in frames if study == 'comparison' or model not in incomplete] or list(frames)
-    common = planned.index
+    common = planned_ids
     for model in cohort:
         common = common.intersection(frames[model].index, sort=False)
     binned, rolling = [], []

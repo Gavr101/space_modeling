@@ -63,24 +63,15 @@
 
 | Выборка | Сравнение | Абляция |
 |---|---|---|
-| 10 КА | [comparison_ru.ipynb](notebooks/comparison_ru.ipynb) | [ablation_ru.ipynb](notebooks/ablation_ru.ipynb) |
+| 10 КА | [comparison_ru.ipynb](notebooks/validation_10/comparison_ru.ipynb) | [ablation_ru.ipynb](notebooks/validation_10/ablation_ru.ipynb) |
 | 100 КА | [comparison_ru.ipynb](notebooks/validation_100/comparison_ru.ipynb) | [ablation_ru.ipynb](notebooks/validation_100/ablation_ru.ipynb) |
 
-Файлы в корне `notebooks/` — автоматически создаваемые копии ноутбуков
-`notebooks/validation_10/`. Общий шаблон лежит в `orbit_propagators/notebooks.py`.
-Ячейка со статусом читает сохранённую сводку. Задайте в ней
-`REBUILD_REPORT = True`, чтобы повторно прочитать части прогнозов и выгрузить
-графики отчёта в PNG, PDF и SVG. Эту операцию также выполняет команда `report`.
-
-- **По высоте.** На оси X — диапазоны высоты. Горизонты идут вниз по левому
-  столбцу, затем вниз по правому. Режим высоты и окна горизонта задаются в ячейке
-  через `ALTITUDE_MODE` и `ALTITUDE_HORIZON_WINDOWS_HOURS`.
-- **По исходным горизонтам.** У обеих моделей общие оси для каждой метрики:
-  $\lVert\Delta r\rVert$, $\lVert\Delta v\rVert$ и знаковые компоненты RTN.
-  Линии показывают скользящую медиану, полосы — P25–P75.
-- **Парные наборы абляции.** Каждый сценарий сопоставляется с `full` на их общих
-  успешных парах. `ABLATION_SCENARIOS` позволяет выбрать один или несколько сценариев.
-  Наборы по сохранённым частям текущего расчёта помечены как промежуточные.
+Общий шаблон в `orbit_propagators/notebooks.py` строит графики ошибок по горизонту,
+парные сравнения, зависимости от высоты и графики времени расчёта. Каждый рисунок
+представлен в Matplotlib и Plotly. Режим высоты задаётся через `ALTITUDE_MODE`.
+Сравнения используют только общие успешные пары VCM доступных моделей.
+В приложениях к абляциям также показаны модули ускорений по высоте и изменение
+ошибки положения при отдельных отключениях сил.
 
 ### Где лежат файлы
 

@@ -205,20 +205,13 @@ def test_notebooks_are_separate_for_both_samples(tmp_path, monkeypatch):
         assert namespace['PROJECT'] == tmp_path
         assert namespace['report'] == report_directory(tmp_path / 'results/study',
                                                        notebook.metadata.orbit_study.study, sample)
-        expected=['radial_error_m','along_track_error_m','cross_track_error_m','speed_difference_m_s',
-                  'abs_radial_error_m','abs_along_track_error_m','abs_cross_track_error_m',
-                  'position_error_m','velocity_error_m_s']
-        figures=path.parent/'order_check'
-        figures.mkdir(exist_ok=True)
-        for metric in reversed(expected):
-            (figures/f'{metric}.png').touch()
-        displayed=[]
-        namespace['display']=displayed.append
-        namespace['Image']=lambda filename: ('image',Path(filename).stem)
-        namespace['Markdown']=lambda text: ('text',text)
-        namespace['show_metric_figures'](figures)
-        assert [name for kind,name in displayed if kind=='image']==expected
-        assert 'sorted((report' not in '\n'.join(cell.source for cell in notebook.cells)
+        headings = [cell.source.splitlines()[0] for cell in notebook.cells if cell.cell_type == 'markdown']
+        assert [heading[:5] for heading in headings[1:5]] == ['## 1.', '## 2.', '## 3.', '## 4.']
+        assert headings[5] == '## Приложение'
+        sources = '\n'.join(cell.source for cell in notebook.cells)
+        assert 'static.savefig' in sources and "renderer='plotly_mimetype'" in sources
+        assert 'show_metric_figures' not in sources
+        assert ('plot_force_height' in sources) == (notebook.metadata.orbit_study.study == 'ablation')
 
         report = namespace['report']
         selection = namespace['root'] / 'plans' / f'validation_{sample}' / 'selection.json'
@@ -229,15 +222,26 @@ def test_notebooks_are_separate_for_both_samples(tmp_path, monkeypatch):
         (report / 'analysis_manifest.json').write_text(
             '{"status": "complete", "matched_pairs": 4}', encoding='utf-8')
         namespace['build_reports'] = lambda *a, **k: pytest.fail('A saved report should be read directly')
+        namespace['load_forecast_groups'] = lambda *a: ([], [], [])
         exec(notebook.cells[2].source, namespace)
         assert namespace['coverage'].model.tolist() == ['full']
         assert namespace['status']['matched_pairs'] == 4
-    for study in ('comparison', 'ablation'):
-        linked = nbformat.read(tmp_path / 'notebooks' / f'{study}_ru.ipynb', as_version=4)
-        scoped = nbformat.read(tmp_path / 'notebooks/validation_10' / f'{study}_ru.ipynb', as_version=4)
-        assert linked == scoped
-        assert linked.metadata.orbit_study.sample == '10'
-        assert 'check_root' not in '\n'.join(cell.source for cell in linked.cells)
+    assert not list((tmp_path / 'notebooks').glob('*.ipynb'))
+
+
+def test_force_ablation_cell_refreshes_an_already_imported_module(monkeypatch, capsys):
+    from orbit_propagators import notebook_plots, notebooks
+
+    last_cell = notebooks._notebook_cells('ablation', '10', 'experiment.json')[-1]
+    monkeypatch.delattr(notebook_plots, 'plot_force_ablation')
+    with pytest.raises(ImportError):
+        exec('from orbit_propagators.notebook_plots import plot_force_ablation', {})
+    namespace = {'accelerations': pd.DataFrame(), 'matches': []}
+    exec(last_cell.source, namespace)
+
+    assert callable(notebook_plots.plot_force_ablation)
+    assert namespace['force_ablation'] is None
+    assert capsys.readouterr().out
 
 
 @pytest.mark.parametrize('command', ['all', 'comparison', 'ablation'])

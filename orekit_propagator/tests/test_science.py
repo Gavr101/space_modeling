@@ -70,7 +70,9 @@ def test_force_analysis_matches_full_orekit_with_each_vcm_coefficients(sample):
     paths = DataPaths()
     obs, starts, _, _ = sample
     selected = starts.iloc[[0, 4, 456, 890, 1150]]
-    table = initial_force_accelerations(paths, selected, '10')
+    table = initial_force_accelerations(paths, selected, '10', scenarios=('full',))
+    model_keys = {**_MODEL_SCENARIOS, 'NewtonianAttraction': 'central_gravity',
+                  'HolmesFeatherstoneAttractionModel': 'full'}
     from org.hipparchus.geometry.euclidean.threed import Vector3D
     from org.orekit.bodies import OneAxisEllipsoid
     from org.orekit.forces.gravity import NewtonianAttraction
@@ -97,10 +99,9 @@ def test_force_analysis_matches_full_orekit_with_each_vcm_coefficients(sample):
         baseline._verify_forces(built)
         for model in built:
             label = str(model.getClass().getSimpleName())
-            key = _MODEL_SCENARIOS.get(str(model.getBodyName()) if label == 'ThirdBodyAttraction' else label)
-            if key:
-                expected = model.acceleration(state, model.getParameters(date)).getNorm()
-                np.testing.assert_allclose(table.loc[oid, key], expected, rtol=1e-12, atol=0)
+            key = model_keys[str(model.getBodyName()) if label == 'ThirdBodyAttraction' else label]
+            expected = model.acceleration(state, model.getParameters(date)).getNorm()
+            np.testing.assert_allclose(table.loc[oid, key], expected, rtol=1e-12, atol=0)
 
 
 def test_dsgp4_against_independent_sgp4_same_unrounded_elements(sample):
